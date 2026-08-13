@@ -25,6 +25,7 @@ class ContactoController extends Controller
             'phone_number' => $request->telefono,
             'email'        => $request->email,
             'name'         => $request->nombre,
+            'tags'         => ['pagina web'],
             'custom_fields' => [
                 'fecha'             => $request->fecha,
                 'hora'              => $request->hora,
@@ -63,6 +64,7 @@ class ContactoController extends Controller
             'phone_number' => $request->telefono,
             'email'        => $request->email,
             'name'         => trim($request->nombre . ' ' . $request->apellido),
+            'tags'         => ['pagina web'],
             'custom_fields' => [
                 'desarrollo'        => $request->desarrollo,
                 'rango_presupuesto' => $request->presupuesto,
