@@ -532,6 +532,7 @@
     </section>
     {{-- footer --}}
     @include('whatsapp')
+    @include('telefono')
     @include('footer')
 </body>
 

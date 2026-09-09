@@ -114,6 +114,7 @@
     </section>
 
     @include('whatsapp')
+    @include('telefono')
     @include('footer')
 
 <script>

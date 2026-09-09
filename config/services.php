@@ -35,4 +35,26 @@ return [
         ],
     ],
 
+    /*
+    | Whaapy (CRM de WhatsApp). Los leads de los formularios de contacto se
+    | crean como contactos, se asignan a un asesor y se le avisa por WhatsApp.
+    */
+    'whaapy' => [
+        'key'             => env('WHAAPY_API_KEY'),
+        'base_url'        => env('WHAAPY_BASE_URL', 'https://api.whaapy.com'),
+        // UUID del asesor al que se asignan los leads. Se obtiene de GET /team/v1.
+        'agent_id'        => env('WHAAPY_AGENT_ID'),
+        // UUID de etapa del funnel. Vacío = no se mete a ninguna etapa.
+        'stage_id'        => env('WHAAPY_STAGE_ID'),
+        // WhatsApp del asesor que recibe el aviso (10 dígitos o E.164).
+        'notify_phone'    => env('WHAAPY_NOTIFY_PHONE'),
+        // Template aprobado por Meta que se le manda al asesor.
+        'notify_template' => env('WHAAPY_NOTIFY_TEMPLATE', 'utility_notificacion_asesor_pagina_web'),
+        'notify_language' => env('WHAAPY_NOTIFY_LANGUAGE', 'es_MX'),
+        // Qué dato del lead va en cada {{n}} del template, en orden.
+        // Claves válidas: nombre, telefono, email, desarrollo, presupuesto,
+        // fecha, hora, metros, mensaje, interes, registrado, origen.
+        'notify_params'   => env('WHAAPY_NOTIFY_PARAMS', 'nombre,telefono,email'),
+    ],
+
 ];

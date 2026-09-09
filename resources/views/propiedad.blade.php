@@ -252,6 +252,7 @@
                         <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="correo@ejemplo.com" required>
                     </div>
 
+                    {{-- Fecha y hora desactivadas a petición de Kibah (2026-09-09). El controlador las acepta como opcionales si se vuelven a activar.
                     <div class="form-row-2col">
                         <div class="form-group">
                             <label for="fecha">Fecha</label>
@@ -262,6 +263,7 @@
                             <input type="time" id="hora" name="hora" value="{{ old('hora') }}" required>
                         </div>
                     </div>
+                    --}}
 
                     <div class="form-group">
                         <label for="presupuesto">Presupuesto aproximado</label>
@@ -275,10 +277,12 @@
                         </select>
                     </div>
 
+                    {{-- Mensaje desactivado a petición de Kibah (2026-09-09). El controlador lo sigue aceptando como opcional.
                     <div class="form-group">
                         <label for="mensaje">Mensaje <span style="font-weight:400;color:#888;">(opcional)</span></label>
                         <textarea id="mensaje" name="mensaje" rows="3" placeholder="¿Algo más que quieras comentarnos?">{{ old('mensaje') }}</textarea>
                     </div>
+                    --}}
 
                     <button type="submit" class="btn-agenda-submit">Enviar solicitud</button>
                 </form>
@@ -544,6 +548,7 @@
 
     <!-- footer -->
     @include('whatsappdinamico', ['propiedad' => $propiedad])
+    @include('telefono')
     @include('footer')
 </body>
 
