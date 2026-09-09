@@ -186,9 +186,10 @@ class ContactoFormTest extends TestCase
             ], 409),
             'api.whaapy.com/contacts/v1/existente-uuid' => function (Request $request) {
                 if ($request->method() === 'GET') {
+                    // Whaapy devuelve las notas como historial, así se vio en la prueba real.
                     return Http::response(['contact' => [
                         'id'            => 'existente-uuid',
-                        'notes'         => 'Nota anterior del asesor',
+                        'notes'         => [['body' => 'Nota anterior del asesor', 'source' => 'manual', 'createdAt' => '2026-09-01T10:00:00Z']],
                         'tags'          => ['polanco'],
                         'custom_fields' => ['desarrollo' => 'Torre Vieja', 'enganche' => '20%'],
                     ]], 200);
@@ -212,7 +213,8 @@ class ContactoFormTest extends TestCase
                 && ! array_key_exists('tags', $body)
                 && ! array_key_exists('phone_number', $body)
                 && $body['assigned_agent_id'] === self::INAKI
-                && str_starts_with($body['notes'], 'Nota anterior del asesor')
+                && str_starts_with($body['notes'], 'Lead de Página web (propiedad)') // solo la nota nueva: Whaapy guarda historial
+                && ! str_contains($body['notes'], 'Nota anterior del asesor')
                 && str_contains($body['notes'], 'Desarrollo: Torre Kibah')
                 && $body['custom_fields']['desarrollo'] === 'Torre Kibah'
                 && ! array_key_exists('enganche', $body['custom_fields']); // no se toca lo que no viene del formulario
@@ -256,6 +258,16 @@ class ContactoFormTest extends TestCase
 
         Http::assertNotSent(fn (Request $r) => $r->url() === 'https://api.whaapy.com/messages/v1');
         Http::assertSentCount(1);
+    }
+
+    public function test_merge_de_notas_segun_formato_de_whaapy(): void
+    {
+        // Historial (lista): Whaapy agrega la nota, no hay que repetir lo anterior.
+        $this->assertSame('nueva', WhaapyService::mergeNotes([['body' => 'vieja']], 'nueva'));
+        // Texto plano (reemplazo): se conserva lo anterior.
+        $this->assertSame("vieja\n\nnueva", WhaapyService::mergeNotes('vieja', 'nueva'));
+        $this->assertSame('nueva', WhaapyService::mergeNotes('', 'nueva'));
+        $this->assertSame('nueva', WhaapyService::mergeNotes(null, 'nueva'));
     }
 
     public function test_normalizacion_de_telefonos(): void

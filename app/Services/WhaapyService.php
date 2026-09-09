@@ -163,17 +163,12 @@ class WhaapyService
 
         // En PATCH, "tags" reemplaza; usamos add_tags para no borrar los previos.
         // custom_fields se fusiona con los existentes (solo mandamos los que traen valor).
-        // "notes" sí reemplaza, así que se conserva lo anterior y se agrega la nota nueva.
         $update = $payload;
         unset($update['phone_number'], $update['tags'], $update['source']);
         $update['add_tags'] = [self::TAG];
 
         if (! empty($update['notes'])) {
-            $previousNotes = trim((string) ($this->fetchContact($existingId)['notes'] ?? ''));
-
-            if ($previousNotes !== '') {
-                $update['notes'] = $previousNotes . "\n\n" . $update['notes'];
-            }
+            $update['notes'] = $this->mergeNotes($this->fetchContact($existingId)['notes'] ?? null, $update['notes']);
         }
 
         try {
@@ -191,6 +186,23 @@ class WhaapyService
         Log::info('Whaapy: lead repetido, se actualizó el contacto existente.', ['contact_id' => $existingId]);
 
         return $patch->json('contact') ?? $patch->json() ?? [];
+    }
+
+    /**
+     * Decide qué mandar en "notes" al actualizar un contacto existente.
+     *
+     * Whaapy devuelve las notas como historial (lista de {body, source, createdAt}),
+     * cada nota enviada por API se agrega como una entrada nueva y nada se pierde:
+     * en ese caso se manda solo la nota nueva. Si algún día devolviera un texto
+     * plano (semántica de reemplazo), se conserva el anterior y se agrega el nuevo.
+     */
+    public static function mergeNotes(mixed $existing, string $new): string
+    {
+        if (is_string($existing) && trim($existing) !== '') {
+            return trim($existing) . "\n\n" . $new;
+        }
+
+        return $new;
     }
 
     /** Lee un contacto existente. Devuelve [] si falla, para no bloquear el flujo. */
@@ -305,7 +317,8 @@ class WhaapyService
     /** Resumen legible que queda en las notas del contacto. */
     private function buildNotes(array $lead): string
     {
-        $lines = ['Lead de ' . ($lead['origen'] ?? 'Página web') . ' (' . now()->format('d/m/Y H:i') . ')'];
+        // Hora de México para que el asesor la lea sin convertir (la app corre en UTC).
+        $lines = ['Lead de ' . ($lead['origen'] ?? 'Página web') . ' (' . now('America/Mexico_City')->format('d/m/Y H:i') . ')'];
 
         $map = [
             'desarrollo'  => 'Desarrollo',
