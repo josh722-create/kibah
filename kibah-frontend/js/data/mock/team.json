@@ -1,0 +1,21 @@
+{
+  "_note": "Equipo de KIBAH (sección «Nuestro equipo» del inicio). Cofundadores confirmados por el cliente el 8 dic 2026: Roberto Martínez e Iñaki (apellido pendiente). Pendientes: fotos, cargo exacto si no es «Cofundador», teléfono y correo directos. Sin foto se muestran las iniciales. `phone` y `email` en null no se publican (D-05). Foto: retrato vertical 3:4, mínimo 900 × 1200, en assets/img/equipo/{id}.jpg.",
+  "items": [
+    {
+      "id": "roberto-martinez",
+      "name": "Roberto Martínez",
+      "role": "Cofundador",
+      "phone": null,
+      "email": null,
+      "photo": null
+    },
+    {
+      "id": "inaki",
+      "name": "Iñaki",
+      "role": "Cofundador",
+      "phone": null,
+      "email": null,
+      "photo": null
+    }
+  ]
+}

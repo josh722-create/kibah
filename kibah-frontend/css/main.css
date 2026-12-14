@@ -1,0 +1,32 @@
+/* Punto de entrada de estilos.
+   Nota: @import encadena descargas; antes de publicar se sustituye por un archivo
+   concatenado o por <link> individuales (ver docs/art-direction.md, pendientes). */
+
+@import url("tokens.css");
+@import url("base/fonts.css");
+@import url("base/base.css");
+@import url("base/type-c.css");
+
+@import url("components/button.css");
+@import url("components/site-header.css");
+@import url("components/search-form.css");
+@import url("components/section-head.css");
+@import url("components/property-card.css");
+@import url("components/property-grid.css");
+@import url("components/hero-video.css");
+@import url("components/zone-index.css");
+@import url("components/development-card.css");
+@import url("components/video-feature.css");
+@import url("components/team.css");
+@import url("components/contact-form.css");
+@import url("components/site-footer.css");
+@import url("components/catalog.css");
+@import url("components/favorite.css");
+
+@import url("pages/home.css");
+@import url("pages/property.css");
+@import url("pages/legal.css");
+@import url("pages/contact.css");
+@import url("pages/favorites.css");
+
+@import url("base/palette.css");   /* al final: ajustes de la paleta «blanco» */

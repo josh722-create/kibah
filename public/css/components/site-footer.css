@@ -1,0 +1,74 @@
+/* Pie de página: contacto, navegación secundaria en grupos, leyenda de precios (RL-07) y logotipo
+   monumental al cierre. En móvil los grupos son acordeones (<details>); en escritorio, columnas abiertas.
+   Sin JS los grupos quedan abiertos (mejora progresiva, ver js/components/site-footer.js). */
+
+.site-footer {
+  background: var(--color-navy);
+  color: var(--text-inverse);
+  padding-top: var(--space-2xl);
+  overflow: hidden;
+  --border: rgb(255 255 255 / 0.16);
+  --focus-ring: #fff;
+}
+.site-footer a:not(.button) { color: inherit; text-decoration: none; }
+.site-footer a:not(.button):hover { color: var(--text-inverse); text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* ---------- Contacto ---------- */
+.site-footer__name { margin: 0; font-family: var(--font-sans); font-size: var(--step-0); font-weight: 500; }
+.site-footer__info { list-style: none; margin: var(--space-s) 0 0; padding: 0; display: grid; gap: var(--space-3xs); color: var(--text-inverse-secondary); font-size: var(--step--1); }
+.site-footer__actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-m); }
+.site-footer__actions .button { min-width: 9.5rem; }
+.site-footer .button--outline { color: var(--text-inverse); border-color: rgb(255 255 255 / 0.6); }
+.site-footer .button--outline:hover { background: rgb(255 255 255 / 0.1); border-color: #fff; color: #fff; text-decoration: none; }
+.site-footer .button--light:hover { text-decoration: none; }
+
+
+/* ---------- Grupos de enlaces ---------- */
+.site-footer__groups { margin-top: var(--space-xl); border-top: var(--hairline); }
+.site-footer__group { border-bottom: var(--hairline); }
+.site-footer__group > summary {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 3.75rem; cursor: pointer; list-style: none;
+}
+.site-footer__group > summary::-webkit-details-marker { display: none; }
+.site-footer__group > summary::after {
+  content: ""; width: 0.55rem; height: 0.55rem; margin-right: 0.2rem;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg); transition: transform var(--duration-s) ease;
+}
+.site-footer__group[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
+.site-footer__group h2 { margin: 0; font-family: var(--font-sans); font-size: var(--step-0); font-weight: 500; letter-spacing: 0; line-height: 1.2; }
+.site-footer__group ul { list-style: none; margin: 0; padding: 0 0 var(--space-m); display: grid; gap: var(--space-xs); color: var(--text-inverse-secondary); }
+
+/* ---------- Pie inferior ---------- */
+/* Fila de redes (solo iconos, ref. Stellar) y razón social; debajo, la leyenda de precios y «Volver arriba» */
+.site-footer__bottom { margin-top: var(--space-xl); font-size: var(--step--2); color: var(--text-inverse-secondary); }
+.site-footer__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-m); padding-bottom: var(--space-s); border-bottom: var(--hairline); }
+.site-footer__copy { margin: 0; margin-left: auto; color: var(--text-inverse); }
+.site-footer__legal { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--space-xs) var(--space-m); padding-top: var(--space-s); }
+.site-footer__note { margin: 0; max-width: 72ch; }
+
+.site-footer__social[hidden] { display: none; }
+.site-footer__social .social-links__list--icons { gap: var(--space-2xs); }
+.site-footer__social .social-links__link {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: -0.6rem; padding: 0;   /* área táctil de 44 px; el icono queda alineado al borde */
+  border: 0; background: none; color: var(--text-inverse);
+}
+.site-footer__social li + li .social-links__link { margin-left: 0; }
+.site-footer__social .social-links__link svg { width: 1.35rem; height: 1.35rem; }
+.site-footer__social .social-links__link:hover { background: none; opacity: 0.7; }
+
+/* ---------- Logotipo monumental: ocupa todo el ancho y se corta en la base ---------- */
+.site-footer__mark { margin-top: var(--space-xl); aspect-ratio: 825 / 140; overflow: hidden; color: var(--text-inverse); }
+.site-footer__mark svg { display: block; width: 100%; height: auto; }
+
+@media (min-width: 64em) {
+  .site-footer { padding-top: var(--space-3xl); }
+  .site-footer__main { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 5fr); gap: var(--space-xl); }
+  .site-footer__groups { margin-top: 0; border-top: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-l); }
+  .site-footer__group { border-bottom: 0; }
+  .site-footer__group > summary { min-height: 0; margin-bottom: var(--space-m); cursor: default; pointer-events: none; }
+  .site-footer__group > summary::after { display: none; }
+  .site-footer__group ul { padding: 0; gap: var(--space-2xs); }
+  .site-footer__bottom { margin-top: var(--space-2xl); }
+}

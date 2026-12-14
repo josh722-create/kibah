@@ -1,0 +1,13 @@
+/* Página /destacados/ (js/pages/favorites.js) */
+.favorites-page { padding-bottom: var(--space-3xl, 6rem); }
+.favorites-page__head { padding: var(--space-l) 0 var(--space-m); border-bottom: var(--hairline); }
+.favorites-page__body { padding-top: var(--space-m); min-height: 12rem; }
+.favorites-page__profile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2xs) var(--space-m); margin-bottom: var(--space-l); font-size: var(--step--1); color: var(--text-secondary); }
+.favorites-page__profile p { margin: 0; }
+.favorites-page__profile strong { color: var(--text-primary); font-weight: 500; }
+.favorites-page__signout { padding: 0.5rem 0; border: 0; background: none; color: var(--text-primary); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+.favorites-page__count { margin: 0 0 var(--space-m); font-size: var(--step--1); color: var(--text-secondary); }
+.favorites-page__empty { max-width: 40rem; padding: var(--space-xl) 0; }
+.favorites-page__empty p { margin: 0; font-size: var(--step-1); line-height: 1.45; }
+.favorites-page__heart { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.favorites-page__actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-m); }

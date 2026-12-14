@@ -42,7 +42,17 @@ return [
     'whaapy' => [
         'key'             => env('WHAAPY_API_KEY'),
         'base_url'        => env('WHAAPY_BASE_URL', 'https://api.whaapy.com'),
-        // UUID del asesor al que se asignan los leads. Se obtiene de GET /team/v1.
+        // Asesores entre los que se reparten los leads por turnos, en orden:
+        // "uuid:telefono,uuid:telefono". El UUID sale de GET /team/v1 y el
+        // teléfono es el WhatsApp donde ese asesor recibe el aviso (opcional).
+        // La lista vive aquí para no depender del .env; WHAAPY_AGENTS solo la sobreescribe.
+        'agents'          => env('WHAAPY_AGENTS', implode(',', [
+            'bd1d717d-19ad-4b96-acf4-a0c5b4f26462:+525550305525', // Jair
+            '68a73640-d92b-4500-a5a6-28e054524908:+525534836081', // Julio Roldán
+            'ba4fee35-c694-442f-bebd-b1e268f41e48:',              // Jessica Badillo (falta WhatsApp)
+            '9cfb8ddc-ea00-466e-a007-d348cd01f41a:+525564217478', // Iñaki
+        ])),
+        // Asesor único (y su WhatsApp, abajo). Solo se usa si WHAAPY_AGENTS está vacío.
         'agent_id'        => env('WHAAPY_AGENT_ID'),
         // UUID de etapa del funnel. Vacío = no se mete a ninguna etapa.
         'stage_id'        => env('WHAAPY_STAGE_ID'),

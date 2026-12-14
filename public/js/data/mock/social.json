@@ -1,0 +1,45 @@
+{
+  "_note": "Redes de la sección High End (pág. 6 de la propuesta) y del pie (RF-05). Sin URL = no se publica (D-05). Completar cuando el cliente las entregue (Q-30). Iñaki: Instagram y TikTok tomados de la descripción del canal de YouTube (7 dic 2026); no publica Facebook. KIBAH: Instagram, LinkedIn y Facebook recibidos el 8 dic 2026; se muestran en el pie.",
+  "items": [
+    {
+      "id": "inaki",
+      "name": "Iñaki Inmuebles",
+      "links": [
+        {
+          "network": "YouTube",
+          "url": "https://www.youtube.com/@inakiinmuebles"
+        },
+        {
+          "network": "Instagram",
+          "url": "https://www.instagram.com/inakiinmuebles/"
+        },
+        {
+          "network": "TikTok",
+          "url": "https://www.tiktok.com/@inakiinmuebles"
+        },
+        {
+          "network": "Facebook",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "kibah",
+      "name": "KIBAH Inmobiliaria",
+      "links": [
+        {
+          "network": "Instagram",
+          "url": "https://www.instagram.com/kibah.inmo/"
+        },
+        {
+          "network": "LinkedIn",
+          "url": "https://mx.linkedin.com/company/kibah-inmobiliaria-digital"
+        },
+        {
+          "network": "Facebook",
+          "url": "https://www.facebook.com/p/Kibah-Inmobiliaria-100094405302218/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+/* Tarjeta de preventa (D-01). Misma gramática que la propiedad: foto horizontal 3:2 en la retícula global (property-grid.css),
+   nombre y precio «Desde» en una línea, datos de entrega y rangos en una línea de 12–13 px. */
+
+.development-card { position: relative; display: grid; gap: var(--space-3xs); align-content: start; }
+.development-card__media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--color-navy-soft); margin-bottom: calc(var(--space-s) - var(--space-3xs)); }
+.development-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-l) var(--ease-out); }
+.development-card:hover .development-card__media img { transform: scale(1.02); }
+
+.development-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.125rem var(--space-s); }
+.development-card__title { font-size: calc(var(--step-2) * var(--title-scale)); line-height: var(--leading-snug); }
+.development-card__link { text-decoration: none; }
+.development-card__link::after { content: ""; position: absolute; inset: 0; }
+.development-card__link:focus-visible { outline: none; }
+.development-card:has(.development-card__link:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+.development-card__price { font-size: var(--step--1); font-weight: var(--ui-weight); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.development-card__data { font-size: var(--step--2); color: var(--text-inverse-secondary); }
+
+.development-card__facts { display: flex; flex-wrap: wrap; gap: 0 var(--space-s); margin: 0; font-size: var(--step--2); color: var(--text-inverse-secondary); }
+.development-card__facts div { display: flex; gap: 0.3em; }
+.development-card__facts dt::after { content: ":"; }
+.development-card__facts dd { margin: 0; color: var(--text-inverse); }
+

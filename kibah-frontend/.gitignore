@@ -1,0 +1,20 @@
+# Dependencias (solo herramientas de investigación)
+node_modules/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# Fuentes con licencia ITF Free Font License 2.0 (Boska, Ranade): la licencia no permite
+# entregarlas a terceros (agencias, contratistas). Se usan solo en el laboratorio local;
+# quien las necesite debe descargarlas de fontshare.com. Ver assets/fonts/lab/CREDITOS.md y D-14.
+assets/fonts/lab/boska/
+assets/fonts/lab/ranade/
+
+# Videos originales del hero (58 MB): se conservan en local, no se versionan.
+# Los finales optimizados están en assets/video/hero/. Ver docs/recursos-portada-c.md.
+assets/video/source/

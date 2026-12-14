@@ -1,0 +1,222 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Services\Catalogo;
+use App\Support\Formato;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+/** Páginas del sitio (diseño kibah-frontend). Los datos dinámicos del inicio los pide el JS a /api/*. */
+class SitioController extends Controller
+{
+    private const TIPO_PLURAL = ['casa' => 'Casas', 'departamento' => 'Departamentos', 'penthouse' => 'Penthouses'];
+
+    private const TIPO_SINGULAR = ['casa' => 'Casa', 'departamento' => 'Departamento', 'penthouse' => 'Penthouse'];
+
+    /** Parámetros del catálogo en su orden canónico (igual que public/js/components/catalog.js). */
+    private const PARAMS = ['zona', 'precio', 'tipo', 'superficie', 'recamaras', 'banos', 'estatus', 'orden', 'pagina'];
+
+    public function __construct(private Catalogo $catalogo)
+    {
+    }
+
+    public function inicio()
+    {
+        return view('sitio.inicio');
+    }
+
+    /** Catálogo: la primera página se pinta en el servidor (SEO y sin JS); después filtra catalog.js. */
+    public function propiedades(Request $request)
+    {
+        $query = $this->catalogQuery($request);
+        $resultado = $this->catalogo->search($query);
+
+        $zonas = collect($this->catalogo->zones())->keyBy('id');
+        $sustantivo = self::TIPO_PLURAL[$query['tipo'] ?? ''] ?? 'Propiedades';
+        if (($query['estatus'] ?? null) === 'preventa') {
+            $sustantivo = isset($query['tipo']) ? "{$sustantivo} en preventa" : 'Preventas';
+        } elseif (($query['estatus'] ?? null) === 'venta') {
+            $sustantivo .= ' en venta';
+        }
+        $titulo = isset($query['zona'])
+            ? $sustantivo.' en '.($zonas[$query['zona']]['name'] ?? '')
+            : ($sustantivo === 'Propiedades' ? 'Todas las propiedades' : $sustantivo);
+
+        // Canónica: solo zona y estatus (las demás combinaciones no se indexan por separado).
+        $canonicalQuery = http_build_query(array_intersect_key($query, array_flip(['zona', 'estatus'])));
+
+        return view('sitio.propiedades', compact('resultado', 'titulo', 'canonicalQuery'));
+    }
+
+    public function fichaVenta(string $slug)
+    {
+        return $this->ficha('venta', $slug);
+    }
+
+    public function fichaPreventa(string $slug)
+    {
+        return $this->ficha('preventa', $slug);
+    }
+
+    private function ficha(string $operation, string $slug)
+    {
+        $p = $this->catalogo->find($operation, $slug);
+
+        if (! $p) {
+            // Quizá cambió de venta a preventa (o al revés): se redirige a su URL actual.
+            $otra = preg_match('/(\d+)$/', $slug, $m) ? $this->catalogo->findById((int) $m[1]) : null;
+            abort_unless($otra, 404);
+
+            return redirect($otra['url'], 301);
+        }
+
+        if ($p['slug'] !== $slug) {
+            return redirect($p['url'], 301);   // nombre cambiado: URL canónica
+        }
+
+        $preventa = $operation === 'preventa';
+        $base = rtrim(config('kibah.url_publica'), '/');
+        $canonical = $base.$p['url'];
+        $zonaNombre = $p['zone']['name'] ?? null;
+        $tipoTexto = $preventa
+            ? (self::TIPO_PLURAL[$p['type']] ?? 'Propiedades')
+            : (self::TIPO_SINGULAR[$p['type']] ?? 'Propiedad');
+        $precio = Formato::precioListing($p);
+        $lugar = $zonaNombre ? " en {$zonaNombre}" : '';
+
+        $titulo = $preventa
+            ? "{$p['title']} · Preventa{$lugar} · {$precio} · KIBAH"
+            : "{$p['title']}{$lugar} · {$precio} · KIBAH";
+
+        $datos = array_filter([
+            Formato::superficie($p['builtArea'], $p['builtAreaMax']),
+            Formato::cantidad($p['bedrooms'], $p['bedroomsMax'], 'recámara'),
+            Formato::cantidad($p['bathrooms'], $p['bathroomsMax'], 'baño'),
+        ]);
+        $descripcion = Str::limit(trim(
+            ($preventa ? "{$p['title']}: preventa de ".mb_strtolower($tipoTexto) : "{$tipoTexto} en venta").$lugar.'. '
+            .($datos ? implode(', ', $datos).'. ' : '').$precio.'. '
+            .($p['description'][0] ?? '')
+        ), 300);
+
+        $mensajeInicial = $preventa
+            ? "Me interesa {$p['title']}{$lugar} (clave {$p['id']}). ¿Me pueden enviar precios, planos y disponibilidad?"
+            : "Me interesa {$p['title']}{$lugar} (clave {$p['id']}). ¿Podemos agendar una visita?";
+
+        $whatsappUrl = 'https://wa.me/'.config('kibah.whatsapp').'?text='.rawurlencode(
+            "Hola, me interesa {$p['title']}{$lugar} (clave {$p['id']}). {$canonical}"
+        );
+
+        $zona = $p['zoneId'] ? collect($this->catalogo->zones())->firstWhere('id', $p['zoneId']) : null;
+
+        $jsonLd = [
+            array_filter([
+                '@context' => 'https://schema.org',
+                '@type' => 'RealEstateListing',
+                'name' => $p['title'],
+                'url' => $canonical,
+                'description' => implode(' ', $p['description']) ?: null,
+                'image' => array_column($p['gallery'], 'src') ?: null,
+                'offers' => $p['price'] ? [
+                    '@type' => 'Offer',
+                    'price' => $p['price']['amount'],
+                    'priceCurrency' => 'MXN',
+                    'availability' => 'https://schema.org/InStock',
+                ] : null,
+                'address' => $zonaNombre ? array_filter([
+                    '@type' => 'PostalAddress',
+                    'addressLocality' => $zonaNombre,
+                    'addressRegion' => 'Ciudad de México',
+                    'addressCountry' => 'MX',
+                ]) : null,
+            ]),
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => array_values(array_filter([
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => $base.'/'],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => $preventa ? 'Preventas' : 'Propiedades', 'item' => $base.($preventa ? '/propiedades?estatus=preventa' : '/propiedades')],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => $p['title'], 'item' => $canonical],
+                ])),
+            ],
+        ];
+
+        return view('sitio.ficha', compact(
+            'p', 'zona', 'titulo', 'descripcion', 'canonical', 'tipoTexto', 'mensajeInicial', 'whatsappUrl', 'jsonLd'
+        ));
+    }
+
+    public function contacto()
+    {
+        return view('sitio.contacto');
+    }
+
+    public function destacados()
+    {
+        return view('sitio.destacados');
+    }
+
+    public function avisoDePrivacidad()
+    {
+        return view('sitio.aviso-de-privacidad');
+    }
+
+    public function gracias()
+    {
+        return view('sitio.gracias');
+    }
+
+    /* ------------------------------------------------------------------ URLs del sitio anterior */
+
+    /** /propiedad/{id} → ficha nueva (301), para no perder enlaces ni posicionamiento. */
+    public function propiedadAnterior(int $id)
+    {
+        $p = $this->catalogo->findById($id);
+        abort_unless($p, 404);
+
+        return redirect($p['url'], 301);
+    }
+
+    /** /buscar?colonia=…&tipo_propiedad=… → /propiedades con los parámetros nuevos. */
+    public function buscarAnterior(Request $request)
+    {
+        $query = array_filter([
+            'zona' => $request->filled('colonia') ? Str::slug($request->input('colonia')) : null,
+            'estatus' => match ($request->input('tipo_propiedad') ?? $request->input('estado')) {
+                'Preventa' => 'preventa',
+                'Entrega Inmediata' => 'venta',
+                default => null,
+            },
+            'recamaras' => $request->input('recamaras_min'),
+            'banos' => $request->input('banos_min'),
+        ]);
+
+        return redirect('/propiedades'.($query ? '?'.http_build_query($query) : ''), 301);
+    }
+
+    /** Lee y valida los parámetros del catálogo (los inválidos se ignoran). */
+    private function catalogQuery(Request $request): array
+    {
+        $q = [];
+        foreach (self::PARAMS as $key) {
+            $value = trim((string) $request->query($key, ''));
+            if ($value === '') {
+                continue;
+            }
+            $valid = match ($key) {
+                'precio' => array_key_exists($value, Catalogo::PRICE_RANGES),
+                'tipo' => in_array($value, Catalogo::TIPOS, true),
+                'estatus' => in_array($value, ['venta', 'preventa'], true),
+                'orden' => in_array($value, Catalogo::SORTS, true),
+                'zona' => (bool) preg_match('/^[a-z0-9-]+$/', $value),
+                default => ctype_digit($value),
+            };
+            if ($valid) {
+                $q[$key] = $value;
+            }
+        }
+
+        return $q;
+    }
+}

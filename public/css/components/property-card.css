@@ -1,0 +1,56 @@
+/* Tarjeta de propiedad como pie de fotografía editorial (variante 1, ref. Fantastic Frank):
+   foto 3:2 sin caja, sombra ni borde; 16 px de la foto al texto.
+   Solo dos líneas: nombre y zona (sans 15 px) · recámaras, baños, superficie y precio (13 px), todo en tinta.
+   Sin favorito hasta la segunda fase (RF-32). */
+
+.property-card { position: relative; display: grid; align-content: start; }
+
+.property-card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 1rem;           /* 16 px de la foto al texto */
+  background: var(--color-sand);
+}
+.property-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-l) var(--ease-out);
+}
+.property-card:hover .property-card__media img { transform: scale(1.015); }
+
+.property-card__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;          /* 15 px */
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.property-card__place { color: var(--text-primary); }
+.property-card__link { text-decoration: none; }
+.property-card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.property-card__link:focus-visible { outline: none; }
+.property-card:has(.property-card__link:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+.property-card:hover .property-card__link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
+.property-card__data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0.125rem 0 0;
+  font-size: 0.8125rem;          /* 13 px */
+  line-height: 1.45;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Etiqueta de producto sobre la foto («En venta» / «En preventa»), solo en «Una selección de KIBAH».
+   Rectangular, como el resto del sistema; no recibe clics (la tarjeta entera es el enlace). */
+.property-card__badge {
+  position: absolute; z-index: 2; top: var(--space-s); left: var(--space-s);
+  padding: 0.4rem 0.65rem; background: #fff; color: var(--color-ink);
+  font-size: 0.6875rem; font-weight: 500; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase;
+  pointer-events: none;
+}

@@ -1,0 +1,21 @@
+/* Encabezado de sección: título contenido (26 → 37 px) con texto breve debajo y,
+   si existe, el enlace «Ver todas…» alineado a la derecha sobre la misma línea base.
+   Estructura editorial: filete fino a todo el ancho encima del título (como la cabeza de una sección
+   impresa) y aire generoso hasta el contenido (--space-head). */
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-l);
+  margin-bottom: var(--space-head);
+  padding-top: var(--space-s);
+  border-top: var(--hairline);
+}
+.section-head__main { display: grid; gap: var(--space-2xs); max-width: 44rem; }
+.section-head__main .eyebrow { margin-bottom: 0.125rem; }
+.section-head__text { color: var(--text-secondary); max-width: 52ch; text-wrap: pretty; }
+.section--inverse .section-head__text,
+.section--inverse .eyebrow { color: var(--text-inverse-secondary); }
+.section-head > .link-arrow { margin-bottom: -0.6rem; }   /* línea base del enlace con la del texto */

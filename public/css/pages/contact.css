@@ -1,0 +1,29 @@
+/* Página de contacto (/contacto/, RF-84). Reutiliza la retícula .contact de la portada (pages/home.css)
+   y el formulario (components/contact-form.css); aquí solo el titular, la entrada y los accesos por motivo. */
+
+.contact-page { padding-bottom: var(--space-3xl, 6rem); }
+.contact-page__body { padding-top: var(--space-l); }
+.contact-page__title { margin: 0; font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4rem); line-height: 1.02; letter-spacing: -0.02em; font-weight: 400; }
+.contact-page__lead { margin: var(--space-xs) 0 0; max-width: 42ch; font-size: var(--step-1); line-height: 1.45; color: var(--text-secondary); }
+.contact-page .contact__channels { margin-top: var(--space-l); }
+.contact-page__wa { justify-self: start; margin-top: var(--space-m); }
+
+/* Orden: en móvil entrada → formulario → otros motivos; en escritorio los motivos bajan por la columna izquierda */
+.contact-page__routes { margin-top: 0; padding-top: var(--space-s); border-top: var(--hairline); }
+.contact-page__routes ul { list-style: none; margin: var(--space-xs) 0 0; padding: 0; display: grid; gap: var(--space-2xs); justify-items: start; }
+
+/* Ancla del formulario: deja espacio para el encabezado fijo al llegar con #formulario */
+.contact-page #formulario { scroll-margin-top: 6rem; }
+
+@media (min-width: 64em) {
+  .contact-page__body { grid-template-rows: auto 1fr; }
+  .contact-page__body .contact__form-wrap { grid-column: 2; grid-row: 1 / 3; }
+  .contact-page__routes { grid-column: 1; grid-row: 2; align-self: start; margin-top: var(--space-m); padding-right: var(--space-2xl); }
+}
+
+/* Páginas de error (/404.html, /500.html, RF-87): reutilizan el titular y la entrada de contacto */
+.error-page { padding-block: var(--space-2xl) var(--space-3xl, 6rem); }
+.error-page__inner { display: grid; gap: var(--space-s); justify-items: start; }
+.error-page__actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-m); }
+.error-page__links { width: 100%; max-width: 40rem; margin-top: var(--space-xl); padding-top: var(--space-s); border-top: var(--hairline); }
+.error-page__links ul { list-style: none; margin: var(--space-xs) 0 0; padding: 0; display: grid; gap: var(--space-2xs); justify-items: start; }

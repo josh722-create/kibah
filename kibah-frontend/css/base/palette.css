@@ -1,0 +1,12 @@
+/* Paleta «blanco» · ajustes de componentes (exploración Stellar, en revisión).
+   Las primitivas de color se redefinen en tokens.css bajo [data-palette="blanco"]; aquí solo lo que no se
+   deriva de ellas: el azul marino como color de las acciones principales y un gris frío para estados y
+   marcadores que, en blanco sobre blanco, desaparecerían. Se importa al final de main.css. */
+[data-palette="blanco"] .button:not(.button--outline):not(.button--light):not(.button--whatsapp) { background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
+[data-palette="blanco"] .button:not(.button--outline):not(.button--light):not(.button--whatsapp):hover { background: var(--color-navy-soft); border-color: var(--color-navy-soft); }
+[data-palette="blanco"] .button--outline:hover { background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
+[data-palette="blanco"] .site-header__submenu a:hover,
+[data-palette="blanco"] .search-form__more:hover,
+[data-palette="blanco"] .search-form__more[aria-expanded="true"] { background: var(--surface-tint); }
+[data-palette="blanco"] .catalog__skeleton-media,
+[data-palette="blanco"] .catalog__skeleton-line { background: var(--surface-tint); }

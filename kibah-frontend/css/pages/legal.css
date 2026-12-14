@@ -1,0 +1,25 @@
+/* Páginas legales (/legal/…): columna de lectura de 68 caracteres, jerarquía sobria y numerada.
+   Lo pendiente de confirmar (.legal-pending) se resalta mientras el documento está en revisión (D-04). */
+
+.legal { padding-bottom: var(--space-3xl, 6rem); }
+.legal__article { max-width: 68ch; }
+.legal__head { margin: var(--space-l) 0 var(--space-xl); padding-bottom: var(--space-m); border-bottom: var(--hairline); }
+.legal__title { margin: 0; font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 400; }
+.legal__review {
+  margin: var(--space-m) 0 0; padding: var(--space-s) var(--space-m);
+  border-left: 2px solid var(--color-navy); background: var(--surface-tint);
+  font-size: var(--step--1); line-height: 1.5;
+}
+
+.legal__intro { margin: 0 0 var(--space-xl); font-size: var(--step-1); line-height: 1.5; }
+.legal__section { margin-top: var(--space-xl); }
+.legal__section h2 { margin: 0 0 var(--space-s); font-family: var(--font-sans); font-size: var(--step-1); font-weight: 500; letter-spacing: -0.01em; }
+.legal__section :is(p, li) { font-size: var(--step-0); line-height: 1.65; }
+.legal__section p { margin: 0 0 var(--space-s); }
+.legal__section :is(ul, ol) { display: grid; gap: var(--space-2xs); margin: 0 0 var(--space-s); padding-left: 1.25rem; }
+.legal__section li::marker { color: var(--text-secondary); }
+.legal__article a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.legal__date { margin: var(--space-2xl) 0 0; font-size: var(--step--1); color: var(--text-secondary); }
+
+/* Por confirmar: solo mientras el documento está en revisión */
+.legal--provisional .legal-pending { background: #fff2b8; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 0.15em; }

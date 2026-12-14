@@ -1,0 +1,1350 @@
+{
+  "_note": "Datos simulados e ilustrativos (D-03). Propiedades, precios y nombres ficticios. Imágenes provisionales pendientes de sustitución. Ficha (8 dic 2026): descripción, amenidades, año, mascotas, mantenimiento y galería también son ilustrativos; la galería de KB-1024 es una sola serie de Pexels (misma casa), las demás combinan la foto principal con interiores genéricos.",
+  "items": [
+    {
+      "id": "KB-1024",
+      "slug": "casa-bosques-de-las-lomas-kb-1024",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": true,
+      "type": "casa",
+      "title": "Casa de autor entre jardines",
+      "summary": "Arquitectura de concreto aparente entre jardines maduros.",
+      "zoneId": "bosques-de-las-lomas",
+      "price": {
+        "amount": 38500000,
+        "currency": "MXN"
+      },
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "halfBathrooms": 1,
+      "parking": 4,
+      "builtArea": 680,
+      "landArea": 820,
+      "maintenance": null,
+      "image": {
+        "src": "/assets/img/provisional/prop-01.jpg",
+        "alt": "Fachada de concreto con ventanales y jardín frontal",
+        "provisional": true,
+        "width": 1400,
+        "height": 1750
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/prop-01.jpg",
+          "alt": "Fachada de concreto con ventanales y jardín frontal",
+          "provisional": true,
+          "width": 1400,
+          "height": 1750
+        },
+        {
+          "src": "/assets/img/provisional/fichas/casa-concreto-01.jpg",
+          "alt": "Fachada de concreto con alberca y camastro bajo sombrilla",
+          "width": 1400,
+          "height": 1750,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/fichas/casa-concreto-02.jpg",
+          "alt": "Vista general de la casa con jardín, alberca y terraza",
+          "width": 1400,
+          "height": 1400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/fichas/casa-concreto-03.jpg",
+          "alt": "Terraza con camastros y sombrillas entre vegetación",
+          "width": 1400,
+          "height": 1400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/fichas/casa-concreto-04.jpg",
+          "alt": "Alberca y terraza vistas desde lo alto",
+          "width": 1400,
+          "height": 1400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/fichas/casa-concreto-05.jpg",
+          "alt": "Volúmenes de concreto con ventanales hacia el jardín",
+          "width": 1400,
+          "height": 1750,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/fichas/casa-concreto-06.jpg",
+          "alt": "Acceso lateral con banca de madera y jardín",
+          "width": 1400,
+          "height": 1750,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/fichas/casa-concreto-07.jpg",
+          "alt": "Jardín perimetral con setos y muro de concreto",
+          "width": 1400,
+          "height": 1750,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/fichas/casa-concreto-08.jpg",
+          "alt": "Banca de madera sobre piso de concreto",
+          "width": 1400,
+          "height": 1400,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Jardín",
+        "Terraza",
+        "Estudio",
+        "Cocina equipada",
+        "Cuarto de servicio",
+        "Bodega",
+        "Vigilancia 24 h",
+        "Calle cerrada"
+      ],
+      "yearBuilt": 2006,
+      "pets": true,
+      "description": [
+        "Arquitectura de concreto aparente entre jardines maduros. Casa en Bosques de las Lomas, Cuajimalpa · Miguel Hidalgo, con 680 m² de construcción sobre un terreno de 820 m², 4 recámaras y 4 lugares de estacionamiento.",
+        "La planta baja se abre al jardín con ventanales de piso a techo; las áreas sociales, la cocina y el comedor forman un solo espacio continuo. En la planta alta, las recámaras tienen baño propio y vestidor, y la principal cuenta con terraza.",
+        "Bosques de las Lomas es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1031",
+      "slug": "departamento-polanco-kb-1031",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": true,
+      "type": "departamento",
+      "title": "Departamento frente al parque",
+      "summary": "Vista abierta al parque y acabados de madera.",
+      "zoneId": "polanco",
+      "price": {
+        "amount": 24900000,
+        "currency": "MXN"
+      },
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "halfBathrooms": 1,
+      "parking": 3,
+      "builtArea": 310,
+      "landArea": null,
+      "maintenance": 14500,
+      "image": {
+        "src": "/assets/img/provisional/prop-02.jpg",
+        "alt": "Estancia con techo de madera, muebles de mediados de siglo y ventanales al jardín",
+        "provisional": true,
+        "width": 1400,
+        "height": 933
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/prop-02.jpg",
+          "alt": "Estancia con techo de madera, muebles de mediados de siglo y ventanales al jardín",
+          "provisional": true,
+          "width": 1400,
+          "height": 933
+        },
+        {
+          "src": "/assets/img/provisional/prop-05.jpg",
+          "alt": "Rincón de lectura con sillón de madera y plantas junto a la ventana",
+          "width": 1400,
+          "height": 1867,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/patio.jpg",
+          "alt": "Patio interior con vegetación y muros blancos",
+          "width": 1400,
+          "height": 2100,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/vende.jpg",
+          "alt": "Escalera flotante de madera sobre muro de concreto",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Gimnasio",
+        "Vigilancia 24 h",
+        "Balcón",
+        "Cuarto de servicio",
+        "Bodega",
+        "Roof garden",
+        "Salón de usos múltiples"
+      ],
+      "yearBuilt": 2009,
+      "pets": true,
+      "description": [
+        "Vista abierta al parque y acabados de madera. Departamento en Polanco, Miguel Hidalgo, con 310 m² de construcción, 3 recámaras y 3 lugares de estacionamiento.",
+        "Las áreas sociales miran hacia la calle arbolada y reciben luz natural durante todo el día. La cocina integrada, el cuarto de servicio y la bodega completan un departamento pensado para vivirse sin concesiones.",
+        "Polanco es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1047",
+      "slug": "penthouse-lomas-de-chapultepec-kb-1047",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": true,
+      "type": "penthouse",
+      "title": "Penthouse con terraza panorámica",
+      "summary": "Terraza en tres frentes y luz natural todo el día.",
+      "zoneId": "lomas-de-chapultepec",
+      "price": {
+        "amount": 46000000,
+        "currency": "MXN"
+      },
+      "bedrooms": 3,
+      "bathrooms": 4,
+      "halfBathrooms": 1,
+      "parking": 4,
+      "builtArea": 420,
+      "landArea": null,
+      "maintenance": 21000,
+      "image": {
+        "src": "/assets/img/provisional/prop-03.jpg",
+        "alt": "Estancia luminosa con sala gris y comedor junto a ventanales",
+        "provisional": true,
+        "width": 1400,
+        "height": 933
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Estancia luminosa con sala gris y comedor junto a ventanales",
+          "provisional": true,
+          "width": 1400,
+          "height": 933
+        },
+        {
+          "src": "/assets/img/provisional/patio.jpg",
+          "alt": "Patio interior con vegetación y muros blancos",
+          "width": 1400,
+          "height": 2100,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/vende.jpg",
+          "alt": "Escalera flotante de madera sobre muro de concreto",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Roof garden",
+        "Gimnasio",
+        "Alberca",
+        "Vigilancia 24 h",
+        "Cuarto de servicio",
+        "Bodega",
+        "Spa"
+      ],
+      "yearBuilt": 2012,
+      "pets": true,
+      "description": [
+        "Terraza en tres frentes y luz natural todo el día. Penthouse en Lomas de Chapultepec, Miguel Hidalgo, con 420 m² de construcción, 3 recámaras y 4 lugares de estacionamiento.",
+        "Ocupa el último nivel del edificio, con terraza privada y vistas abiertas a la ciudad. Los acabados combinan piedra, madera y cancelería de aluminio negro; el elevador llega directo al vestíbulo del departamento.",
+        "Lomas de Chapultepec es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1052",
+      "slug": "casa-jardines-del-pedregal-kb-1052",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": true,
+      "type": "casa",
+      "title": "Residencia con patio y jardín vertical",
+      "summary": "Patio central con jardín vertical y doble altura.",
+      "zoneId": "jardines-del-pedregal",
+      "price": {
+        "amount": 52000000,
+        "currency": "MXN"
+      },
+      "bedrooms": 5,
+      "bathrooms": 6,
+      "halfBathrooms": 1,
+      "parking": 6,
+      "builtArea": 950,
+      "landArea": 1400,
+      "maintenance": null,
+      "image": {
+        "src": "/assets/img/provisional/prop-04.jpg",
+        "alt": "Patio con muros de vegetación y árbol al centro",
+        "provisional": true,
+        "width": 1400,
+        "height": 1795
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/prop-04.jpg",
+          "alt": "Patio con muros de vegetación y árbol al centro",
+          "provisional": true,
+          "width": 1400,
+          "height": 1795
+        },
+        {
+          "src": "/assets/img/provisional/patio.jpg",
+          "alt": "Patio interior con vegetación y muros blancos",
+          "width": 1400,
+          "height": 2100,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/vende.jpg",
+          "alt": "Escalera flotante de madera sobre muro de concreto",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Cocina equipada",
+        "Cuarto de servicio",
+        "Bodega",
+        "Vigilancia 24 h",
+        "Calle cerrada",
+        "Alberca",
+        "Cava",
+        "Jardín"
+      ],
+      "yearBuilt": 2015,
+      "pets": false,
+      "description": [
+        "Patio central con jardín vertical y doble altura. Casa en Jardines del Pedregal, Álvaro Obregón, con 950 m² de construcción sobre un terreno de 1400 m², 5 recámaras y 6 lugares de estacionamiento.",
+        "La planta baja se abre al jardín con ventanales de piso a techo; las áreas sociales, la cocina y el comedor forman un solo espacio continuo. En la planta alta, las recámaras tienen baño propio y vestidor, y la principal cuenta con terraza.",
+        "Jardines del Pedregal es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1060",
+      "slug": "departamento-condesa-kb-1060",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": true,
+      "type": "departamento",
+      "title": "Departamento en edificio restaurado",
+      "summary": "Edificio de los años treinta restaurado con cuidado.",
+      "zoneId": "condesa",
+      "price": {
+        "amount": 12800000,
+        "currency": "MXN"
+      },
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "halfBathrooms": 0,
+      "parking": 2,
+      "builtArea": 165,
+      "landArea": null,
+      "maintenance": 6800,
+      "image": {
+        "src": "/assets/img/provisional/prop-05.jpg",
+        "alt": "Interior con muro de concreto, plantas y sillón de madera bañado por luz natural",
+        "provisional": true,
+        "width": 1400,
+        "height": 1867
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/prop-05.jpg",
+          "alt": "Interior con muro de concreto, plantas y sillón de madera bañado por luz natural",
+          "provisional": true,
+          "width": 1400,
+          "height": 1867
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-02.jpg",
+          "alt": "Estancia con techo de madera, muros de vidrio y mobiliario de mediados de siglo",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Sala y comedor luminosos con piso de madera",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Cuarto de servicio",
+        "Bodega",
+        "Roof garden",
+        "Salón de usos múltiples",
+        "Cocina equipada",
+        "Área de juegos",
+        "Elevador"
+      ],
+      "yearBuilt": 2018,
+      "pets": true,
+      "description": [
+        "Edificio de los años treinta restaurado con cuidado. Departamento en Condesa, Cuauhtémoc, con 165 m² de construcción, 2 recámaras y 2 lugares de estacionamiento.",
+        "Las áreas sociales miran hacia la calle arbolada y reciben luz natural durante todo el día. La cocina integrada, el cuarto de servicio y la bodega completan un departamento pensado para vivirse sin concesiones.",
+        "Condesa es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1068",
+      "slug": "casa-san-angel-kb-1068",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": true,
+      "type": "casa",
+      "title": "Casa contemporánea en calle empedrada",
+      "summary": "Casa nueva en una calle empedrada y arbolada.",
+      "zoneId": "san-angel",
+      "price": {
+        "amount": 31000000,
+        "currency": "MXN"
+      },
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "halfBathrooms": 1,
+      "parking": 3,
+      "builtArea": 540,
+      "landArea": 700,
+      "maintenance": null,
+      "image": {
+        "src": "/assets/img/provisional/prop-06.jpg",
+        "alt": "Fachada de concreto aparente con puerta de madera y ventanal",
+        "provisional": true,
+        "width": 1400,
+        "height": 1750
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/prop-06.jpg",
+          "alt": "Fachada de concreto aparente con puerta de madera y ventanal",
+          "provisional": true,
+          "width": 1400,
+          "height": 1750
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-02.jpg",
+          "alt": "Estancia con techo de madera, muros de vidrio y mobiliario de mediados de siglo",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Sala y comedor luminosos con piso de madera",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Bodega",
+        "Vigilancia 24 h",
+        "Calle cerrada",
+        "Alberca",
+        "Cava",
+        "Jardín",
+        "Terraza",
+        "Estudio"
+      ],
+      "yearBuilt": 2021,
+      "pets": true,
+      "description": [
+        "Casa nueva en una calle empedrada y arbolada. Casa en San Ángel, Álvaro Obregón, con 540 m² de construcción sobre un terreno de 700 m², 4 recámaras y 3 lugares de estacionamiento.",
+        "La planta baja se abre al jardín con ventanales de piso a techo; las áreas sociales, la cocina y el comedor forman un solo espacio continuo. En la planta alta, las recámaras tienen baño propio y vestidor, y la principal cuenta con terraza.",
+        "San Ángel es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1071",
+      "slug": "departamento-polanco-kb-1071",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": false,
+      "type": "departamento",
+      "title": "Departamento con biblioteca",
+      "zoneId": "polanco",
+      "price": {
+        "amount": 18700000,
+        "currency": "MXN"
+      },
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "halfBathrooms": 1,
+      "parking": 2,
+      "builtArea": 220,
+      "landArea": null,
+      "maintenance": 9800,
+      "image": {
+        "src": "/assets/img/provisional/prop-02.jpg",
+        "alt": "Estancia con techo de madera",
+        "provisional": true,
+        "width": 1400,
+        "height": 933
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/prop-02.jpg",
+          "alt": "Estancia con techo de madera",
+          "provisional": true,
+          "width": 1400,
+          "height": 933
+        },
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Sala y comedor luminosos con piso de madera",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-05.jpg",
+          "alt": "Rincón de lectura con sillón de madera y plantas junto a la ventana",
+          "width": 1400,
+          "height": 1867,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/patio.jpg",
+          "alt": "Patio interior con vegetación y muros blancos",
+          "width": 1400,
+          "height": 2100,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/vende.jpg",
+          "alt": "Escalera flotante de madera sobre muro de concreto",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Roof garden",
+        "Salón de usos múltiples",
+        "Cocina equipada",
+        "Área de juegos",
+        "Elevador",
+        "Gimnasio",
+        "Vigilancia 24 h"
+      ],
+      "yearBuilt": 2007,
+      "pets": true,
+      "description": [
+        "Departamento en Polanco, Miguel Hidalgo, con 220 m² de construcción, 2 recámaras y 2 lugares de estacionamiento.",
+        "Las áreas sociales miran hacia la calle arbolada y reciben luz natural durante todo el día. La cocina integrada, el cuarto de servicio y la bodega completan un departamento pensado para vivirse sin concesiones.",
+        "Polanco es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1075",
+      "slug": "casa-lomas-de-chapultepec-kb-1075",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": false,
+      "type": "casa",
+      "title": "Casa con jardín en privada",
+      "zoneId": "lomas-de-chapultepec",
+      "price": {
+        "amount": 41500000,
+        "currency": "MXN"
+      },
+      "bedrooms": 4,
+      "bathrooms": 5,
+      "halfBathrooms": 1,
+      "parking": 4,
+      "builtArea": 610,
+      "landArea": 900,
+      "maintenance": 4500,
+      "image": {
+        "src": "/assets/img/provisional/zona-lomas.jpg",
+        "alt": "Casa de concreto entre árboles",
+        "provisional": true,
+        "width": 1200,
+        "height": 1500
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/zona-lomas.jpg",
+          "alt": "Casa de concreto entre árboles",
+          "provisional": true,
+          "width": 1200,
+          "height": 1500
+        },
+        {
+          "src": "/assets/img/provisional/prop-02.jpg",
+          "alt": "Estancia con techo de madera, muros de vidrio y mobiliario de mediados de siglo",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Sala y comedor luminosos con piso de madera",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-05.jpg",
+          "alt": "Rincón de lectura con sillón de madera y plantas junto a la ventana",
+          "width": 1400,
+          "height": 1867,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/patio.jpg",
+          "alt": "Patio interior con vegetación y muros blancos",
+          "width": 1400,
+          "height": 2100,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Calle cerrada",
+        "Alberca",
+        "Cava",
+        "Jardín",
+        "Terraza",
+        "Estudio",
+        "Cocina equipada",
+        "Cuarto de servicio"
+      ],
+      "yearBuilt": 2010,
+      "pets": false,
+      "description": [
+        "Casa en Lomas de Chapultepec, Miguel Hidalgo, con 610 m² de construcción sobre un terreno de 900 m², 4 recámaras y 4 lugares de estacionamiento.",
+        "La planta baja se abre al jardín con ventanales de piso a techo; las áreas sociales, la cocina y el comedor forman un solo espacio continuo. En la planta alta, las recámaras tienen baño propio y vestidor, y la principal cuenta con terraza.",
+        "Lomas de Chapultepec es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1080",
+      "slug": "casa-san-angel-kb-1080",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": false,
+      "type": "casa",
+      "title": "Casa con patio de piedra",
+      "summary": "Patio central y estudio con luz cenital.",
+      "zoneId": "san-angel",
+      "price": {
+        "amount": 27500000,
+        "currency": "MXN"
+      },
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "halfBathrooms": 1,
+      "parking": 3,
+      "builtArea": 420,
+      "landArea": 510,
+      "maintenance": null,
+      "image": {
+        "src": "/assets/img/provisional/zona-san-angel.jpg",
+        "alt": "Muros de adobe y escultura en un patio",
+        "provisional": true,
+        "width": 1200,
+        "height": 799
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/zona-san-angel.jpg",
+          "alt": "Muros de adobe y escultura en un patio",
+          "provisional": true,
+          "width": 1200,
+          "height": 799
+        },
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Sala y comedor luminosos con piso de madera",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-05.jpg",
+          "alt": "Rincón de lectura con sillón de madera y plantas junto a la ventana",
+          "width": 1400,
+          "height": 1867,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/patio.jpg",
+          "alt": "Patio interior con vegetación y muros blancos",
+          "width": 1400,
+          "height": 2100,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/vende.jpg",
+          "alt": "Escalera flotante de madera sobre muro de concreto",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Alberca",
+        "Cava",
+        "Jardín",
+        "Terraza",
+        "Estudio",
+        "Cocina equipada",
+        "Cuarto de servicio",
+        "Bodega"
+      ],
+      "yearBuilt": 2013,
+      "pets": true,
+      "description": [
+        "Patio central y estudio con luz cenital. Casa en San Ángel, Álvaro Obregón, con 420 m² de construcción sobre un terreno de 510 m², 3 recámaras y 3 lugares de estacionamiento.",
+        "La planta baja se abre al jardín con ventanales de piso a techo; las áreas sociales, la cocina y el comedor forman un solo espacio continuo. En la planta alta, las recámaras tienen baño propio y vestidor, y la principal cuenta con terraza.",
+        "San Ángel es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1083",
+      "slug": "departamento-condesa-kb-1083",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": false,
+      "type": "departamento",
+      "title": "Departamento en edificio art déco",
+      "summary": null,
+      "zoneId": "condesa",
+      "price": {
+        "amount": 9400000,
+        "currency": "MXN"
+      },
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "halfBathrooms": 0,
+      "parking": 1,
+      "builtArea": 140,
+      "landArea": null,
+      "maintenance": 13300,
+      "image": {
+        "src": "/assets/img/provisional/zona-condesa.jpg",
+        "alt": "Planta tropical junto a un muro claro",
+        "provisional": true,
+        "width": 1200,
+        "height": 1800
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/zona-condesa.jpg",
+          "alt": "Planta tropical junto a un muro claro",
+          "provisional": true,
+          "width": 1200,
+          "height": 1800
+        },
+        {
+          "src": "/assets/img/provisional/prop-05.jpg",
+          "alt": "Rincón de lectura con sillón de madera y plantas junto a la ventana",
+          "width": 1400,
+          "height": 1867,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/patio.jpg",
+          "alt": "Patio interior con vegetación y muros blancos",
+          "width": 1400,
+          "height": 2100,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/vende.jpg",
+          "alt": "Escalera flotante de madera sobre muro de concreto",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Área de juegos",
+        "Elevador",
+        "Gimnasio",
+        "Vigilancia 24 h",
+        "Balcón",
+        "Cuarto de servicio",
+        "Bodega"
+      ],
+      "yearBuilt": 2016,
+      "pets": true,
+      "description": [
+        "Departamento en Condesa, Cuauhtémoc, con 140 m² de construcción, 2 recámaras y 1 lugares de estacionamiento.",
+        "Las áreas sociales miran hacia la calle arbolada y reciben luz natural durante todo el día. La cocina integrada, el cuarto de servicio y la bodega completan un departamento pensado para vivirse sin concesiones.",
+        "Condesa es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1086",
+      "slug": "penthouse-polanco-kb-1086",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": false,
+      "type": "penthouse",
+      "title": "Penthouse con terraza a dos niveles",
+      "summary": "Terraza privada con vista a Chapultepec.",
+      "zoneId": "polanco",
+      "price": {
+        "amount": 68000000,
+        "currency": "MXN"
+      },
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "halfBathrooms": 1,
+      "parking": 4,
+      "builtArea": 520,
+      "landArea": null,
+      "maintenance": 15000,
+      "image": {
+        "src": "/assets/img/provisional/zona-polanco.jpg",
+        "alt": "Arquitectura de concreto vista desde abajo",
+        "provisional": true,
+        "width": 1200,
+        "height": 1800
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/zona-polanco.jpg",
+          "alt": "Arquitectura de concreto vista desde abajo",
+          "provisional": true,
+          "width": 1200,
+          "height": 1800
+        },
+        {
+          "src": "/assets/img/provisional/patio.jpg",
+          "alt": "Patio interior con vegetación y muros blancos",
+          "width": 1400,
+          "height": 2100,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/vende.jpg",
+          "alt": "Escalera flotante de madera sobre muro de concreto",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Terraza privada",
+        "Elevador con acceso directo",
+        "Roof garden",
+        "Gimnasio",
+        "Alberca",
+        "Vigilancia 24 h",
+        "Cuarto de servicio"
+      ],
+      "yearBuilt": 2019,
+      "pets": true,
+      "description": [
+        "Terraza privada con vista a Chapultepec. Penthouse en Polanco, Miguel Hidalgo, con 520 m² de construcción, 4 recámaras y 4 lugares de estacionamiento.",
+        "Ocupa el último nivel del edificio, con terraza privada y vistas abiertas a la ciudad. Los acabados combinan piedra, madera y cancelería de aluminio negro; el elevador llega directo al vestíbulo del departamento.",
+        "Polanco es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1089",
+      "slug": "casa-jardines-del-pedregal-kb-1089",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": false,
+      "type": "casa",
+      "title": "Casa de muros de piedra volcánica",
+      "summary": null,
+      "zoneId": "jardines-del-pedregal",
+      "price": {
+        "amount": 36800000,
+        "currency": "MXN"
+      },
+      "bedrooms": 4,
+      "bathrooms": 5,
+      "halfBathrooms": 0,
+      "parking": 5,
+      "builtArea": 780,
+      "landArea": 1200,
+      "maintenance": null,
+      "image": {
+        "src": "/assets/img/provisional/zona-pedregal.jpg",
+        "alt": "Muro de concreto aparente con bancos de piedra",
+        "provisional": true,
+        "width": 1200,
+        "height": 1800
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/zona-pedregal.jpg",
+          "alt": "Muro de concreto aparente con bancos de piedra",
+          "provisional": true,
+          "width": 1200,
+          "height": 1800
+        },
+        {
+          "src": "/assets/img/provisional/vende.jpg",
+          "alt": "Escalera flotante de madera sobre muro de concreto",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-02.jpg",
+          "alt": "Estancia con techo de madera, muros de vidrio y mobiliario de mediados de siglo",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Terraza",
+        "Estudio",
+        "Cocina equipada",
+        "Cuarto de servicio",
+        "Bodega",
+        "Vigilancia 24 h",
+        "Calle cerrada",
+        "Alberca"
+      ],
+      "yearBuilt": 2022,
+      "pets": false,
+      "description": [
+        "Casa en Jardines del Pedregal, Álvaro Obregón, con 780 m² de construcción sobre un terreno de 1200 m², 4 recámaras y 5 lugares de estacionamiento.",
+        "La planta baja se abre al jardín con ventanales de piso a techo; las áreas sociales, la cocina y el comedor forman un solo espacio continuo. En la planta alta, las recámaras tienen baño propio y vestidor, y la principal cuenta con terraza.",
+        "Jardines del Pedregal es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1092",
+      "slug": "departamento-lomas-de-chapultepec-kb-1092",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": false,
+      "type": "departamento",
+      "title": "Departamento con jardín privado",
+      "summary": "Planta baja con jardín y doble altura.",
+      "zoneId": "lomas-de-chapultepec",
+      "price": {
+        "amount": 22300000,
+        "currency": "MXN"
+      },
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "halfBathrooms": 1,
+      "parking": 3,
+      "builtArea": 285,
+      "landArea": null,
+      "maintenance": 18400,
+      "image": {
+        "src": "/assets/img/provisional/zona-lomas.jpg",
+        "alt": "Casa de concreto entre árboles",
+        "provisional": true,
+        "width": 1200,
+        "height": 1500
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/zona-lomas.jpg",
+          "alt": "Casa de concreto entre árboles",
+          "provisional": true,
+          "width": 1200,
+          "height": 1500
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-02.jpg",
+          "alt": "Estancia con techo de madera, muros de vidrio y mobiliario de mediados de siglo",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Sala y comedor luminosos con piso de madera",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Vigilancia 24 h",
+        "Balcón",
+        "Cuarto de servicio",
+        "Bodega",
+        "Roof garden",
+        "Salón de usos múltiples",
+        "Cocina equipada"
+      ],
+      "yearBuilt": 2008,
+      "pets": true,
+      "description": [
+        "Planta baja con jardín y doble altura. Departamento en Lomas de Chapultepec, Miguel Hidalgo, con 285 m² de construcción, 3 recámaras y 3 lugares de estacionamiento.",
+        "Las áreas sociales miran hacia la calle arbolada y reciben luz natural durante todo el día. La cocina integrada, el cuarto de servicio y la bodega completan un departamento pensado para vivirse sin concesiones.",
+        "Lomas de Chapultepec es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1095",
+      "slug": "casa-bosques-de-las-lomas-kb-1095",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": false,
+      "type": "casa",
+      "title": "Casa en privada arbolada",
+      "summary": null,
+      "zoneId": "bosques-de-las-lomas",
+      "price": {
+        "amount": 74500000,
+        "currency": "MXN"
+      },
+      "bedrooms": 5,
+      "bathrooms": 6,
+      "halfBathrooms": 1,
+      "parking": 6,
+      "builtArea": 1150,
+      "landArea": 1400,
+      "maintenance": null,
+      "image": {
+        "src": "/assets/img/provisional/zona-bosques.jpg",
+        "alt": "Volúmenes blancos contra el cielo",
+        "provisional": true,
+        "width": 1200,
+        "height": 1471
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/zona-bosques.jpg",
+          "alt": "Volúmenes blancos contra el cielo",
+          "provisional": true,
+          "width": 1200,
+          "height": 1471
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-02.jpg",
+          "alt": "Estancia con techo de madera, muros de vidrio y mobiliario de mediados de siglo",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Sala y comedor luminosos con piso de madera",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-05.jpg",
+          "alt": "Rincón de lectura con sillón de madera y plantas junto a la ventana",
+          "width": 1400,
+          "height": 1867,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Cocina equipada",
+        "Cuarto de servicio",
+        "Bodega",
+        "Vigilancia 24 h",
+        "Calle cerrada",
+        "Alberca",
+        "Cava",
+        "Jardín"
+      ],
+      "yearBuilt": 2011,
+      "pets": true,
+      "description": [
+        "Casa en Bosques de las Lomas, Cuajimalpa · Miguel Hidalgo, con 1150 m² de construcción sobre un terreno de 1400 m², 5 recámaras y 6 lugares de estacionamiento.",
+        "La planta baja se abre al jardín con ventanales de piso a techo; las áreas sociales, la cocina y el comedor forman un solo espacio continuo. En la planta alta, las recámaras tienen baño propio y vestidor, y la principal cuenta con terraza.",
+        "Bosques de las Lomas es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1098",
+      "slug": "departamento-polanco-kb-1098",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": false,
+      "type": "departamento",
+      "title": "Departamento junto al parque Lincoln",
+      "summary": null,
+      "zoneId": "polanco",
+      "price": {
+        "amount": 15600000,
+        "currency": "MXN"
+      },
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "halfBathrooms": 1,
+      "parking": 2,
+      "builtArea": 175,
+      "landArea": null,
+      "maintenance": 21800,
+      "image": {
+        "src": "/assets/img/provisional/prop-05.jpg",
+        "alt": "Interior con muro de concreto, plantas y sillón de madera bañado por luz natural",
+        "provisional": true,
+        "width": 1400,
+        "height": 1867
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/prop-05.jpg",
+          "alt": "Interior con muro de concreto, plantas y sillón de madera bañado por luz natural",
+          "provisional": true,
+          "width": 1400,
+          "height": 1867
+        },
+        {
+          "src": "/assets/img/provisional/patio.jpg",
+          "alt": "Patio interior con vegetación y muros blancos",
+          "width": 1400,
+          "height": 2100,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/vende.jpg",
+          "alt": "Escalera flotante de madera sobre muro de concreto",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Cuarto de servicio",
+        "Bodega",
+        "Roof garden",
+        "Salón de usos múltiples",
+        "Cocina equipada",
+        "Área de juegos",
+        "Elevador"
+      ],
+      "yearBuilt": 2014,
+      "pets": true,
+      "description": [
+        "Departamento en Polanco, Miguel Hidalgo, con 175 m² de construcción, 2 recámaras y 2 lugares de estacionamiento.",
+        "Las áreas sociales miran hacia la calle arbolada y reciben luz natural durante todo el día. La cocina integrada, el cuarto de servicio y la bodega completan un departamento pensado para vivirse sin concesiones.",
+        "Polanco es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    },
+    {
+      "id": "KB-1101",
+      "slug": "penthouse-condesa-kb-1101",
+      "operation": "venta",
+      "status": "disponible",
+      "featured": false,
+      "type": "penthouse",
+      "title": "Penthouse con roof garden",
+      "summary": "Roof garden privado sobre avenida Amsterdam.",
+      "zoneId": "condesa",
+      "price": {
+        "amount": 19900000,
+        "currency": "MXN"
+      },
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "halfBathrooms": 0,
+      "parking": 2,
+      "builtArea": 240,
+      "landArea": null,
+      "maintenance": 23500,
+      "image": {
+        "src": "/assets/img/provisional/prop-03.jpg",
+        "alt": "Estancia luminosa con sala gris y comedor junto a ventanales",
+        "provisional": true,
+        "width": 1400,
+        "height": 933
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Estancia luminosa con sala gris y comedor junto a ventanales",
+          "provisional": true,
+          "width": 1400,
+          "height": 933
+        },
+        {
+          "src": "/assets/img/provisional/vende.jpg",
+          "alt": "Escalera flotante de madera sobre muro de concreto",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-02.jpg",
+          "alt": "Estancia con techo de madera, muros de vidrio y mobiliario de mediados de siglo",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        }
+      ],
+      "amenities": [
+        "Vigilancia 24 h",
+        "Cuarto de servicio",
+        "Bodega",
+        "Spa",
+        "Cocina equipada",
+        "Terraza privada",
+        "Elevador con acceso directo"
+      ],
+      "yearBuilt": 2017,
+      "pets": false,
+      "description": [
+        "Roof garden privado sobre avenida Amsterdam. Penthouse en Condesa, Cuauhtémoc, con 240 m² de construcción, 3 recámaras y 2 lugares de estacionamiento.",
+        "Ocupa el último nivel del edificio, con terraza privada y vistas abiertas a la ciudad. Los acabados combinan piedra, madera y cancelería de aluminio negro; el elevador llega directo al vestíbulo del departamento.",
+        "Condesa es una de las zonas más buscadas de la ciudad: calles tranquilas, servicios a pocos minutos y buena conexión con las principales vías. Las visitas son solo con cita previa."
+      ]
+    }
+  ]
+}

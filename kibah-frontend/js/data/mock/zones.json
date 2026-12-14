@@ -1,0 +1,77 @@
+{
+  "_note": "Taxonomía provisional de zonas (Q-10: Alcaldía › Colonia). Imágenes provisionales hasta tener fotografía propia: unas son fotos reales de Wikimedia Commons y otras ilustraciones generadas con IA (Magnific) inspiradas en cada colonia; ver assets/img/zonas/CREDITOS.md.",
+  "items": [
+    {
+      "id": "polanco",
+      "name": "Polanco",
+      "borough": "Miguel Hidalgo",
+      "image": {
+        "src": "/assets/img/zonas/polanco.jpg",
+        "alt": "Avenida arbolada con jacarandas en flor y fachadas de cantera en Polanco",
+        "credit": "Imagen generada con IA (Magnific), ilustrativa",
+        "provisional": true,
+        "generated": true
+      }
+    },
+    {
+      "id": "lomas-de-chapultepec",
+      "name": "Lomas de Chapultepec",
+      "borough": "Miguel Hidalgo",
+      "image": {
+        "src": "/assets/img/zonas/lomas-de-chapultepec.jpg",
+        "alt": "Calle tranquila con muros cubiertos de bugambilia y una casa moderna entre árboles en Lomas de Chapultepec",
+        "credit": "Imagen generada con IA (Magnific), ilustrativa",
+        "provisional": true,
+        "generated": true
+      }
+    },
+    {
+      "id": "bosques-de-las-lomas",
+      "name": "Bosques de las Lomas",
+      "borough": "Cuajimalpa · Miguel Hidalgo",
+      "image": {
+        "src": "/assets/img/zonas/bosques-de-las-lomas.jpg",
+        "alt": "Casa contemporánea de piedra, madera y concreto entre árboles altos en Bosques de las Lomas",
+        "credit": "Imagen generada, proporcionada por KIBAH",
+        "provisional": true,
+        "generated": true
+      }
+    },
+    {
+      "id": "jardines-del-pedregal",
+      "name": "Jardines del Pedregal",
+      "borough": "Álvaro Obregón",
+      "image": {
+        "src": "/assets/img/zonas/jardines-del-pedregal.jpg",
+        "alt": "Casa moderna de muros rosa y ocre sobre roca volcánica con agaves, en Jardines del Pedregal",
+        "credit": "Imagen generada con IA (Magnific), ilustrativa",
+        "provisional": true,
+        "generated": true
+      }
+    },
+    {
+      "id": "san-angel",
+      "name": "San Ángel",
+      "borough": "Álvaro Obregón",
+      "image": {
+        "src": "/assets/img/zonas/san-angel.jpg",
+        "alt": "Patio con arcos y jardín de agaves y esculturas en San Ángel",
+        "credit": "Imagen generada, proporcionada por KIBAH",
+        "provisional": true,
+        "generated": true
+      }
+    },
+    {
+      "id": "condesa",
+      "name": "Condesa",
+      "borough": "Cuauhtémoc",
+      "image": {
+        "src": "/assets/img/zonas/condesa.jpg",
+        "alt": "Calle con jacarandas y edificios art déco de balcones curvos en la Condesa",
+        "credit": "Imagen generada, proporcionada por KIBAH",
+        "provisional": true,
+        "generated": true
+      }
+    }
+  ]
+}

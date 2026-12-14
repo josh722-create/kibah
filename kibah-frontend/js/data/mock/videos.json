@@ -1,0 +1,56 @@
+{
+  "_note": "High End Selection (D-02). Tres recorridos reales del canal de Iñaki Inmuebles (https://www.youtube.com/@inakiinmuebles). Portadas descargadas del canal a assets/img/videos/. Permiso de uso de imagen pendiente (Q-20). `title`: resumen que no repite la ubicación (va en `location`). `youtubeTitle`: título real en YouTube sin emojis, verificado el 7 dic 2026 con oEmbed; se usa en el reproductor.",
+  "items": [
+    {
+      "id": "HE-01",
+      "featured": true,
+      "title": "Una casa de $100 millones",
+      "youtubeTitle": "Visitamos CASA de $100 MILLONES en Jardines del Pedregal",
+      "location": "Jardines del Pedregal",
+      "author": "Iñaki Inmuebles",
+      "duration": "9:25",
+      "zoneId": "jardines-del-pedregal",
+      "propertySlug": null,
+      "youtubeId": "vSMdOjZ_W1M",
+      "image": {
+        "src": "/assets/img/videos/vSMdOjZ_W1M.jpg",
+        "alt": "Portada del video: casa de muros naranja y blanco con jardín en Jardines del Pedregal",
+        "provisional": false
+      }
+    },
+    {
+      "id": "HE-02",
+      "featured": true,
+      "title": "Un departamento de $107 millones",
+      "youtubeTitle": "Así se vive en un departamento de $107 MDP en Polanco | Rubén Dario",
+      "location": "Rubén Darío, Polanco",
+      "author": "Iñaki Inmuebles",
+      "duration": "12:33",
+      "zoneId": "polanco",
+      "propertySlug": null,
+      "youtubeId": "knYuca46D3E",
+      "image": {
+        "src": "/assets/img/videos/knYuca46D3E.jpg",
+        "alt": "Portada del video: alberca y jardín frente a un edificio de departamentos en Polanco",
+        "provisional": false
+      }
+    },
+    {
+      "id": "HE-03",
+      "featured": true,
+      "title": "Diseño de Philippe Starck",
+      "youtubeTitle": "Departamento en Polanco - Diseño de Philippe Starck",
+      "location": "Polanco",
+      "author": "Iñaki Inmuebles",
+      "duration": "12:10",
+      "zoneId": "polanco",
+      "propertySlug": null,
+      "youtubeId": "Kjhe4qhcKA8",
+      "image": {
+        "src": "/assets/img/videos/Kjhe4qhcKA8.jpg",
+        "alt": "Portada del video: escalera helicoidal de vidrio y mármol entre muros verdes",
+        "provisional": false
+      }
+    }
+  ]
+}

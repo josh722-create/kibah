@@ -1,0 +1,24 @@
+/* Retícula global de propiedades y preventas (homepage, catálogo, preventas, resultados, zonas,
+   propiedades relacionadas). Una sola retícula para todo el sitio: cualquier lista de tarjetas
+   (.property-card o .development-card) va en un <ul class="property-grid">.
+   Escritorio (≥56em, 896 px; incluye portátiles con escalado de pantalla al 125–150 %): tres columnas
+   iguales · tablet (≥48em): dos · móvil: una, a gran formato.
+   Fotografías 3:2 separadas 6 px (--photo-gap); 32 → 40 px entre filas. Sin cajas, bordes ni sombras.
+   El margen lateral es el del .container (--gutter, 16 → 24 px), sin tope práctico (--page-max 1600 px). */
+.property-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 1.4rem + 1.2vw, 2.5rem) var(--photo-gap);   /* filas: 32 → 40 px */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* El texto no llega al borde de la foto vecina */
+.property-grid > li > * > :not(.property-card__media, .development-card__media) { padding-right: var(--space-s); }
+
+@media (min-width: 48em) {
+  .property-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 56em) {
+  .property-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

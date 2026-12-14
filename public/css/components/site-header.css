@@ -1,0 +1,181 @@
+/* Componente global de navegación (partials/site-header.html), idéntico en todas las páginas.
+   Sobre una portada fotográfica (homepage .hero-b, catálogo .catalog-hero) la barra es transparente,
+   con logotipo y enlaces en marfil, y la foto empieza detrás; al hacer scroll (.is-scrolled) o con el
+   menú móvil abierto pasa a sólida en neutro muy claro con texto en tinta. Sin portada: siempre sólida.
+   Proporciones editoriales: logotipo de 120 px (104 px en móvil) centrado respecto al viewport, enlaces de
+   14 px en Hanken Grotesk llevados a los extremos de la pantalla, sin max-width, con márgenes de 24 a 40 px.
+   Altura: 58 px en escritorio, 56 px en móvil (--header-h). Sin sombras ni desenfoques.
+   Fijo arriba al hacer scroll; .is-scrolled solo refuerza el filete. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-mist);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color var(--duration-m) ease, color var(--duration-m) ease, border-color var(--duration-m) ease;
+}
+.site-header.is-scrolled { border-bottom-color: var(--color-sand); }
+
+/* Páginas con portada fotográfica: el encabezado flota sobre la foto (misma regla global, sin variantes en el HTML) */
+body:has(.hero-b, .catalog-hero) .site-header { position: fixed; inset-inline: 0; }
+body:has(.hero-b, .catalog-hero) .site-header:not(.is-scrolled):not(.is-menu-open) {
+  background: transparent;
+  border-bottom-color: transparent;
+  color: var(--color-ivory);
+  --focus-ring: var(--color-ivory);
+}
+
+.site-header__bar {
+  max-width: none;                                   /* a todo el ancho: enlaces en los extremos */
+  padding-inline: clamp(1rem, 2.5vw, 2.5rem);        /* 16 px en móvil · 36 px a 1440 · tope 40 px */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: var(--header-h);
+  gap: var(--space-m);
+}
+
+/* Logotipo oficial (assets/img/brand/kibah-logo.svg) en línea, en tinta mediante currentColor.
+   Su viewBox (12 21 825 174) está ajustado a las letras: el ancho del CSS es el ancho visible.
+   Se fija el ancho y la altura sale de la proporción original (4.74:1); no se deforma. */
+.site-header__logo {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+.site-header__logo .logo { display: block; width: 6.5rem; height: auto; aspect-ratio: 825 / 174; }   /* 104 × 22 px */
+@media (min-width: 64em) { .site-header__logo .logo { width: 7.5rem; } }                             /* 120 × 25 px */
+
+.site-header__list {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: clamp(1.5rem, 2.2vw, 2.25rem);
+  align-items: center;
+}
+.site-header__list--start { grid-column: 1; justify-self: start; }
+.site-header__list--end { grid-column: 3; justify-self: end; }
+
+.site-header__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 2.75rem;      /* área táctil 44 px aunque el texto sea de 13 px */
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.875rem;      /* 14 px */
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--duration-m) var(--ease-out);
+}
+.site-header__link:hover,
+.site-header__link[aria-expanded="true"],
+.site-header__link[aria-current="page"] { background-size: 100% 1px; }   /* RF-04: sección activa */
+
+.site-header__link svg { width: 1.125rem; height: 1.125rem; }
+.site-header__count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.6875rem;
+}
+.site-header__count:empty { display: none; }
+
+/* Submenú "Servicios" (disclosure) */
+.site-header__item { position: relative; }
+.site-header__submenu {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: -1.25rem;
+  min-width: 17rem;
+  margin: 0;
+  padding: var(--space-xs) 0;
+  list-style: none;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--hairline);
+}
+.site-header__submenu a {
+  display: block;
+  padding: 0.65rem 1.25rem;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+.site-header__submenu a:hover { background: var(--color-ivory); }
+.site-header__submenu .is-discreet { font-size: 0.8125rem; color: var(--text-secondary); border-top: var(--hairline); margin-top: var(--space-2xs); padding-top: 0.85rem; }
+
+/* Botones del móvil */
+/* Botones del móvil: solo iconos (menú a la izquierda, búsqueda a la derecha), área táctil de 44 px.
+   .site-header__fav-mobile se conserva para la portada A (evidencia). */
+.site-header__toggle,
+.site-header__search-mobile,
+.site-header__fav-mobile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-decoration: none;
+}
+.site-header__toggle { grid-column: 1; justify-self: start; margin-left: -0.6875rem; }
+.site-header__search-mobile,
+.site-header__fav-mobile { grid-column: 3; justify-self: end; }
+.site-header__search-mobile { margin-right: -0.6875rem; }
+.site-header__search-mobile svg { width: 1.25rem; height: 1.25rem; }
+.site-header__toggle-icon { width: 1.375rem; display: grid; gap: 6px; }
+.site-header__toggle-icon span { display: block; height: 1.25px; background: currentColor; transition: transform var(--duration-s) ease, opacity var(--duration-s) ease; }
+.is-menu-open .site-header__toggle-icon span:first-child { transform: translateY(7.25px) rotate(45deg); }
+.is-menu-open .site-header__toggle-icon span:nth-child(2) { opacity: 0; }
+.is-menu-open .site-header__toggle-icon span:last-child { transform: translateY(-7.25px) rotate(-45deg); }
+
+/* Menú móvil a pantalla completa */
+.mobile-menu {
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  overflow-y: auto;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  padding: var(--space-l) var(--gutter) var(--space-xl);
+  border-top: var(--hairline);
+}
+.mobile-menu[hidden] { display: none; }
+.mobile-menu__list { list-style: none; margin: 0; padding: 0; }
+.mobile-menu__list a {
+  display: block;
+  padding: 0.55rem 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.15;
+  text-decoration: none;
+}
+.mobile-menu__list a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.mobile-menu__group { margin-top: var(--space-l); padding-top: var(--space-m); border-top: var(--hairline); }
+.mobile-menu__group .eyebrow { color: var(--text-secondary); margin-bottom: var(--space-2xs); }
+.mobile-menu__group a { font-family: var(--font-sans); font-size: var(--step-1); }
+
+@media (min-width: 64em) {
+  .site-header__list { display: flex; }
+  .site-header__toggle,
+  .site-header__search-mobile,
+  .site-header__fav-mobile,
+  .mobile-menu { display: none; }
+}

@@ -1,0 +1,62 @@
+/* Botones y enlaces de acción: discretos, en tipo oración, sin sombras.
+   .button          acción principal (relleno tinta)
+   .button--outline acción secundaria (contorno)
+   .button--light   variante sobre fondos oscuros o fotografía
+   .link-arrow      enlace editorial con flecha, para "Ver todas…" */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  min-height: 2.75rem;      /* 44 px */
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  font-weight: var(--ui-weight);
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: background-color var(--duration-s) ease, color var(--duration-s) ease, border-color var(--duration-s) ease;
+}
+.button:hover { background: var(--color-navy); border-color: var(--color-navy); }
+
+.button--outline { background: transparent; color: var(--text-primary); border-color: currentColor; }
+.button--outline:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-ivory); }
+
+.button--light { background: var(--color-ivory); color: var(--color-ink); border-color: var(--color-ivory); }
+.button--light:hover { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
+
+/* Icono de línea dentro del botón (calendario, WhatsApp): 18 px, hereda el color del texto */
+.button__icon { flex: none; width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* WhatsApp: verde oscuro de la marca (#128C7E), no el claro, para que el blanco cumpla contraste (4.2:1) */
+.button__icon--solid { fill: currentColor; stroke: none; }   /* logotipos de marca (WhatsApp), relleno y sin trazo */
+
+.button--whatsapp { background: #128c7e; color: #fff; border-color: #128c7e; }
+.button--whatsapp:hover { background: #075e54; border-color: #075e54; color: #fff; }
+
+.button[disabled],
+.button[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+
+/* Enlace de texto: 13–14 px, subrayado fino; la flecha es el único adorno */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 2.75rem;
+  font-size: var(--step--1);
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  white-space: nowrap;
+}
+.link-arrow::after {
+  content: "→";
+  transition: transform var(--duration-s) var(--ease-out);
+}
+.link-arrow:hover::after { transform: translateX(0.2em); }

@@ -1,76 +1,37 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\SearchController;
+use App\Http\Controllers\Api\CatalogoController;
 use App\Http\Controllers\ContactoController;
-use App\Models\Propiedad;
+use App\Http\Controllers\SitioController;
+use Illuminate\Support\Facades\Route;
 
+/* ---------------------------------------------------------------- Páginas */
+Route::get('/', [SitioController::class, 'inicio'])->name('home');
+Route::get('/propiedades', [SitioController::class, 'propiedades'])->name('propiedades.all');
+Route::get('/propiedades/{slug}', [SitioController::class, 'fichaVenta'])->where('slug', '[a-z0-9-]+')->name('propiedades.show');
+Route::get('/preventas/{slug}', [SitioController::class, 'fichaPreventa'])->where('slug', '[a-z0-9-]+')->name('preventas.show');
+Route::get('/contacto', [SitioController::class, 'contacto'])->name('contacto');
+Route::get('/contacto/gracias', [SitioController::class, 'gracias'])->name('contacto.gracias');
+Route::get('/destacados', [SitioController::class, 'destacados'])->name('destacados');
+Route::get('/legal/aviso-de-privacidad', [SitioController::class, 'avisoDePrivacidad'])->name('privacidad');
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/cargar-mas', [HomeController::class, 'cargarMas'])->name('home.cargarMas');
-Route::get('/buscar', [SearchController::class, 'buscar'])->name('buscar');
-Route::get('/propiedad/{id}', [SearchController::class, 'showProperty'])->name('propiedad.show');
-Route::get('/propiedades', [SearchController::class, 'allProperties'])->name('propiedades.all');
-// routes/web.php
-Route::get('nosotros', function () {
-    // Obtener colonias únicas, sin vacíos y ordenadas
-    $colonias = Propiedad::select('Colonia')
-        ->whereNotNull('Colonia')
-        ->where('Colonia', '!=', '')
-        ->distinct()
-        ->orderBy('Colonia')
-        ->pluck('Colonia')
-        ->filter(function ($value) {
-            return !empty(trim($value));
-        });
+/* ---------------------------------------------------------------- API del frontend (public/js/services) */
+Route::prefix('api')->group(function () {
+    Route::get('/listings', [CatalogoController::class, 'listings']);
+    Route::get('/listings/count', [CatalogoController::class, 'count']);
+    Route::get('/listings/seleccion', [CatalogoController::class, 'seleccion']);
+    Route::get('/listings/{codigo}/similares', [CatalogoController::class, 'similares']);
+    Route::get('/preventas/destacadas', [CatalogoController::class, 'preventasDestacadas']);
+    Route::get('/zonas', [CatalogoController::class, 'zonas']);
+    Route::post('/prospectos', [ContactoController::class, 'prospecto'])->middleware('throttle:10,1')->name('prospectos.store');
+});
 
-    // Obtener tipos de entrega únicos, sin vacíos
-    $tiposEntrega = Propiedad::select('Entrega Inmediata/Preventa')
-        ->whereNotNull('Entrega Inmediata/Preventa')
-        ->where('Entrega Inmediata/Preventa', '!=', '')
-        ->distinct()
-        ->orderBy('Entrega Inmediata/Preventa')
-        ->pluck('Entrega Inmediata/Preventa')
-        ->filter(function ($value) {
-            return !empty(trim($value));
-        });
+/* ---------------------------------------------------------------- URLs del sitio anterior (301) */
+Route::get('/propiedad/{id}', [SitioController::class, 'propiedadAnterior'])->whereNumber('id')->name('propiedad.show');
+Route::get('/buscar', [SitioController::class, 'buscarAnterior'])->name('buscar');
+Route::permanentRedirect('/nosotros', '/#somos')->name('nosotros');
+Route::permanentRedirect('/privacidad', '/legal/aviso-de-privacidad');
 
-    $idsDestacados = [1964, 1963, 1904, 1909];
-
-    $propiedadesDestacadas = Propiedad::whereIn('id', $idsDestacados)->get();
-
-    $propiedadesRandom = Propiedad::whereNotIn('id', $idsDestacados)
-        ->latest()
-        ->limit(6)
-        ->get();
-
-    $propiedadesDestacadasHome = $propiedadesDestacadas->merge($propiedadesRandom);
-
-    return view('nosotros', compact('colonias', 'tiposEntrega', 'propiedadesDestacadasHome'));
-})->name('nosotros');
-
-Route::view('/privacidad', 'privacidad')->name('privacidad');
+// Formularios del sitio anterior (páginas en caché o enlaces viejos).
 Route::post('/contacto/enviar', [ContactoController::class, 'enviar'])->name('contacto.enviar');
 Route::post('/contacto/enviar-nosotros', [ContactoController::class, 'enviarNosotros'])->name('contacto.enviarNosotros');
-Route::get('/contacto/gracias', function () {
-    $colonias = \App\Models\Propiedad::select('Colonia')
-        ->whereNotNull('Colonia')->where('Colonia', '!=', '')
-        ->distinct()->orderBy('Colonia')->pluck('Colonia')
-        ->filter(fn($v) => !empty(trim($v)));
-
-    $tiposEntrega = \App\Models\Propiedad::select('Entrega Inmediata/Preventa')
-        ->whereNotNull('Entrega Inmediata/Preventa')->where('Entrega Inmediata/Preventa', '!=', '')
-        ->distinct()->orderBy('Entrega Inmediata/Preventa')->pluck('Entrega Inmediata/Preventa')
-        ->filter(fn($v) => !empty(trim($v)));
-
-    return view('gracias', compact('colonias', 'tiposEntrega'));
-})->name('contacto.gracias');
-// Route::get('/propiedades', function () {
-//     return view('propiedades');
-// });
-
-
-// Route::get('/propiedad', function () {
-//     return view('propiedad');
-// });

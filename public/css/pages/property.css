@@ -1,0 +1,203 @@
+/* Ficha de propiedad (/propiedades/{slug}/, RF-40 a RF-54) y de preventa (/preventas/{slug}/, RF-56).
+   Móvil: carrusel de fotos a todo el ancho con contador, datos en una columna y barra fija con
+   «Agendar visita» y «Llamar». Escritorio (≥64em): retícula de 5 fotos y panel de contacto fijo a la derecha.
+   Sin cajas ni sombras: filetes finos y la tipografía del sitio (Hanken; Newsreader itálica solo en <em>). */
+
+/* ---------- Ruta ---------- */
+.breadcrumb { padding-block: var(--space-s); font-size: var(--step--2); color: var(--text-secondary); }
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; margin: 0; padding: 0; list-style: none; }
+.breadcrumb li:not(:last-child)::after { content: "/"; margin-left: 0.5rem; color: var(--color-stone); }
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover { color: var(--text-primary); text-decoration: underline; }
+.breadcrumb [aria-current] { color: var(--text-primary); }
+
+/* ---------- Galería ---------- */
+.ficha-gallery { position: relative; }
+.ficha-gallery__track {
+  display: flex; gap: var(--photo-gap); margin: 0 calc(var(--gutter) * -1); padding: 0; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.ficha-gallery__track::-webkit-scrollbar { display: none; }
+.ficha-gallery__item { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 3; background: var(--surface-tint); overflow: hidden; }
+.ficha-gallery__open { display: block; width: 100%; height: 100%; }
+.ficha-gallery__open img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-l) var(--ease-out); }
+.ficha-gallery__open:hover img { transform: scale(1.015); }
+.ficha-gallery__open:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; }
+.ficha-gallery__count {
+  position: absolute; right: var(--space-s); bottom: var(--space-s); margin: 0;
+  padding: 0.3rem 0.55rem; background: rgb(10 14 20 / 0.6); color: #fff; font-size: var(--step--2); pointer-events: none;
+}
+.ficha-gallery__all { display: none; }
+
+@media (min-width: 48em) {
+  .ficha-gallery__track {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
+    height: clamp(26rem, 58vh, 42rem); margin: 0; overflow: visible;
+  }
+  .ficha-gallery__item { aspect-ratio: auto; }
+  .ficha-gallery__item:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
+  .ficha-gallery__item:nth-child(n + 6) { display: none; }   /* el resto se ve en el visor */
+  .ficha-gallery__count { display: none; }
+  .ficha-gallery__all { display: inline-flex; position: absolute; right: var(--space-s); bottom: var(--space-s); }
+}
+
+/* ---------- Columnas ---------- */
+.ficha__layout { display: grid; gap: var(--space-xl); padding-top: var(--space-l); }
+@media (min-width: 64em) {
+  .ficha__layout { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-2xl); padding-top: var(--space-xl); }
+  .ficha__aside { position: relative; }
+  .ficha-panel { position: sticky; top: calc(var(--header-h, 4rem) + var(--space-m)); }
+}
+
+/* ---------- Encabezado de la ficha ---------- */
+.ficha__eyebrow { margin: 0 0 var(--space-xs); font-size: var(--step--2); color: var(--text-secondary); }
+.ficha__status { color: var(--color-navy); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.6875rem; }
+.ficha__title { margin: 0; font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 400; }
+.ficha__place { margin: var(--space-2xs) 0 0; font-size: var(--step-0); color: var(--text-secondary); }
+.ficha__price { margin: var(--space-m) 0 0; font-size: var(--step-2); font-weight: 500; letter-spacing: -0.01em; }
+
+.ficha__keys {
+  display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--space-m) var(--space-xl);
+  margin: var(--space-l) 0 0; padding: var(--space-m) 0; list-style: none;
+  border-top: var(--hairline); border-bottom: var(--hairline);
+}
+.ficha__keys li { display: grid; gap: 0.1rem; }
+@media (min-width: 40em) {
+  .ficha__keys { display: flex; flex-wrap: wrap; }
+}
+.ficha__key-value { font-size: var(--step-1); line-height: 1.1; }
+.ficha__key-label { font-size: var(--step--2); color: var(--text-secondary); }
+
+/* ---------- Secciones ---------- */
+.ficha__section { margin-top: var(--space-2xl); }
+.ficha__h2 { margin: 0 0 var(--space-m); font-family: var(--font-sans); font-size: var(--step-1); font-weight: 500; letter-spacing: -0.01em; }
+
+.ficha__description { display: grid; gap: var(--space-s); max-width: 68ch; font-size: var(--step-0); line-height: 1.6; color: var(--text-primary); }
+.ficha__description p { margin: 0; }
+.ficha__description.is-clamped { max-height: 9.6em; overflow: hidden; mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+.ficha__readmore { margin-top: var(--space-2xs); padding: 0; border: 0; background: none; cursor: pointer; }
+
+.ficha__specs { display: grid; margin: 0; }
+.ficha__specs > div { display: flex; justify-content: space-between; gap: var(--space-m); padding: 0.8rem 0; border-bottom: var(--hairline); font-size: var(--step--1); }
+.ficha__specs dt { color: var(--text-secondary); }
+.ficha__specs dd { margin: 0; text-align: right; }
+@media (min-width: 40em) { .ficha__specs { grid-template-columns: 1fr 1fr; column-gap: var(--space-xl); } }
+
+.ficha__amenities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs) var(--space-l); margin: 0; padding: 0; list-style: none; font-size: var(--step--1); }
+.ficha__amenities li { display: flex; align-items: baseline; gap: 0.6rem; }
+.ficha__amenities li::before { content: ""; flex: none; width: 0.375rem; height: 0.375rem; background: var(--color-navy); transform: translateY(-0.1em); }
+@media (min-width: 48em) { .ficha__amenities { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Móvil: foto a todo el ancho y texto debajo; desde 48em, foto cuadrada a la izquierda */
+.ficha__zone { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-m); align-items: center; }
+.ficha__zone-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-tint); }
+.ficha__zone-media img { width: 100%; height: 100%; object-fit: cover; }
+.ficha__zone-text { display: grid; gap: var(--space-2xs); font-size: var(--step--1); color: var(--text-secondary); }
+.ficha__zone-text p { margin: 0; }
+.ficha__zone-name { font-size: var(--step-1); color: var(--text-primary); }
+.ficha__zone-name span { color: var(--text-secondary); font-size: var(--step-0); }
+@media (min-width: 48em) { .ficha__zone { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } .ficha__zone-media { aspect-ratio: 1; } }
+/* Mapa de Google Maps (columna "Link Maps" de la base de datos) */
+.ficha__map { margin-top: var(--space-m); aspect-ratio: 16 / 10; background: var(--surface-tint); }
+.ficha__map iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Preventa (RF-56): tipologías, avance de obra y esquema de pago ---------- */
+.ficha-units { margin: 0; padding: 0; list-style: none; border-top: var(--hairline); }
+.ficha-unit {
+  display: grid; grid-template-columns: 1fr auto; gap: 0.15rem var(--space-m);
+  padding: var(--space-s) 0; border-bottom: var(--hairline); font-size: var(--step--1);
+}
+.ficha-unit p { margin: 0; }
+.ficha-unit__name { font-size: var(--step-0); font-weight: 500; }
+.ficha-unit__specs { grid-column: 1; color: var(--text-secondary); }
+.ficha-unit__price { grid-column: 2; grid-row: 1; text-align: right; font-weight: 500; }
+.ficha-unit__stock { grid-column: 2; grid-row: 2; text-align: right; color: var(--text-secondary); }
+@media (min-width: 48em) {
+  .ficha-unit { grid-template-columns: 9rem 1fr auto 8rem; align-items: baseline; }
+  .ficha-unit__specs { grid-column: 2; }
+  .ficha-unit__price, .ficha-unit__stock { grid-row: 1; }
+  .ficha-unit__price { grid-column: 3; }
+  .ficha-unit__stock { grid-column: 4; }
+}
+
+.ficha-progress { display: grid; gap: var(--space-xs); max-width: 40rem; }
+.ficha-progress__head { display: flex; justify-content: space-between; margin: 0; font-size: var(--step-0); }
+.ficha-progress__bar { height: 0.375rem; background: var(--color-line); }
+.ficha-progress__bar span { display: block; width: var(--progress, 0%); height: 100%; background: var(--color-navy); }
+.ficha-progress__note { margin: 0; font-size: var(--step--2); color: var(--text-secondary); }
+
+.ficha-plan { display: grid; gap: var(--space-m); margin: 0; padding: 0; list-style: none; }
+.ficha-plan li { display: grid; gap: 0.15rem; padding-top: var(--space-s); border-top: 1px solid var(--color-ink); }
+.ficha-plan__pct { font-size: var(--step-2); line-height: 1.1; }
+.ficha-plan__label { font-size: var(--step--1); font-weight: 500; }
+.ficha-plan__note { font-size: var(--step--2); color: var(--text-secondary); }
+.ficha-plan__foot { margin: var(--space-s) 0 0; font-size: var(--step--2); color: var(--text-secondary); }
+@media (min-width: 40em) { .ficha-plan { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-l); } }
+
+.ficha__legal { margin: var(--space-2xl) 0 0; max-width: 72ch; font-size: var(--step--2); color: var(--text-secondary); }
+
+/* ---------- Panel de contacto ---------- */
+.ficha-panel { display: grid; gap: var(--space-xs); padding: var(--space-l); border: var(--hairline); }
+.ficha-panel__price { margin: 0; font-size: var(--step-2); font-weight: 500; letter-spacing: -0.01em; }
+.ficha-panel__meta { margin: 0 0 var(--space-xs); font-size: var(--step--1); color: var(--text-secondary); }
+.ficha-panel__cta { width: 100%; min-height: 3rem; }
+.ficha-panel__tools { display: flex; flex-wrap: wrap; gap: 0 var(--space-m); margin-top: var(--space-2xs); }
+.ficha-panel__note { margin: 0; font-size: var(--step--2); color: var(--text-secondary); }
+.ficha-panel__note a { color: var(--text-primary); white-space: nowrap; }
+.ficha-panel__status { margin: 0; font-size: var(--step--2); color: var(--color-navy); }
+.ficha-panel__status:empty { display: none; }
+
+.ficha-tool {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0;
+  border: 0; background: none; color: var(--text-primary); font-size: var(--step--1); cursor: pointer;
+}
+.ficha-tool[hidden] { display: none; }
+.ficha-tool svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ficha-tool[aria-pressed="true"] svg { fill: var(--color-navy); stroke: var(--color-navy); }
+.ficha-tool:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ---------- Móvil: barra fija (RF-47) con la acción principal y WhatsApp; el panel queda con Compartir y el teléfono ---------- */
+.ficha-bar {
+  position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+  display: grid; grid-template-columns: 1fr auto; gap: var(--space-xs);
+  padding: var(--space-xs) var(--gutter) max(var(--space-xs), env(safe-area-inset-bottom));
+  background: #fff; border-top: 1px solid var(--color-line);
+}
+.ficha-bar .button { min-height: 3rem; }
+.ficha-bar__wa { width: 3rem; padding: 0; }   /* cuadrado, como todos los botones del sistema */
+.ficha-bar__wa .button__icon { width: 1.5rem; height: 1.5rem; }
+@media (max-width: 63.99em) {
+  .ficha { padding-bottom: 5rem; }
+  .ficha-panel { padding: 0; border: 0; }
+  .ficha-panel :is(.ficha-panel__price, .ficha-panel__meta, .ficha-panel__cta) { display: none; }
+}
+@media (min-width: 64em) { .ficha-bar { display: none; } }
+
+/* ---------- Agendar visita ---------- */
+.visit-dialog { width: min(100% - 2rem, 40rem); max-height: min(92dvh, 52rem); padding: var(--space-l); border: 0; background: #fff; color: var(--text-primary); overflow: auto; }
+.visit-dialog::backdrop { background: rgb(8 12 18 / 0.6); }
+.visit-dialog__head { display: flex; justify-content: space-between; align-items: start; gap: var(--space-m); margin-bottom: var(--space-l); }
+.visit-dialog__title { margin: 0; font-family: var(--font-sans); font-size: var(--step-2); font-weight: 400; letter-spacing: -0.01em; }
+.visit-dialog__meta { margin: var(--space-3xs) 0 0; font-size: var(--step--1); color: var(--text-secondary); }
+.visit-dialog__close { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-line); background: none; color: inherit; cursor: pointer; }
+.visit-dialog__close:hover { border-color: var(--color-ink); }
+.visit-dialog__close svg, .lightbox__btn svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+@media (max-width: 39.99em) { .visit-dialog { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: var(--space-m) var(--gutter); } }
+
+/* ---------- Visor de fotos ---------- */
+.lightbox { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #0b0f14; color: #fff; overflow: hidden; }
+.lightbox::backdrop { background: #0b0f14; }
+.lightbox__bar { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: var(--space-s) var(--gutter); }
+.lightbox__count { margin: 0; font-size: var(--step--1); }
+.lightbox__track { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.lightbox__track::-webkit-scrollbar { display: none; }
+.lightbox__slide { flex: 0 0 100%; display: grid; place-items: center; padding: 4rem var(--gutter); scroll-snap-align: start; }
+.lightbox__slide { min-height: 0; }
+.lightbox__slide img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 8rem); object-fit: contain; }
+.lightbox__btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(255 255 255 / 0.35); background: rgb(11 15 20 / 0.4); color: #fff; cursor: pointer; }
+.lightbox__btn:hover { background: rgb(255 255 255 / 0.12); }
+.lightbox__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.lightbox__nav { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); }
+.lightbox__nav--prev { left: var(--gutter); }
+.lightbox__nav--next { right: var(--gutter); }
+@media (hover: none) and (max-width: 47.99em) { .lightbox__nav { display: none; } }   /* en el teléfono se desliza */

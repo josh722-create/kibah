@@ -1,0 +1,49 @@
+/* Formulario de contacto: campos en caja con etiqueta visible dentro y estados accesibles. */
+
+.contact-form { display: grid; gap: var(--space-s); }
+.contact-form__row { display: grid; gap: var(--space-s); }
+@media (min-width: 40em) { .contact-form__row--2 { grid-template-columns: 1fr 1fr; } }
+
+/* Campo en caja: etiqueta pequeña arriba y valor debajo, ambos dentro del recuadro.
+   El recuadro lo dibuja ::before sobre las dos primeras filas; el error queda fuera, debajo. */
+.field { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.field::before {
+  content: ""; grid-row: 1 / 3; grid-column: 1; pointer-events: none;
+  border: 1px solid var(--color-stone); background: var(--color-paper);
+  transition: border-color var(--duration-s) ease, box-shadow var(--duration-s) ease;
+}
+.field:hover::before { border-color: var(--color-ink-soft); }
+.field:focus-within::before { border-color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
+.field:has([aria-invalid="true"])::before { border-color: #a1281d; box-shadow: inset 0 0 0 1px #a1281d; }
+.field__label {
+  grid-row: 1; grid-column: 1; position: relative; z-index: 1;
+  padding: 0.7rem 0.875rem 0; font-size: var(--step--2); line-height: 1.2; color: var(--text-secondary); cursor: text;
+}
+.field__label .is-optional { opacity: 0.8; }
+.field:has([required]) .field__label::after { content: " *"; }
+.field__control {
+  grid-row: 2; grid-column: 1; position: relative; z-index: 1;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.15rem 0.875rem 0.65rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1rem;   /* 16 px: sin zoom en iOS */
+}
+textarea.field__control { min-height: 7.5rem; resize: vertical; }
+select.field__control { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2312171d'/%3E%3C/svg%3E") right 0.875rem center / 0.75rem no-repeat; padding-right: 2.5rem; cursor: pointer; }
+.field__control:focus { outline: none; }
+.field__error { grid-row: 3; margin-top: 0.35rem; font-size: var(--step--1); color: #a1281d; }
+.field__error:empty { display: none; }
+
+.check { display: grid; margin-top: var(--space-3xs); grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; font-size: var(--step--1); color: var(--text-secondary); }
+.check input { width: 1.125rem; height: 1.125rem; margin: 0.15rem 0 0; accent-color: var(--color-ink); cursor: pointer; }
+.check a { color: var(--text-primary); }
+
+.contact-form__actions { display: grid; gap: var(--space-s); margin-top: var(--space-2xs); }
+.contact-form__actions .button { width: 100%; min-height: 3.25rem; }
+.contact-form__status { font-size: var(--step--1); }
+.contact-form__status[data-state="success"] { color: #2f5d3a; }
+.contact-form__status[data-state="error"] { color: #a1281d; }

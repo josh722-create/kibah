@@ -1,0 +1,11 @@
+/* Dirección C · tipografía mixta, en todas las páginas con data-type="c" en <html>:
+   Hanken Grotesk en titulares (variables en tokens.css) y Newsreader itálica solo en los <em> de énfasis. */
+[data-type="c"] :is(h1, h2, h3, .t-display, .t-editorial, .t-h2, .t-h3, .statement) em {
+  font-family: "Newsreader", var(--font-fallback-serif);
+  font-style: italic;
+  font-weight: 340;
+  letter-spacing: -0.01em;
+  font-size: 1.06em;            /* la itálica de Newsreader es más baja que Hanken: se compensa */
+}
+[data-type="c"] .t-h2 { font-size: clamp(1.875rem, 1.4rem + 1.9vw, 3.375rem); line-height: 1.02; }   /* 30 → 54 px */
+

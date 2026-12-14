@@ -1,0 +1,34 @@
+/* Video de fondo de portada (js/components/hero-video.js).
+   El <video> se superpone a la imagen de respaldo y solo aparece cuando ya se reproduce (.is-playing),
+   así nunca hay un recuadro negro. Botón de pausa discreto: solo icono, cuadrado y semitransparente (44 px); el texto queda para lectores de pantalla (WCAG 2.2.2); la página decide dónde colocarlo. */
+
+.hero-video { position: absolute; inset: 0; }
+.hero-video > picture,
+.hero-video img,
+.hero-video > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-video > video { opacity: 0; transition: opacity var(--duration-l) ease; }
+.is-playing .hero-video > video,
+.hero-video.is-playing > video { opacity: 1; }   /* la clase la pone hero-video.js en el contenedor [data-hero-video] */
+
+.hero-video__toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;               /* 44 px: área táctil mínima */
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 0;
+  background: rgb(10 14 20 / 0.28);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity var(--duration-s) ease, background-color var(--duration-s) ease;
+}
+.hero-video__toggle:hover,
+.hero-video__toggle:focus-visible { opacity: 1; background: rgb(10 14 20 / 0.5); }
+.hero-video__toggle[hidden] { display: none; }
+.hero-video__toggle svg { width: 1.125rem; height: 1.125rem; }
+.hero-video__toggle .is-play { display: none; }
+.hero-video__toggle[data-state="paused"] .is-play { display: block; }
+.hero-video__toggle[data-state="paused"] .is-pause { display: none; }
+.hero-video__toggle:focus-visible { outline: 2px solid var(--color-ivory); outline-offset: 2px; }

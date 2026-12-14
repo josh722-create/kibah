@@ -1,0 +1,547 @@
+{
+  "_note": "Preventas simuladas (D-01: concepto distinto de 'Servicios para desarrolladores'). Nombres de desarrollos ficticios. Imágenes, tipologías, avance de obra y esquema de pago provisionales e ilustrativos.",
+  "items": [
+    {
+      "id": "PV-201",
+      "slug": "ahuehuete-residencial",
+      "name": "Ahuehuete Residencial",
+      "featured": true,
+      "zoneId": "bosques-de-las-lomas",
+      "priceFrom": {
+        "amount": 16900000,
+        "currency": "MXN"
+      },
+      "delivery": "4.º trimestre de 2027",
+      "bedroomsRange": [
+        3,
+        4
+      ],
+      "areaRange": [
+        240,
+        410
+      ],
+      "unitsAvailable": 9,
+      "image": {
+        "src": "/assets/img/provisional/preventa-01.jpg",
+        "alt": "Edificio residencial con terrazas ajardinadas y celosías de madera",
+        "provisional": true,
+        "width": 1400,
+        "height": 1750
+      },
+      "type": "departamento",
+      "bathroomsRange": [
+        3,
+        4.5
+      ],
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/preventa-01.jpg",
+          "alt": "Edificio residencial con terrazas ajardinadas y celosías de madera",
+          "provisional": true,
+          "width": 1400,
+          "height": 1750
+        },
+        {
+          "src": "/assets/img/provisional/catalogo-hero-1200.jpg",
+          "alt": "Fachada con balcones ajardinados y muros de travertino (imagen ilustrativa)",
+          "width": 1200,
+          "height": 670,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-02.jpg",
+          "alt": "Estancia con techo de madera y muros de vidrio (render ilustrativo)",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Sala y comedor luminosos con piso de madera (render ilustrativo)",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural (imagen ilustrativa)",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        }
+      ],
+      "totalUnits": 24,
+      "levels": 8,
+      "progress": {
+        "percent": 35,
+        "stage": "Estructura",
+        "updated": "noviembre de 2026"
+      },
+      "amenities": [
+        "Alberca techada",
+        "Gimnasio",
+        "Jardín de 1,200 m²",
+        "Salón de eventos",
+        "Ludoteca",
+        "Vigilancia 24 h",
+        "Elevadores privados",
+        "Bodega por unidad",
+        "Carga para autos eléctricos"
+      ],
+      "units": [
+        {
+          "name": "Tipo A",
+          "area": 240,
+          "bedrooms": 3,
+          "bathrooms": 3,
+          "parking": 2,
+          "priceFrom": 16900000,
+          "available": 4
+        },
+        {
+          "name": "Tipo B",
+          "area": 310,
+          "bedrooms": 3,
+          "bathrooms": 3.5,
+          "parking": 3,
+          "priceFrom": 21400000,
+          "available": 3
+        },
+        {
+          "name": "Penthouse",
+          "area": 410,
+          "bedrooms": 4,
+          "bathrooms": 4.5,
+          "parking": 4,
+          "priceFrom": 29800000,
+          "available": 2
+        }
+      ],
+      "description": [
+        "Ahuehuete Residencial reúne 24 departamentos en ocho niveles, rodeados por un jardín de 1,200 m² con árboles que se conservan desde el proyecto original del terreno.",
+        "Cada unidad tiene terraza con jardinera, ventanales de piso a techo y elevador con acceso directo. Los penthouses suman roof garden privado con vista a la barranca.",
+        "Bosques de las Lomas ofrece calles tranquilas, colegios a pocos minutos y salida rápida a Santa Fe y al Periférico."
+      ],
+      "paymentPlan": [
+        {
+          "label": "Enganche",
+          "percent": 30,
+          "note": "Al firmar el contrato de compraventa"
+        },
+        {
+          "label": "Durante la obra",
+          "percent": 40,
+          "note": "En mensualidades hasta la entrega"
+        },
+        {
+          "label": "Contra entrega",
+          "percent": 30,
+          "note": "Con crédito hipotecario o recursos propios"
+        }
+      ]
+    },
+    {
+      "id": "PV-205",
+      "slug": "patio-durango",
+      "name": "Patio Durango",
+      "featured": true,
+      "zoneId": "condesa",
+      "priceFrom": {
+        "amount": 9800000,
+        "currency": "MXN"
+      },
+      "delivery": "2.º trimestre de 2027",
+      "bedroomsRange": [
+        2,
+        3
+      ],
+      "areaRange": [
+        120,
+        205
+      ],
+      "unitsAvailable": 14,
+      "image": {
+        "src": "/assets/img/provisional/preventa-02.jpg",
+        "alt": "Fachada contemporánea clara con balcones",
+        "provisional": true,
+        "width": 1400,
+        "height": 2100
+      },
+      "type": "departamento",
+      "bathroomsRange": [
+        1,
+        2.5
+      ],
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/preventa-02.jpg",
+          "alt": "Fachada contemporánea clara con balcones",
+          "provisional": true,
+          "width": 1400,
+          "height": 2100
+        },
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Sala y comedor luminosos con piso de madera (render ilustrativo)",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior (imagen ilustrativa)",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-02.jpg",
+          "alt": "Estancia con techo de madera y muros de vidrio (render ilustrativo)",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/vende.jpg",
+          "alt": "Escalera flotante de madera sobre muro de concreto (imagen ilustrativa)",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        }
+      ],
+      "totalUnits": 32,
+      "levels": 6,
+      "progress": {
+        "percent": 60,
+        "stage": "Fachadas e instalaciones",
+        "updated": "noviembre de 2026"
+      },
+      "amenities": [
+        "Roof garden",
+        "Gimnasio",
+        "Coworking",
+        "Bicicletero",
+        "Pet area",
+        "Vigilancia 24 h",
+        "Bodega por unidad"
+      ],
+      "units": [
+        {
+          "name": "Tipo A",
+          "area": 120,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "parking": 1,
+          "priceFrom": 9800000,
+          "available": 6
+        },
+        {
+          "name": "Tipo B",
+          "area": 160,
+          "bedrooms": 2,
+          "bathrooms": 2,
+          "parking": 2,
+          "priceFrom": 12900000,
+          "available": 5
+        },
+        {
+          "name": "Tipo C",
+          "area": 205,
+          "bedrooms": 3,
+          "bathrooms": 2.5,
+          "parking": 2,
+          "priceFrom": 16400000,
+          "available": 3
+        }
+      ],
+      "description": [
+        "Patio Durango son 32 departamentos alrededor de un patio central arbolado, a una cuadra de avenida Ámsterdam.",
+        "Los departamentos tienen doble orientación para ventilación cruzada, pisos de encino y cocina abierta. El roof garden común mira hacia el parque México.",
+        "La Condesa permite hacer casi todo a pie: parques, cafés, restaurantes y comercio de barrio."
+      ],
+      "paymentPlan": [
+        {
+          "label": "Enganche",
+          "percent": 30,
+          "note": "Al firmar el contrato de compraventa"
+        },
+        {
+          "label": "Durante la obra",
+          "percent": 40,
+          "note": "En mensualidades hasta la entrega"
+        },
+        {
+          "label": "Contra entrega",
+          "percent": 30,
+          "note": "Con crédito hipotecario o recursos propios"
+        }
+      ]
+    },
+    {
+      "id": "PV-209",
+      "slug": "torre-alcanfor",
+      "name": "Torre Alcanfor",
+      "featured": true,
+      "zoneId": "polanco",
+      "priceFrom": {
+        "amount": 21500000,
+        "currency": "MXN"
+      },
+      "delivery": "1.er trimestre de 2028",
+      "bedroomsRange": [
+        2,
+        4
+      ],
+      "areaRange": [
+        180,
+        360
+      ],
+      "unitsAvailable": 6,
+      "image": {
+        "src": "/assets/img/provisional/preventa-03.jpg",
+        "alt": "Detalle de fachada con balcones curvos de concreto",
+        "provisional": true,
+        "width": 1400,
+        "height": 933
+      },
+      "type": "departamento",
+      "bathroomsRange": [
+        2,
+        4
+      ],
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/preventa-03.jpg",
+          "alt": "Detalle de fachada con balcones curvos de concreto",
+          "provisional": true,
+          "width": 1400,
+          "height": 933
+        },
+        {
+          "src": "/assets/img/provisional/prop-02.jpg",
+          "alt": "Estancia con techo de madera y muros de vidrio (render ilustrativo)",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Sala y comedor luminosos con piso de madera (render ilustrativo)",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural (imagen ilustrativa)",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/contacto.jpg",
+          "alt": "Ventanal con cortinas de lino y planta de interior (imagen ilustrativa)",
+          "width": 1400,
+          "height": 2487,
+          "provisional": true
+        }
+      ],
+      "totalUnits": 40,
+      "levels": 14,
+      "progress": {
+        "percent": 15,
+        "stage": "Cimentación",
+        "updated": "noviembre de 2026"
+      },
+      "amenities": [
+        "Alberca en roof garden",
+        "Gimnasio",
+        "Spa",
+        "Business center",
+        "Salón de eventos",
+        "Concierge",
+        "Vigilancia 24 h",
+        "Valet parking",
+        "Carga para autos eléctricos"
+      ],
+      "units": [
+        {
+          "name": "Tipo A",
+          "area": 180,
+          "bedrooms": 2,
+          "bathrooms": 2,
+          "parking": 2,
+          "priceFrom": 21500000,
+          "available": 3
+        },
+        {
+          "name": "Tipo B",
+          "area": 260,
+          "bedrooms": 3,
+          "bathrooms": 3,
+          "parking": 3,
+          "priceFrom": 30900000,
+          "available": 2
+        },
+        {
+          "name": "Penthouse",
+          "area": 360,
+          "bedrooms": 4,
+          "bathrooms": 4,
+          "parking": 4,
+          "priceFrom": 42500000,
+          "available": 1
+        }
+      ],
+      "description": [
+        "Torre Alcanfor es una torre de 14 niveles con 40 departamentos y servicios tipo hotel: concierge, valet parking y spa.",
+        "Las plantas son libres de columnas interiores, con altura de 2.9 m y vistas hacia el bosque de Chapultepec desde los niveles superiores.",
+        "Polanco concentra restaurantes, tiendas y oficinas a distancia caminable, con conexión directa a Reforma y al Periférico."
+      ],
+      "paymentPlan": [
+        {
+          "label": "Enganche",
+          "percent": 30,
+          "note": "Al firmar el contrato de compraventa"
+        },
+        {
+          "label": "Durante la obra",
+          "percent": 40,
+          "note": "En mensualidades hasta la entrega"
+        },
+        {
+          "label": "Contra entrega",
+          "percent": 30,
+          "note": "Con crédito hipotecario o recursos propios"
+        }
+      ]
+    },
+    {
+      "id": "PV-213",
+      "slug": "casas-del-carmen",
+      "name": "Casas del Carmen",
+      "featured": false,
+      "zoneId": "san-angel",
+      "type": "casa",
+      "priceFrom": {
+        "amount": 24800000,
+        "currency": "MXN"
+      },
+      "delivery": "2.º trimestre de 2028",
+      "bedroomsRange": [
+        3,
+        4
+      ],
+      "bathroomsRange": [
+        3.5,
+        4.5
+      ],
+      "areaRange": [
+        360,
+        450
+      ],
+      "unitsAvailable": 4,
+      "image": {
+        "src": "/assets/img/provisional/preventa-02.jpg",
+        "alt": "Fachada contemporánea clara con balcones",
+        "provisional": true,
+        "width": 1400,
+        "height": 2100
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/provisional/preventa-02.jpg",
+          "alt": "Fachada contemporánea clara con balcones",
+          "provisional": true,
+          "width": 1400,
+          "height": 2100
+        },
+        {
+          "src": "/assets/img/provisional/prop-06.jpg",
+          "alt": "Fachada de concreto con vegetación (imagen ilustrativa)",
+          "width": 1400,
+          "height": 1750,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/vende.jpg",
+          "alt": "Escalera flotante de madera sobre muro de concreto (imagen ilustrativa)",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/prop-03.jpg",
+          "alt": "Sala y comedor luminosos con piso de madera (render ilustrativo)",
+          "width": 1400,
+          "height": 933,
+          "provisional": true
+        },
+        {
+          "src": "/assets/img/provisional/somos.jpg",
+          "alt": "Detalle de muro de piedra iluminado por luz natural (imagen ilustrativa)",
+          "width": 1600,
+          "height": 2400,
+          "provisional": true
+        }
+      ],
+      "totalUnits": 8,
+      "levels": 3,
+      "progress": {
+        "percent": 10,
+        "stage": "Cimentación",
+        "updated": "noviembre de 2026"
+      },
+      "amenities": [
+        "Acceso controlado",
+        "Calle privada",
+        "Jardín propio",
+        "Terraza",
+        "Cuarto de servicio",
+        "Vigilancia 24 h"
+      ],
+      "units": [
+        {
+          "name": "Casa A",
+          "area": 360,
+          "bedrooms": 3,
+          "bathrooms": 3.5,
+          "parking": 3,
+          "priceFrom": 24800000,
+          "available": 2
+        },
+        {
+          "name": "Casa B",
+          "area": 450,
+          "bedrooms": 4,
+          "bathrooms": 4.5,
+          "parking": 4,
+          "priceFrom": 31200000,
+          "available": 2
+        }
+      ],
+      "description": [
+        "Casas del Carmen es una privada de ocho casas en tres niveles, en una calle empedrada de San Ángel.",
+        "Cada casa tiene jardín propio, terraza en el último nivel y muros de piedra volcánica que retoman la arquitectura del barrio.",
+        "San Ángel conserva su traza colonial, sus plazas y su mercado del sábado, con buena salida a Periférico y a Insurgentes."
+      ],
+      "paymentPlan": [
+        {
+          "label": "Enganche",
+          "percent": 30,
+          "note": "Al firmar el contrato de compraventa"
+        },
+        {
+          "label": "Durante la obra",
+          "percent": 40,
+          "note": "En mensualidades hasta la entrega"
+        },
+        {
+          "label": "Contra entrega",
+          "percent": 30,
+          "note": "Con crédito hipotecario o recursos propios"
+        }
+      ]
+    }
+  ]
+}

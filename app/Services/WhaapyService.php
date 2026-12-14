@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -12,12 +13,17 @@ use Illuminate\Support\Facades\Log;
  *
  * Flujo por lead:
  *  1. Crear el contacto (o actualizarlo si el teléfono ya existía).
- *  2. Asignarlo al asesor configurado y ponerle el tag "pagina web".
- *  3. Avisar al asesor por WhatsApp con un template aprobado.
+ *  2. Asignarlo al asesor en turno (reparto parejo entre WHAAPY_AGENTS) y
+ *     ponerle el tag "pagina web". Si el contacto ya era de uno de esos
+ *     asesores, se queda con él y no gasta turno.
+ *  3. Avisar por WhatsApp, con un template aprobado, al asesor que lo recibió.
  */
 class WhaapyService
 {
     public const TAG = 'pagina web';
+
+    /** Clave de caché con la posición del siguiente asesor en la rotación. */
+    public const TURNO_KEY = 'whaapy:turno_asesor';
 
     private array $config;
 
@@ -78,15 +84,66 @@ class WhaapyService
             return false;
         }
 
-        $contact = $this->upsertContact($this->buildContactPayload($lead));
+        $agents = $this->agents();
+        $turno  = $agents === [] ? null : (int) Cache::get(self::TURNO_KEY, 0) % count($agents);
+        $agent  = $turno === null ? null : $agents[$turno];
 
-        if ($contact === null) {
+        $result = $this->upsertContact(
+            $this->buildContactPayload($lead, $agent['id'] ?? null),
+            array_column($agents, 'id')
+        );
+
+        if ($result === null) {
             return false;
         }
 
-        $this->notifyAdvisor($lead);
+        // El turno solo avanza si el lead de verdad se le asignó al asesor en turno.
+        if ($agent !== null && $result['agent_id'] === $agent['id']) {
+            Cache::forever(self::TURNO_KEY, ($turno + 1) % count($agents));
+        }
+
+        $phone = null;
+        foreach ($agents as $candidate) {
+            if ($candidate['id'] === $result['agent_id']) {
+                $phone = $candidate['phone'];
+            }
+        }
+
+        $this->notifyAdvisor($lead, $phone);
 
         return true;
+    }
+
+    /**
+     * Asesores entre los que se reparten los leads, en orden de rotación.
+     *
+     * WHAAPY_AGENTS es una lista "uuid:telefono" separada por comas; el teléfono
+     * es opcional (sin él, el lead se asigna pero no se manda aviso). Si está
+     * vacía se usa el asesor único de WHAAPY_AGENT_ID / WHAAPY_NOTIFY_PHONE.
+     *
+     * @return array<int, array{id: string, phone: ?string}>
+     */
+    public function agents(): array
+    {
+        $agents = [];
+
+        foreach (explode(',', (string) ($this->config['agents'] ?? '')) as $entry) {
+            [$id, $phone] = array_pad(explode(':', trim($entry), 2), 2, null);
+            $id = trim((string) $id);
+
+            if ($id !== '') {
+                $agents[] = ['id' => $id, 'phone' => self::normalizePhone($phone)];
+            }
+        }
+
+        if ($agents === [] && ! empty($this->config['agent_id'])) {
+            $agents[] = [
+                'id'    => $this->config['agent_id'],
+                'phone' => self::normalizePhone($this->config['notify_phone'] ?? null),
+            ];
+        }
+
+        return $agents;
     }
 
     /**
@@ -96,7 +153,7 @@ class WhaapyService
      * definidos en Whaapy (GET /contacts/v1/fields): desarrollo, rango_presupuesto,
      * fecha, hora, metros_cuadrados y mensaje. Solo se mandan los que traen valor.
      */
-    public function buildContactPayload(array $lead): array
+    public function buildContactPayload(array $lead, ?string $agentId = null): array
     {
         $customFields = array_filter([
             'desarrollo'        => $lead['desarrollo'] ?? null,
@@ -117,10 +174,10 @@ class WhaapyService
             'notes'         => $this->buildNotes($lead),
         ];
 
-        if (! empty($this->config['agent_id'])) {
-            $payload['assigned_agent_id'] = $this->config['agent_id'];
+        if ($agentId) {
+            $payload['assigned_agent_id'] = $agentId;
         } else {
-            Log::warning('Whaapy: falta WHAAPY_AGENT_ID, el lead se crea sin asesor asignado.');
+            Log::warning('Whaapy: falta WHAAPY_AGENTS (o WHAAPY_AGENT_ID), el lead se crea sin asesor asignado.');
         }
 
         if (! empty($this->config['stage_id'])) {
@@ -132,12 +189,16 @@ class WhaapyService
 
     /**
      * Crea el contacto. Si Whaapy responde 409 (teléfono ya existe), actualiza
-     * el contacto existente conservando sus tags y campos anteriores.
+     * el contacto existente conservando sus tags y campos anteriores. Si ese
+     * contacto ya estaba asignado a uno de $keepAgents, no se le cambia el asesor.
      *
-     * @return array|null  El contacto devuelto por Whaapy, o null si falló.
+     * @param  string[]  $keepAgents  UUIDs de asesores cuya asignación previa se respeta.
+     * @return array{contact: array, agent_id: ?string}|null  null si falló.
      */
-    public function upsertContact(array $payload): ?array
+    public function upsertContact(array $payload, array $keepAgents = []): ?array
     {
+        $agentId = $payload['assigned_agent_id'] ?? null;
+
         try {
             $response = $this->http()->post('/contacts/v1', $payload);
         } catch (\Throwable $e) {
@@ -146,7 +207,7 @@ class WhaapyService
         }
 
         if ($response->successful()) {
-            return $response->json('contact') ?? $response->json() ?? [];
+            return ['contact' => $response->json('contact') ?? $response->json() ?? [], 'agent_id' => $agentId];
         }
 
         if ($response->status() !== 409) {
@@ -167,8 +228,17 @@ class WhaapyService
         unset($update['phone_number'], $update['tags'], $update['source']);
         $update['add_tags'] = [self::TAG];
 
+        $existing = $this->fetchContact($existingId);
+
+        // Un cliente que ya atiende uno de los asesores no se le pasa a otro.
+        $owner = $existing['assigned_agent_id'] ?? null;
+        if ($owner && in_array($owner, $keepAgents, true)) {
+            unset($update['assigned_agent_id']);
+            $agentId = $owner;
+        }
+
         if (! empty($update['notes'])) {
-            $update['notes'] = $this->mergeNotes($this->fetchContact($existingId)['notes'] ?? null, $update['notes']);
+            $update['notes'] = $this->mergeNotes($existing['notes'] ?? null, $update['notes']);
         }
 
         try {
@@ -185,7 +255,7 @@ class WhaapyService
 
         Log::info('Whaapy: lead repetido, se actualizó el contacto existente.', ['contact_id' => $existingId]);
 
-        return $patch->json('contact') ?? $patch->json() ?? [];
+        return ['contact' => $patch->json('contact') ?? $patch->json() ?? [], 'agent_id' => $agentId];
     }
 
     /**
@@ -223,14 +293,14 @@ class WhaapyService
         return $response->json('contact') ?? $response->json() ?? [];
     }
 
-    /** Manda al asesor un template de WhatsApp con los datos del lead. */
-    public function notifyAdvisor(array $lead): bool
+    /** Manda al asesor ($phone) un template de WhatsApp con los datos del lead. */
+    public function notifyAdvisor(array $lead, ?string $phone): bool
     {
-        $to       = self::normalizePhone($this->config['notify_phone'] ?? null);
+        $to       = self::normalizePhone($phone);
         $template = $this->config['notify_template'] ?? null;
 
         if (! $to || ! $template) {
-            Log::warning('Whaapy: no se avisó al asesor, falta WHAAPY_NOTIFY_PHONE o WHAAPY_NOTIFY_TEMPLATE.');
+            Log::warning('Whaapy: no se avisó al asesor, falta su teléfono en WHAAPY_AGENTS o WHAAPY_NOTIFY_TEMPLATE.');
             return false;
         }
 

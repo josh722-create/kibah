@@ -1,0 +1,193 @@
+/* Página de inicio: portadas A y B y composición de las secciones 02–08. */
+
+/* ==========================================================================
+   Portada A · Composición editorial asimétrica
+   Texto + buscador a la izquierda; fotografía vertical que sangra a la derecha;
+   segunda imagen pequeña desplazada para romper la retícula.
+   ========================================================================== */
+.hero-a {
+  position: relative;
+  padding-block: var(--space-m) 0;   /* la separación la da la sección siguiente */
+}
+.hero-a__grid { display: grid; gap: var(--space-xl); }
+
+.hero-a__text { display: grid; gap: var(--space-m); align-content: start; }
+.hero-a__eyebrow { color: var(--accent); }
+/* Titular grande, interlineado cerrado: 52 px en móvil → 100 px en escritorio */
+.hero-a__title {
+  max-width: 11ch;
+  font-size: calc(clamp(3.25rem, 1.95rem + 5.4vw, 6.25rem) * var(--display-scale));
+  letter-spacing: calc(var(--display-tracking) - 0.004em);
+}
+.hero-a__search { max-width: 28rem; margin-top: var(--space-xs); }
+
+.hero-a__media { position: relative; margin-inline: calc(var(--gutter) * -1); }
+.hero-a__main { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-sand); }
+.hero-a__main img { width: 100%; height: 100%; object-fit: cover; }
+.hero-a__main .provisional-tag { left: auto; right: 0.5rem; }  /* no queda bajo la imagen de detalle */
+.hero-a__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding: var(--space-xs) var(--gutter) 0;
+}
+.hero-a__detail { display: none; }
+
+@media (min-width: 64em) {
+  .hero-a { padding-top: var(--space-l); }
+  .hero-a__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-l);
+    align-items: start;
+  }
+  .hero-a__text {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+    padding-top: var(--space-l);
+    gap: var(--space-m);
+  }
+  .hero-a__media {
+    grid-column: 7 / -1;
+    grid-row: 1;
+    /* sangra hasta el borde derecho del viewport */
+    margin-inline: 0 calc((100vw - min(100vw, var(--page-max))) / -2 - var(--gutter));
+  }
+  .hero-a__main { aspect-ratio: auto; height: min(82svh, 52rem); min-height: 34rem; }
+  .hero-a__caption { padding-inline: 0 var(--gutter); }
+  .hero-a__detail {
+    display: block;
+    position: absolute;
+    left: calc(-1 * clamp(4rem, 6vw, 6.5rem));
+    bottom: calc(-1 * var(--space-l));
+    width: clamp(11rem, 16vw, 15rem);
+    aspect-ratio: 3 / 4;
+    margin: 0;
+    overflow: hidden;
+    border: 0.5rem solid var(--surface-page);
+    background: var(--color-sand);
+  }
+  .hero-a__detail img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* ==========================================================================
+   Portada B · base de la homepage definitiva
+   Fotografía a sangre que domina; titular contenido (42 → 80 px) abajo a la izquierda,
+   entradilla breve y buscador compacto de una línea.
+   ========================================================================== */
+.hero-b {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;   /* pantalla completa sin contar las barras del navegador: el buscador queda visible al entrar */
+  color: var(--color-ivory);
+  isolation: isolate;
+}
+.hero-b__media { position: absolute; inset: 0; z-index: -1; background: var(--color-navy); }
+.hero-b__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.hero-b__media .provisional-tag { bottom: auto; top: calc(var(--header-h) + 0.5rem); }
+.hero-b__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(20 18 15 / 0.62) 0%, rgb(20 18 15 / 0.34) 14%, rgb(20 18 15 / 0) 30%),   /* lectura del encabezado en marfil */
+    linear-gradient(to top, rgb(20 18 15 / 0.62) 0%, rgb(20 18 15 / 0.32) 32%, rgb(20 18 15 / 0) 58%);
+}
+.hero-b__content {
+  align-self: end;
+  display: grid;
+  gap: var(--space-xs);
+  padding-top: calc(var(--header-h) + var(--space-xl));   /* el encabezado flota sobre la foto */
+  padding-bottom: max(var(--space-m), env(safe-area-inset-bottom));
+}
+.hero-b__title { max-width: 16ch; text-shadow: 0 1px 24px rgb(0 0 0 / 0.25); }
+.hero-b__lead { max-width: 46ch; font-size: var(--step-0); color: rgb(244 239 230 / 0.92); }
+.hero-b__search { margin-top: var(--space-s); }
+
+@media (min-width: 48em) {
+  .hero-b { min-height: max(38rem, 100svh); }
+  .hero-b__search { max-width: 44rem; }
+}
+@media (max-width: 47.99em) {
+  .hero-b__media::after {
+    background:
+      linear-gradient(to bottom, rgb(20 18 15 / 0.55) 0%, rgb(20 18 15 / 0) 22%),
+      linear-gradient(to top, rgb(20 18 15 / 0.8) 0%, rgb(20 18 15 / 0.5) 45%, rgb(20 18 15 / 0.05) 80%);
+  }
+}
+
+/* ==========================================================================
+   Secciones 02–08
+   ========================================================================== */
+
+/* 02 · Destacadas: section-head + retícula a dos columnas (css/components/property-card.css) */
+
+/* 06 · Vende con KIBAH: texto a la izquierda, fotografía vertical a la derecha */
+/* Vende con KIBAH: en escritorio el texto ocupa toda la altura de la foto (entrada arriba, opciones abajo)
+   para no dejar un hueco blanco junto a la imagen (retro del cliente, 9 dic 2026). */
+.sell { display: grid; gap: var(--space-xl); }
+.sell__content { display: grid; gap: var(--space-l); align-content: start; }
+.sell__intro { display: grid; gap: var(--space-s); }
+.sell__lead { margin: 0; max-width: 40ch; font-size: var(--step-1); line-height: 1.45; color: var(--text-secondary); }
+.sell__options { display: grid; gap: var(--photo-gap); }
+.sell__option { display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-m); background: var(--surface-tint); }
+.sell__desc { margin: 0; font-size: var(--step--1); color: var(--text-secondary); }
+.sell__steps { margin: var(--space-2xs) 0 0; padding: var(--space-s) 0 0; border-top: var(--hairline); list-style: none; counter-reset: step; display: grid; gap: var(--space-2xs); font-size: var(--step-0); }
+.sell__steps li { counter-increment: step; display: grid; grid-template-columns: 1.75rem 1fr; }
+.sell__steps li::before { content: counter(step, decimal-leading-zero); font-size: var(--step--2); font-variant-numeric: tabular-nums; padding-top: 0.15em; color: var(--text-secondary); }
+.sell__cta { justify-self: start; margin-top: var(--space-xs); }
+.sell__media { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-sand); }
+.sell__media img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 48em) {
+  .sell__options { grid-template-columns: 1fr 1fr; }
+  /* Título, descripción, pasos y botón alineados entre las dos tarjetas */
+  @supports (grid-template-rows: subgrid) { .sell__option { grid-row: span 4; grid-template-rows: subgrid; row-gap: var(--space-xs); } }
+}
+@media (min-width: 64em) {
+  .sell { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--photo-gap); align-items: stretch; }
+  .sell__content { grid-template-rows: auto 1fr; padding-right: var(--space-l); }
+  .sell__options { align-self: end; }
+  .sell__option { padding: var(--space-l) var(--space-m); }
+  .sell__media { height: 100%; min-height: 34rem; max-height: 46rem; aspect-ratio: auto; }
+}
+
+/* 07 · Somos KIBAH: el momento editorial (36 → 60 px) y una fotografía panorámica */
+.about { display: grid; gap: var(--space-m); }
+.about__text { display: grid; gap: var(--space-xs); }
+.about__statement { max-width: 20ch; text-wrap: balance; }
+.about__aside { display: grid; gap: var(--space-2xs); align-content: end; justify-items: start; }
+.about__aside p { color: var(--text-secondary); max-width: 44ch; }
+.about__media { position: relative; margin: var(--space-l) 0 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-sand); }
+.about__media img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 48em) { .about__media { aspect-ratio: 16 / 7; } }
+@media (min-width: 64em) {
+  .about { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-m); align-items: end; }
+  .about__text { grid-column: 1 / span 8; }
+  .about__aside { grid-column: 9 / -1; }
+  .about__media { grid-column: 1 / -1; }
+}
+
+/* 08 · Contacto y trabaja con nosotros: sin contenedor decorativo alrededor del formulario */
+.contact { display: grid; gap: var(--space-xl); }
+.contact__intro { display: grid; gap: var(--space-xs); align-content: start; }
+.contact__channels { list-style: none; margin: var(--space-s) 0 0; padding: 0; display: grid; gap: var(--space-xs); font-size: var(--step-0); }
+.contact__channels a { text-decoration: none; border-bottom: 1px solid var(--color-sand); }
+.contact__channels a:hover { border-bottom-color: currentColor; }
+.contact__channels .meta { display: block; }
+.contact__jobs { margin-top: var(--space-l); padding-top: var(--space-s); border-top: var(--hairline); display: grid; gap: var(--space-2xs); justify-items: start; }
+.contact__jobs p { color: var(--text-secondary); max-width: 44ch; }
+.contact__form-wrap { padding: 0; }
+
+@media (min-width: 64em) {
+  .contact { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--photo-gap); }
+  .contact__intro { padding-right: var(--space-2xl); }
+}
+
+/* Portada A (evidencia): buscador compacto en escritorio */
+@media (min-width: 64em) {
+  .hero-a__search { grid-template-columns: 1fr 1fr; column-gap: var(--space-m); max-width: 30rem; }
+  .hero-a__search .search-form__field:first-child,
+  .hero-a__search .search-form__submit { grid-column: 1 / -1; }
+}

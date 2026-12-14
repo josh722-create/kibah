@@ -260,6 +260,104 @@ class ContactoFormTest extends TestCase
         Http::assertSentCount(1);
     }
 
+    private function usarCuatroAsesores(): void
+    {
+        config()->set('services.whaapy.agents', 'jair-id:5511111111, julio-id:5522222222, jess-id:, ' . self::INAKI . ':+525564217478');
+    }
+
+    /** @return array<int, array{agente: ?string, aviso: ?string}> */
+    private function enviarLeads(int $cuantos): array
+    {
+        $resultados = [];
+
+        for ($i = 0; $i < $cuantos; $i++) {
+            $this->fakeWhaapyOk();
+            $this->post(route('contacto.enviar'), $this->propiedadData())->assertRedirect(route('contacto.gracias'));
+
+            $agente = $aviso = null;
+            foreach (Http::recorded() as [$request]) {
+                if ($this->contactRequest($request)) {
+                    $agente = $request->data()['assigned_agent_id'] ?? null;
+                }
+                if ($request->url() === 'https://api.whaapy.com/messages/v1') {
+                    $aviso = $request->data()['to'];
+                }
+            }
+
+            $resultados[] = ['agente' => $agente, 'aviso' => $aviso];
+            $this->app->forgetInstance(\Illuminate\Http\Client\Factory::class);
+            Http::clearResolvedInstances();
+        }
+
+        return $resultados;
+    }
+
+    public function test_los_leads_se_reparten_por_turnos_y_el_aviso_va_al_asesor_que_le_toco(): void
+    {
+        $this->usarCuatroAsesores();
+
+        $this->assertSame([
+            ['agente' => 'jair-id',   'aviso' => '+525511111111'],
+            ['agente' => 'julio-id',  'aviso' => '+525522222222'],
+            ['agente' => 'jess-id',   'aviso' => null], // sin teléfono: se asigna pero no hay aviso
+            ['agente' => self::INAKI, 'aviso' => '+525564217478'],
+            ['agente' => 'jair-id',   'aviso' => '+525511111111'], // vuelve a empezar
+        ], $this->enviarLeads(5));
+    }
+
+    public function test_si_whaapy_falla_el_turno_no_avanza(): void
+    {
+        $this->usarCuatroAsesores();
+
+        Http::fake(['api.whaapy.com/contacts/v1' => Http::response(['error' => 'validation_error'], 400)]);
+        $this->post(route('contacto.enviar'), $this->propiedadData());
+        $this->app->forgetInstance(\Illuminate\Http\Client\Factory::class);
+        Http::clearResolvedInstances();
+
+        $this->assertSame('jair-id', $this->enviarLeads(1)[0]['agente']);
+    }
+
+    public function test_contacto_que_ya_es_de_un_asesor_se_queda_con_el_y_no_gasta_turno(): void
+    {
+        $this->usarCuatroAsesores();
+
+        Http::fake([
+            'api.whaapy.com/contacts/v1' => Http::response(['existing_contact_id' => 'existente-uuid'], 409),
+            'api.whaapy.com/contacts/v1/existente-uuid' => Http::response(['contact' => [
+                'id' => 'existente-uuid', 'assigned_agent_id' => 'julio-id', 'notes' => [],
+            ]], 200),
+            'api.whaapy.com/messages/v1' => Http::response([], 200),
+        ]);
+
+        $this->post(route('contacto.enviar'), $this->propiedadData())->assertRedirect(route('contacto.gracias'));
+
+        Http::assertSent(fn (Request $r) => $r->method() === 'PATCH' && ! array_key_exists('assigned_agent_id', $r->data()));
+        Http::assertSent(fn (Request $r) => $r->url() === 'https://api.whaapy.com/messages/v1' && $r->data()['to'] === '+525522222222');
+
+        $this->app->forgetInstance(\Illuminate\Http\Client\Factory::class);
+        Http::clearResolvedInstances();
+
+        // El turno sigue siendo de Jair.
+        $this->assertSame('jair-id', $this->enviarLeads(1)[0]['agente']);
+    }
+
+    public function test_contacto_de_un_asesor_fuera_de_la_lista_se_reasigna_al_turno(): void
+    {
+        $this->usarCuatroAsesores();
+
+        Http::fake([
+            'api.whaapy.com/contacts/v1' => Http::response(['existing_contact_id' => 'existente-uuid'], 409),
+            'api.whaapy.com/contacts/v1/existente-uuid' => Http::response(['contact' => [
+                'id' => 'existente-uuid', 'assigned_agent_id' => 'otro-asesor', 'notes' => [],
+            ]], 200),
+            'api.whaapy.com/messages/v1' => Http::response([], 200),
+        ]);
+
+        $this->post(route('contacto.enviar'), $this->propiedadData());
+
+        Http::assertSent(fn (Request $r) => $r->method() === 'PATCH' && $r->data()['assigned_agent_id'] === 'jair-id');
+    }
+
     public function test_merge_de_notas_segun_formato_de_whaapy(): void
     {
         // Historial (lista): Whaapy agrega la nota, no hay que repetir lo anterior.

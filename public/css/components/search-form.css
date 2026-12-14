@@ -1,0 +1,229 @@
+/* Buscador principal. Portada B: colonia o zona + presupuesto (como en la propuesta, L1). Portada A conserva además el tipo.
+   Variantes:
+   - .search-form--stacked: campos apilados con línea inferior (portada A).
+   - .search-form--bar:     barra horizontal integrada en la fotografía (portada B). */
+
+.search-form {
+  display: grid;
+  gap: 0;
+  color: var(--color-ink);
+}
+
+.search-form__field {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 0 0.7rem;
+  border-bottom: 1px solid var(--color-sand);
+}
+.search-form__label {
+  font-size: var(--step--1);
+  color: var(--text-secondary);
+}
+.search-form__select {
+  appearance: none;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0 1.75rem 0 0;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.search-form__select:focus-visible { outline: none; }
+.search-form__field:focus-within { border-bottom-color: var(--color-ink); }
+.search-form__field::after {
+  content: "";
+  position: absolute;
+  right: 0.25rem;
+  bottom: 1.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.search-form__field:focus-within::after { color: var(--accent); }
+.search-form__field:has(:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.search-form__submit { margin-top: var(--space-m); }
+
+/* ---------- Barra (portada B): compacta, 60 px de alto; dos campos y botón ---------- */
+.search-form--bar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));   /* móvil: dos campos en una fila y Buscar debajo, para que quepa en la portada */
+  background: var(--color-ivory);
+  padding: 0 var(--space-s);
+  column-gap: var(--space-s);
+}
+.search-form--bar .search-form__field { padding: 0.6rem 0 0.5rem; }
+.search-form--bar .search-form__label { font-size: var(--step--2); }
+.search-form--bar .search-form__select { font-size: 1rem; min-height: 1.75rem; }   /* 16 px: sin zoom en iOS */
+.search-form--bar .search-form__field::after { bottom: 1rem; }
+.search-form--bar .search-form__field + .search-form__field { border-left: var(--hairline); padding-left: var(--space-s); }
+@media (max-width: 47.99em) {   /* dos columnas angostas: menos aire interior para que el valor no se corte */
+  .search-form--bar { padding-inline: 0.875rem; column-gap: 0.875rem; }
+  .search-form--bar .search-form__field + .search-form__field { padding-left: 0.875rem; }
+  .search-form--bar .search-form__select { padding-right: 1.25rem; }
+}
+.search-form--bar .search-form__submit { grid-column: 1 / -1; margin: var(--space-xs) 0 var(--space-s); }
+
+@media (min-width: 48em) {
+  .search-form--bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: stretch;
+    padding: 0;
+    column-gap: 0;
+  }
+  .search-form--bar .search-form__field {
+    padding: 0.55rem 1.25rem 0.5rem;
+    border-bottom: 0;
+    border-right: var(--hairline);
+  }
+  .search-form--bar .search-form__select { font-size: var(--step-0); }
+  .search-form--bar .search-form__field::after { right: 1.25rem; bottom: 1.1rem; }
+  .search-form--bar .search-form__field + .search-form__field { border-left: 0; }
+  .search-form--bar .search-form__submit { grid-column: auto; margin: 0; min-width: 8.5rem; min-height: 100%; }
+}
+
+/* ---------- Catálogo (/propiedades/): un solo contenedor claro ----------
+   Colonia o zona · Presupuesto · Más filtros · Buscar (propuesta, pág. 3).
+   Superficie papel sobre el marfil de la página, filete de 1 px, esquinas rectas, separadores interiores.
+   Cada campo es clicable en toda su superficie: el <select> ocupa la celda completa y el icono,
+   la etiqueta y el indicador se superponen sin capturar el puntero.
+   Estados: hover (tono marfil) · foco (anillo interior) · abierto (línea terracota inferior e indicador girado)
+   · con valor (icono terracota y valor en tinta). En móvil: dos campos apilados y, debajo, filtros y buscar. */
+.search-form--catalog {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--surface-raised);
+  border: 1px solid var(--color-sand);
+  border-radius: 0;
+}
+.search-form--catalog .search-form__field {
+  grid-column: 1 / -1;
+  display: grid;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color var(--duration-s) ease, box-shadow var(--duration-s) ease;
+}
+.search-form--catalog .search-form__field::after { content: none; }
+.search-form--catalog .search-form__field > * { grid-area: 1 / 1; }
+.search-form--catalog .search-form__select {
+  height: 100%;
+  min-height: 3.75rem;
+  padding: 1.5rem 2.75rem 0.55rem 2.875rem;
+  font-size: 1rem;                 /* 16 px en móvil: evita el zoom automático de iOS */
+  line-height: 1.3;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+}
+.search-form--catalog .search-form__label {
+  align-self: start;
+  margin: 0.7rem 0 0 2.875rem;
+  font-size: 0.75rem;              /* 12 px */
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+.search-form--catalog .search-form__icon,
+.search-form--catalog .search-form__chevron { pointer-events: none; align-self: center; color: var(--text-secondary); }
+.search-form--catalog .search-form__icon { justify-self: start; width: 1.125rem; height: 1.125rem; margin-left: 1rem; }
+.search-form--catalog .search-form__chevron {
+  justify-self: end;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 1rem;
+  transition: transform var(--duration-s) ease, color var(--duration-s) ease;
+}
+
+/* Hover */
+.search-form--catalog .search-form__field:hover,
+.search-form__more:hover { background: var(--color-ivory); }
+.search-form--catalog .search-form__field:hover .search-form__chevron,
+.search-form__more:hover .search-form__chevron { color: var(--text-primary); }
+
+/* Foco (teclado): anillo interior para no salirse del contenedor */
+.search-form--catalog .search-form__field:has(:focus-visible),
+.search-form__more:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+
+/* Abierto: lista desplegada o panel de filtros visible */
+.search-form--catalog .search-form__field[data-open],
+.search-form__more[aria-expanded="true"] { background: var(--color-ivory); box-shadow: inset 0 -2px 0 var(--accent); }
+.search-form--catalog .search-form__field[data-open] .search-form__chevron,
+.search-form__more[aria-expanded="true"] .search-form__chevron { transform: rotate(180deg); color: var(--accent); }
+
+/* Con valor elegido */
+.search-form--catalog .search-form__field:has(option:checked:not([value=""])) .search-form__select { color: var(--text-primary); font-weight: 450; }
+.search-form--catalog .search-form__field:has(option:checked:not([value=""])) .search-form__icon,
+.search-form__more:has(.search-form__more-count:not([hidden])) .search-form__icon { color: var(--accent); }
+
+/* Más filtros */
+.search-form__more {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0 1rem;
+  border: 0;
+  border-right: 1px solid var(--color-line);
+  background: none;
+  color: var(--text-primary);
+  font-size: 0.875rem;             /* 14 px */
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-s) ease, box-shadow var(--duration-s) ease;
+}
+.search-form__more .search-form__icon { width: 1.125rem; height: 1.125rem; flex: none; color: var(--text-secondary); }
+.search-form__more .search-form__chevron { width: 0.875rem; height: 0.875rem; flex: none; margin-left: auto; color: var(--text-secondary); transition: transform var(--duration-s) ease, color var(--duration-s) ease; }
+.search-form__more-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--color-paper);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.search-form__more-count[hidden] { display: none; }
+
+@media (max-width: 47.99em) {
+  .search-form__more { gap: 0.5rem; padding: 0 0.875rem; }
+  .search-form__more .search-form__chevron { display: none; }   /* el panel ocupa la pantalla: basta el icono */
+}
+
+/* Buscar: tinta, la acción principal de la marca */
+.search-form--catalog .search-form__submit { margin: 0.375rem; min-width: 0; gap: 0.5rem; }
+.search-form--catalog .search-form__submit svg { width: 1rem; height: 1rem; }
+
+@media (min-width: 48em) {
+  .search-form--catalog { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; align-items: stretch; }
+  .search-form--catalog .search-form__field { grid-column: auto; position: relative; border-bottom: 0; }
+  .search-form--catalog .search-form__select { min-height: 4rem; font-size: 0.875rem; }   /* 14 px */
+  /* Separadores verticales discretos, más cortos que el contenedor */
+  .search-form--catalog .search-form__field + .search-form__field::before,
+  .search-form__more::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    inset-block: 0.875rem;
+    width: 1px;
+    background: var(--color-line);
+    pointer-events: none;
+  }
+  .search-form__more { position: relative; border-right: 0; padding: 0 1.125rem; min-height: 0; }
+  .search-form--catalog .search-form__submit { min-width: 8.5rem; }
+  /* El separador desaparece junto a un campo resaltado */
+  .search-form--catalog .search-form__field:is(:hover, [data-open]) + .search-form__field::before,
+  .search-form--catalog .search-form__field:is(:hover, [data-open]) + .search-form__more::before,
+  .search-form--catalog .search-form__field:is(:hover, [data-open])::before,
+  .search-form__more:is(:hover, [aria-expanded="true"])::before { opacity: 0; }
+}

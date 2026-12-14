@@ -1,0 +1,60 @@
+/* Índice de zonas: lista en serif (26 → 37 px) con su inventario y una fotografía que acompaña
+   al foco o al puntero. Escritorio: lista e introducción a la izquierda, foto 5:4 a la derecha.
+   Móvil: cada fila muestra su miniatura. */
+
+.zone-index { display: grid; gap: var(--space-xl); }
+.zone-index__intro { display: grid; gap: var(--space-2xs); align-content: start; }
+.zone-index__list { list-style: none; margin: var(--space-m) 0 0; padding: 0; border-top: var(--hairline); }
+
+.zone-index__item a {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  align-items: center;
+  gap: 0.125rem var(--space-s);
+  padding: var(--space-xs) 0;
+  border-bottom: var(--hairline);
+  text-decoration: none;
+}
+.zone-index__thumb { aspect-ratio: 1; object-fit: cover; width: 3.5rem; grid-row: span 2; background: var(--color-sand); }
+.zone-index__name {
+  font-family: var(--font-display);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
+  font-size: calc(var(--step-3) * var(--title-scale));
+  line-height: 1.1;
+  transition: color var(--duration-s) ease;
+}
+.zone-index__name small {
+  margin-left: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--2);
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+.zone-index__count {
+  grid-column: 2;
+  font-size: var(--step--2);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.zone-index__figure { display: none; }
+
+@media (max-width: 47.99em) { .zone-index__name small { display: block; margin: 0.125rem 0 0; } }
+
+@media (min-width: 64em) {
+  .zone-index { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--photo-gap); align-items: start; }
+  .zone-index__intro { padding-right: var(--space-2xl); }
+  .zone-index__item a { grid-template-columns: 1fr auto; padding: 0.7rem 0; }
+  .zone-index__count { grid-column: auto; }
+  .zone-index__thumb { display: none; }
+  .zone-index__item a:hover .zone-index__name,
+  .zone-index__item a:focus-visible .zone-index__name,
+  .zone-index__item.is-active .zone-index__name { color: var(--accent); }
+
+  .zone-index__figure { display: block; position: sticky; top: calc(var(--header-h) + var(--space-s)); margin: 0; }
+  .zone-index__frame { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: var(--color-sand); }
+  .zone-index__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--duration-m) ease; }
+  .zone-index__frame img.is-visible { opacity: 1; }
+  .zone-index__caption { margin-top: var(--space-xs); }
+}

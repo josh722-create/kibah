@@ -1,0 +1,90 @@
+/* Homepage «Vivir Ciudad de México» (/index.html; exploración C aprobada el 7 dic 2026).
+   Se carga solo en la homepage, después de main.css. La portada B de respaldo usa css/pages/home.css.
+   Referencias: Stellar Management (narrativa y tipografía mixta), Fantastic Frank (retícula y foto
+   arquitectónica), The Modern House (experiencia comercial editorial). PDF del cliente: las ocho secciones.
+   La tipografía mixta de la dirección C vive en css/base/type-c.css (global). Reutiliza los componentes existentes; aquí solo
+   van la tipografía mixta, la portada con video, el bloque institucional y la variante de zonas. */
+
+/* ---------- 01 · Portada cinematográfica ---------- */
+.hero-c .hero-b__title {
+  max-width: 15.5ch;
+  font-size: clamp(2.75rem, 1.7rem + 4.2vw, 5.25rem);    /* 44 → 84 px */
+  line-height: 0.98;
+  text-shadow: none;
+}
+.hero-c .hero-b__lead { font-size: clamp(0.9375rem, 0.88rem + 0.25vw, 1.125rem); }
+.hero-c__toggle-wrap { position: absolute; right: var(--gutter); bottom: var(--space-s); z-index: 1; }
+@media (max-width: 63.99em) { .hero-c__toggle-wrap { top: calc(var(--header-h) + var(--space-xs)); bottom: auto; } }   /* hasta tablet el buscador ocupa la base */
+
+/* ---------- 02 · Somos KIBAH: declaración con fotografías integradas (ref. «What we do») ---------- */
+.statement-block { display: grid; justify-items: center; gap: var(--space-l); text-align: center; }
+.statement {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  font-size: clamp(1.875rem, 1.1rem + 3.4vw, 4.25rem);    /* 30 → 68 px */
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.statement__group { white-space: nowrap; }   /* la foto nunca empieza renglón: va pegada a su palabra */
+.statement__img {
+  display: inline-block;
+  width: 1.9em;
+  height: 0.82em;
+  margin: 0 0.08em;
+  overflow: hidden;
+  vertical-align: -0.04em;
+  background: var(--color-sand);
+}
+.statement__img img { width: 100%; height: 100%; object-fit: cover; }
+.statement-block__text { max-width: 46ch; color: var(--text-secondary); }
+
+/* ---------- 03 · Explora nuestra ciudad: variante mínima de .zone-index (ref. «Explore our backyard») ----------
+   Cada fila: nombre + flecha ↗ y, en móvil, la foto a la derecha. Sin alcaldía ni inventario.
+   Escritorio: la foto grande de la derecha cambia con el puntero o el foco. */
+.zone-index--explore .zone-index__intro .t-h2 { max-width: 12ch; }
+.zone-index--explore .section-head__text { max-width: 38ch; }
+.zone-index--explore .zone-index__item a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7.25rem;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s) 0;
+}
+.zone-index--explore .zone-index__name {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);    /* 22 → 28 px */
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.zone-index--explore .zone-index__last { white-space: nowrap; }   /* la flecha nunca queda sola en un renglón */
+.zone-index--explore .zone-index__arrow {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-left: 0.35em;
+  vertical-align: 0.02em;            /* va pegada a la última palabra aunque el nombre ocupe dos renglones */
+  transition: translate var(--duration-s) ease, color var(--duration-s) ease;
+}
+.zone-index--explore .zone-index__item a:hover .zone-index__arrow,
+.zone-index--explore .zone-index__item a:focus-visible .zone-index__arrow { translate: 0.1em -0.1em; color: var(--accent); }
+.zone-index--explore .zone-index__thumb { grid-row: auto; width: 7.25rem; aspect-ratio: 10 / 7; }
+.zone-index--explore .zone-index__more { margin-top: var(--space-m); justify-self: start; }
+
+@media (min-width: 64em) {
+  .zone-index--explore .zone-index__item a { grid-template-columns: 1fr; padding: 1.1rem 0; }
+  .zone-index--explore .zone-index__thumb { display: none; }
+  .zone-index--explore .zone-index__frame { aspect-ratio: 4 / 5; }
+  .zone-index--explore .zone-index__item.is-active .zone-index__name { color: var(--text-primary); }
+  .zone-index--explore .zone-index__item.is-active .zone-index__arrow { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zone-index--explore .zone-index__arrow { transition: none; }
+}
+
+
+.hero-c .hero-video img { object-position: 50% 50%; }   /* póster y video con el mismo encuadre: sin salto al empezar */
