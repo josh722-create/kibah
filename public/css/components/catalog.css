@@ -19,6 +19,7 @@
 .catalog-hero {
   position: relative;
   isolation: isolate;
+  z-index: 10;                     /* la lista de colonias se abre por encima de los resultados */
   padding-block: calc(var(--header-h) + clamp(1.75rem, 1rem + 2.5vw, 3rem)) clamp(1.25rem, 0.75rem + 1.5vw, 2rem);   /* el encabezado flota encima */
 }
 .catalog-hero__media {
@@ -251,3 +252,50 @@
 }
 a.pagination__link:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 0.2em; }
 .pagination__link[aria-current="page"] { color: var(--text-primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+
+/* ---------- Guardar filtro y filtros guardados ---------- */
+.active-filters__save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+.active-filters__save svg { width: 1rem; height: 1rem; transition: fill var(--duration-s) ease, color var(--duration-s) ease; }
+.active-filters__save:hover { color: var(--accent); }
+.active-filters__save[aria-pressed="true"] svg { fill: currentColor; color: var(--accent); }
+.active-filters__save:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.saved-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-m); }
+.saved-filters[hidden] { display: none; }
+.saved-filters__list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0.25rem 0; list-style: none; }
+.saved-filters__item { display: inline-flex; align-items: stretch; border: 1px solid var(--color-line); background: var(--surface-raised); }
+.saved-filters__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  color: var(--text-primary);
+  font-size: var(--step--1);
+  text-decoration: none;
+}
+.saved-filters__link:hover { background: var(--color-ivory); }
+.saved-filters__link[aria-current] { box-shadow: inset 0 -2px 0 var(--accent); }
+.saved-filters__remove {
+  min-width: 2.5rem;
+  border: 0;
+  border-left: 1px solid var(--color-line);
+  background: none;
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+.saved-filters__remove:hover { color: var(--accent); background: var(--color-ivory); }
+.saved-filters__link:focus-visible,
+.saved-filters__remove:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }

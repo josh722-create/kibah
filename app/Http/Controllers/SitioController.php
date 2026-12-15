@@ -32,21 +32,40 @@ class SitioController extends Controller
         $query = $this->catalogQuery($request);
         $resultado = $this->catalogo->search($query);
 
-        $zonas = collect($this->catalogo->zones())->keyBy('id');
+        $zonas = $this->catalogo->zones();
+        $nombres = collect($zonas)->pluck('name', 'id');
+        $zonasElegidas = array_values(array_filter(Catalogo::zonaIds($query['zona'] ?? null), fn ($id) => isset($nombres[$id])));
+
         $sustantivo = self::TIPO_PLURAL[$query['tipo'] ?? ''] ?? 'Propiedades';
         if (($query['estatus'] ?? null) === 'preventa') {
             $sustantivo = isset($query['tipo']) ? "{$sustantivo} en preventa" : 'Preventas';
         } elseif (($query['estatus'] ?? null) === 'venta') {
             $sustantivo .= ' en venta';
         }
-        $titulo = isset($query['zona'])
-            ? $sustantivo.' en '.($zonas[$query['zona']]['name'] ?? '')
+        $titulo = $zonasElegidas
+            ? $sustantivo.' en '.self::listaColonias(array_map(fn ($id) => $nombres[$id], $zonasElegidas))
             : ($sustantivo === 'Propiedades' ? 'Todas las propiedades' : $sustantivo);
 
-        // Canónica: solo zona y estatus (las demás combinaciones no se indexan por separado).
-        $canonicalQuery = http_build_query(array_intersect_key($query, array_flip(['zona', 'estatus'])));
+        // Canónica: solo una zona y estatus (las demás combinaciones no se indexan por separado).
+        $canonical = array_intersect_key($query, array_flip(['estatus']));
+        if (count($zonasElegidas) === 1) {
+            $canonical = ['zona' => $zonasElegidas[0]] + $canonical;
+        }
+        $canonicalQuery = http_build_query($canonical);
 
-        return view('sitio.propiedades', compact('resultado', 'titulo', 'canonicalQuery'));
+        return view('sitio.propiedades', compact('resultado', 'titulo', 'canonicalQuery', 'zonas', 'zonasElegidas'));
+    }
+
+    /** "Polanco", "Polanco y Condesa", "Polanco, Condesa y San Ángel", "4 colonias". */
+    private static function listaColonias(array $nombres): string
+    {
+        $n = count($nombres);
+        if ($n > 3) {
+            return "{$n} colonias";
+        }
+        $ultima = array_pop($nombres);
+
+        return $nombres ? implode(', ', $nombres).' y '.$ultima : $ultima;
     }
 
     public function fichaVenta(string $slug)
@@ -152,11 +171,6 @@ class SitioController extends Controller
         return view('sitio.contacto');
     }
 
-    public function destacados()
-    {
-        return view('sitio.destacados');
-    }
-
     public function avisoDePrivacidad()
     {
         return view('sitio.aviso-de-privacidad');
@@ -195,12 +209,36 @@ class SitioController extends Controller
         return redirect('/propiedades'.($query ? '?'.http_build_query($query) : ''), 301);
     }
 
+    /** PHP se queda solo con el último ?zona=…&zona=…; aquí se leen todos de la cadena original. */
+    private static function valoresRepetidos(string $key): array
+    {
+        $valores = [];
+        foreach (explode('&', (string) request()->server('QUERY_STRING')) as $par) {
+            [$k, $v] = array_pad(explode('=', $par, 2), 2, '');
+            if (urldecode($k) === $key) {
+                $valores[] = urldecode($v);
+            }
+        }
+
+        return $valores;
+    }
+
     /** Lee y valida los parámetros del catálogo (los inválidos se ignoran). */
     private function catalogQuery(Request $request): array
     {
         $q = [];
         foreach (self::PARAMS as $key) {
-            $value = trim((string) $request->query($key, ''));
+            if ($key === 'zona') {
+                // Varias colonias: ?zona=polanco,condesa (o zona=…&zona=… / zona[]=… sin JavaScript)
+                $repetidos = self::valoresRepetidos('zona');
+                $zonas = Catalogo::zonaIds(count($repetidos) > 1 ? $repetidos : $request->query('zona'));
+                if ($zonas) {
+                    $q['zona'] = implode(',', $zonas);
+                }
+                continue;
+            }
+            $value = $request->query($key, '');
+            $value = is_string($value) ? trim($value) : '';
             if ($value === '') {
                 continue;
             }
@@ -209,7 +247,6 @@ class SitioController extends Controller
                 'tipo' => in_array($value, Catalogo::TIPOS, true),
                 'estatus' => in_array($value, ['venta', 'preventa'], true),
                 'orden' => in_array($value, Catalogo::SORTS, true),
-                'zona' => (bool) preg_match('/^[a-z0-9-]+$/', $value),
                 default => ctype_digit($value),
             };
             if ($valid) {

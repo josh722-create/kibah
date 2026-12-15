@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
  * convierte cada fila a un "listing" normalizado: números de verdad, zona resuelta, URL, imagen y galería.
  * Las fichas, el catálogo y los endpoints /api/* leen siempre de este servicio.
  *
- * Clave pública: KB-{id} para entrega inmediata y PV-{id} para preventas (la usan los destacados del corazón).
+ * Clave pública: KB-{id} para entrega inmediata y PV-{id} para preventas.
  */
 class Catalogo
 {
@@ -86,10 +86,11 @@ class Catalogo
 
     private function filter(array $q): Collection
     {
-        $q = array_filter(array_map(fn ($v) => is_string($v) ? trim($v) : $v, $q), fn ($v) => $v !== null && $v !== '');
+        $q = array_filter(array_map(fn ($v) => is_string($v) ? trim($v) : $v, $q), fn ($v) => $v !== null && $v !== '' && $v !== []);
+        $zonas = self::zonaIds($q['zona'] ?? null);
 
-        return $this->all()->filter(function (array $item) use ($q) {
-            if (isset($q['zona']) && $item['zoneId'] !== $q['zona']) {
+        return $this->all()->filter(function (array $item) use ($q, $zonas) {
+            if ($zonas && ! in_array($item['zoneId'], $zonas, true)) {
                 return false;
             }
             if (isset($q['estatus']) && $item['operation'] !== $q['estatus']) {
@@ -130,6 +131,17 @@ class Catalogo
         };
 
         return $sorted->values();
+    }
+
+    /** ?zona=polanco,condesa (o zona[]=…) → ['polanco', 'condesa']. Se pueden elegir varias colonias. */
+    public static function zonaIds(mixed $value): array
+    {
+        $ids = is_array($value) ? $value : explode(',', (string) $value);
+
+        return array_values(array_unique(array_filter(
+            array_map(fn ($id) => trim((string) $id), $ids),
+            fn ($id) => (bool) preg_match('/^[a-z0-9-]+$/', $id)
+        )));
     }
 
     private static function maxOf(array $item, string $field): int|float|null
@@ -194,7 +206,7 @@ class Catalogo
             ->take($limit)->values()->all();
     }
 
-    /** Destacados del perfil: listings por clave (KB-…/PV-…), en el orden recibido. */
+    /** Listings por clave (KB-…/PV-…), en el orden recibido. */
     public function byCodes(array $codes): array
     {
         $byCode = $this->all()->keyBy('id');

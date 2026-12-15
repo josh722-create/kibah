@@ -12,7 +12,6 @@ Route::get('/propiedades/{slug}', [SitioController::class, 'fichaVenta'])->where
 Route::get('/preventas/{slug}', [SitioController::class, 'fichaPreventa'])->where('slug', '[a-z0-9-]+')->name('preventas.show');
 Route::get('/contacto', [SitioController::class, 'contacto'])->name('contacto');
 Route::get('/contacto/gracias', [SitioController::class, 'gracias'])->name('contacto.gracias');
-Route::get('/destacados', [SitioController::class, 'destacados'])->name('destacados');
 Route::get('/legal/aviso-de-privacidad', [SitioController::class, 'avisoDePrivacidad'])->name('privacidad');
 
 /* ---------------------------------------------------------------- API del frontend (public/js/services) */
@@ -31,6 +30,7 @@ Route::get('/propiedad/{id}', [SitioController::class, 'propiedadAnterior'])->wh
 Route::get('/buscar', [SitioController::class, 'buscarAnterior'])->name('buscar');
 Route::permanentRedirect('/nosotros', '/#somos')->name('nosotros');
 Route::permanentRedirect('/privacidad', '/legal/aviso-de-privacidad');
+Route::permanentRedirect('/destacados', '/propiedades');
 
 // Formularios del sitio anterior (páginas en caché o enlaces viejos).
 Route::post('/contacto/enviar', [ContactoController::class, 'enviar'])->name('contacto.enviar');

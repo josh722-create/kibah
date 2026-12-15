@@ -75,7 +75,7 @@ export async function getSimilarProperties(property, { limit = 3 } = {}) {
   return api(`listings/${encodeURIComponent(property.id)}/similares`, { limit });
 }
 
-/** Destacados del perfil: elementos por sus claves (KB-…, PV-…), en el orden recibido. */
+/** Elementos por sus claves (KB-…, PV-…), en el orden recibido. */
 export async function getListingsByIds(ids = []) {
   if (!ids.length) return [];
   return api('listings', { ids: ids.join(',') });

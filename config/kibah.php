@@ -5,9 +5,9 @@
  */
 return [
 
-    'telefono' => '55 2715 0540',
-    'telefono_href' => '+525527150540',
-    'whatsapp' => '5215527150540',
+    'telefono' => '55 3483 6081',
+    'telefono_href' => '+525534836081',
+    'whatsapp' => '5215534836081',
     'correo' => 'contacto@kibah.com.mx',
     'url_publica' => env('KIBAH_PUBLIC_URL', 'https://kibah.com.mx'),
 

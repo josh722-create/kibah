@@ -34,5 +34,5 @@ export async function submitLead(lead) {
   }
   if (res.status === 419) throw new Error('La página caducó. Recárgala e inténtalo de nuevo.');
   if (res.status === 429) throw new Error('Demasiados envíos seguidos. Espera un minuto e inténtalo de nuevo.');
-  throw new Error(`No se pudo enviar el mensaje. Inténtalo de nuevo o llámanos al 55 2715 0540.`);
+  throw new Error(`No se pudo enviar el mensaje. Inténtalo de nuevo o llámanos al 55 3483 6081.`);
 }

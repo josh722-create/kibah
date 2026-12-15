@@ -21,8 +21,6 @@
       </li>
       <li><a class="site-header__link" href="/#somos">Nosotros</a></li>
       <li><a class="site-header__link" href="/contacto">Contacto</a></li>
-      {{-- Destacados (RF-32): el corazón guarda propiedades en el perfil; components/favorite.js pinta el número. --}}
-      <li><a class="site-header__link site-header__fav" href="/destacados" data-fav-link aria-label="Destacados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="site-header__count" data-fav-count></span></a></li>
     </ul>
     <a class="site-header__search-mobile" href="/#buscar" aria-label="Buscar propiedades" data-search-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
   </nav>
@@ -33,7 +31,6 @@
       <li><a href="/#zonas">Zonas</a></li>
       <li><a href="/#somos">Nosotros</a></li>
       <li><a href="/contacto">Contacto</a></li>
-      <li><a href="/destacados">Destacados</a></li>
     </ul>
     <div class="mobile-menu__group">
       <p class="eyebrow">Servicios</p>

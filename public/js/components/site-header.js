@@ -1,8 +1,8 @@
 /**
  * Encabezado: menú móvil (pantalla completa), submenú "Servicios" (disclosure), estado al hacer scroll
- * enlace de búsqueda móvil y contador de favoritos. Sin estado global: todo se lee del propio marcado.
+ * y enlace de búsqueda móvil. Sin estado global: todo se lee del propio marcado.
  * Entrada: elemento .site-header con [data-menu-toggle], #mobile-menu, [data-submenu-toggle],
- * [data-search-link] (href con #buscar: si la página tiene buscador lo enfoca; si no, navega) y [data-fav-count].
+ * [data-search-link] (href con #buscar: si la página tiene buscador lo enfoca; si no, navega).
  */
 
 /**

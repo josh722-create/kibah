@@ -3,13 +3,19 @@ import { initSiteHeader } from './components/site-header.js';
 import { initSearchForms } from './components/search-form.js';
 import { initContactForm } from './components/contact-form.js';
 import { initSiteFooter } from './components/site-footer.js';
-import { initFavorites } from './components/favorite.js';
 
 initSiteHeader(document.querySelector('.site-header'));
 initSearchForms([...document.querySelectorAll('[data-search-form]')]);
 initContactForm(document.querySelector('[data-contact-form]'));
 initSiteFooter(document.querySelector('.site-footer'));
-initFavorites();
+
+// Se quitaron el corazón y el perfil simulado (dic 2026): borra el nombre, correo y destacados
+// que se hubieran guardado en este navegador.
+try {
+  Object.keys(localStorage)
+    .filter((k) => k.startsWith('kibah:profile') || k.startsWith('kibah:favorites:'))
+    .forEach((k) => localStorage.removeItem(k));
+} catch { /* sin almacenamiento */ }
 
 if (document.body.dataset.page === 'home') {
   import('./pages/home.js').then((m) => m.initHome());
@@ -18,11 +24,6 @@ if (document.body.dataset.page === 'home') {
 // Ficha de propiedad (/propiedades/{slug}/)
 if (document.body.dataset.page === 'property') {
   import('./pages/property.js').then((m) => m.initProperty());
-}
-
-// Destacados (/destacados/)
-if (document.body.dataset.page === 'favorites') {
-  import('./pages/favorites.js').then((m) => m.initFavoritesPage());
 }
 
 // Video de fondo de portada (exploración C)

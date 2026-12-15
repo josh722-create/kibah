@@ -1,7 +1,6 @@
 /* Tarjeta de propiedad como pie de fotografía editorial (variante 1, ref. Fantastic Frank):
    foto 3:2 sin caja, sombra ni borde; 16 px de la foto al texto.
-   Solo dos líneas: nombre y zona (sans 15 px) · recámaras, baños, superficie y precio (13 px), todo en tinta.
-   Sin favorito hasta la segunda fase (RF-32). */
+   Solo dos líneas: nombre y zona (sans 15 px) · recámaras, baños, superficie y precio (13 px), todo en tinta. */
 
 .property-card { position: relative; display: grid; align-content: start; }
 

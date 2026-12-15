@@ -18,7 +18,7 @@ class CatalogoController extends Controller
     {
     }
 
-    /** GET /api/listings?zona=&precio=…  ·  GET /api/listings?ids=KB-1024,PV-201 (destacados del perfil). */
+    /** GET /api/listings?zona=&precio=…  ·  GET /api/listings?ids=KB-1024,PV-201 (por clave). */
     public function listings(Request $request): JsonResponse
     {
         if ($request->filled('ids')) {

@@ -7,7 +7,7 @@
 
 @push('styles')
   {{-- Sin JS, el panel de filtros se muestra dentro del formulario (mejora progresiva) --}}
-  <noscript><style>.filter-panel { display: block; position: static; inset: auto; width: auto; max-width: none; height: auto; max-height: none; border: 0; padding: 0; margin-top: var(--space-m); } .filter-panel__head button, [data-filters-open], [data-filters-clear] { display: none; }</style></noscript>
+  <noscript><style>.filter-panel { display: block; position: static; inset: auto; width: auto; max-width: none; height: auto; max-height: none; border: 0; padding: 0; margin-top: var(--space-m); } .filter-panel__head button, [data-filters-open], [data-filters-clear] { display: none; } .zone-picker[hidden] { display: block; position: static; box-shadow: none; } [data-zone-toggle], [data-zone-search], .zone-picker__foot, [data-save-filter] { display: none; }</style></noscript>
 @endpush
 
 @section('content')
@@ -22,11 +22,38 @@
     <h1 class="catalog__title">Encuentra tu próxima <em>propiedad</em></h1>
 
     <form id="buscar" class="search-form search-form--catalog" action="/propiedades" method="get" role="search" aria-label="Buscar propiedades" data-catalog-form>
-      <div class="search-form__field" data-search-field>
+      {{-- Colonias: lista desplegable con las colonias que hay en la base de datos; se pueden elegir varias --}}
+      <div class="search-form__field search-form__field--multi" data-zone-picker>
         <svg class="search-form__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>
-        <label class="search-form__label" for="f-zona">Colonia o zona</label>
-        <select class="search-form__select" id="f-zona" name="zona" data-chip-select><option value="">Todas las zonas</option></select>
+        <span class="search-form__label" id="f-zona-label">Colonia o zona</span>
+        <button class="search-form__select search-form__trigger" type="button" id="f-zona" aria-labelledby="f-zona-label f-zona" aria-haspopup="true" aria-expanded="false" aria-controls="f-zona-panel" data-zone-toggle>
+          <span data-zone-summary>{{ match (count($zonasElegidas)) { 0 => 'Todas las zonas', 1 => collect($zonas)->firstWhere('id', $zonasElegidas[0])['name'], default => count($zonasElegidas).' colonias' } }}</span>
+        </button>
         <svg class="search-form__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+
+        <div class="zone-picker" id="f-zona-panel" role="group" aria-labelledby="f-zona-label" hidden data-zone-panel>
+          @if (count($zonas) > 8)
+            <div class="zone-picker__search">
+              <input type="search" placeholder="Buscar colonia" aria-label="Buscar colonia" autocomplete="off" data-zone-search>
+            </div>
+          @endif
+          <ul class="zone-picker__list">
+            @foreach ($zonas as $zona)
+              <li data-zone-option data-search="{{ \Illuminate\Support\Str::ascii(mb_strtolower($zona['name'])) }}">
+                <label class="zone-picker__option">
+                  <input type="checkbox" name="zona" value="{{ $zona['id'] }}" @checked(in_array($zona['id'], $zonasElegidas, true))>
+                  <span class="zone-picker__name">{{ $zona['name'] }}</span>
+                  <span class="zone-picker__count">{{ $zona['propertyCount'] + $zona['developmentCount'] }}</span>
+                </label>
+              </li>
+            @endforeach
+          </ul>
+          <p class="zone-picker__empty" hidden data-zone-empty>No hay colonias con ese nombre.</p>
+          <div class="zone-picker__foot">
+            <button class="filter-panel__clear" type="button" data-zone-clear>Quitar todas</button>
+            <button class="button zone-picker__apply" type="submit" data-zone-apply>Aplicar</button>
+          </div>
+        </div>
       </div>
       <div class="search-form__field" data-search-field>
         <svg class="search-form__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg>
@@ -121,7 +148,18 @@
       <p class="active-filters__label" id="filtros-activos">Filtros activos</p>
       <ul class="active-filters__list" aria-labelledby="filtros-activos" data-active-list></ul>
       <button class="active-filters__clear" type="button" data-clear-all>Limpiar todo</button>
+      <button class="active-filters__save" type="button" aria-pressed="false" data-save-filter>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>
+        <span data-save-label>Guardar filtro</span>
+      </button>
     </div>
+
+    {{-- Filtros guardados en este dispositivo (public/js/services/saved-filters.js) --}}
+    <div class="saved-filters" data-saved-filters hidden>
+      <p class="active-filters__label" id="filtros-guardados">Filtros guardados</p>
+      <ul class="saved-filters__list" aria-labelledby="filtros-guardados" data-saved-list></ul>
+    </div>
+    <p class="visually-hidden" role="status" aria-live="polite" data-saved-status></p>
 
     <section class="catalog__results" aria-labelledby="resultados-title">
       <header class="catalog__head">

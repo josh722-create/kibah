@@ -20,7 +20,7 @@
       <ul>
         <li><a class="link-arrow" href="/propiedades?estatus=preventa">Ver preventas</a></li>
         <li><a class="link-arrow" href="/contacto">Escribirnos</a></li>
-        <li><a class="link-arrow" href="tel:+525527150540">Llamar al 55 2715 0540</a></li>
+        <li><a class="link-arrow" href="tel:+525534836081">Llamar al 55 3483 6081</a></li>
       </ul>
     </nav>
   </div>

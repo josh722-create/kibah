@@ -72,7 +72,7 @@ class SitioTest extends TestCase
     {
         $this->get('/')->assertOk()->assertSee('nuevo depa', false)->assertSee('/propiedades?zona=polanco', false);
         $this->get('/contacto')->assertOk()->assertSee('data-contact-form', false);
-        $this->get('/destacados')->assertOk()->assertSee('noindex', false);
+        $this->get('/destacados')->assertRedirect('/propiedades');
         $this->get('/legal/aviso-de-privacidad')->assertOk();
         $this->get('/contacto/gracias')->assertOk()->assertSee("fbq('track', 'Lead')", false);
     }
@@ -89,6 +89,31 @@ class SitioTest extends TestCase
             ->assertSee('Preventas')
             ->assertSee('Torre Alcanfor')
             ->assertDontSee('Penthouse con terraza en Polanco');
+    }
+
+    public function test_catalogo_filtra_por_varias_colonias(): void
+    {
+        // La lista de colonias sale de la base de datos
+        $this->get('/propiedades')->assertOk()
+            ->assertSee('name="zona" value="polanco"', false)
+            ->assertSee('name="zona" value="del-valle"', false)
+            ->assertSee('data-save-filter', false);
+
+        $this->get('/propiedades?zona=del-valle')->assertOk()
+            ->assertSee('Propiedades en Del Valle')
+            ->assertSee('1 propiedad')
+            ->assertDontSee('Penthouse con terraza en Polanco');
+
+        $this->get('/propiedades?zona=polanco,del-valle')->assertOk()
+            ->assertSee('Propiedades en Polanco y Del Valle')
+            ->assertSee('3 propiedades')
+            ->assertSee('2 colonias');
+
+        // Sin JavaScript el formulario manda la zona repetida
+        $this->get('/propiedades?zona=polanco&zona=del-valle')->assertOk()->assertSee('3 propiedades');
+
+        $this->getJson('/api/listings?zona=polanco,del-valle')->assertOk()->assertJsonPath('total', 3);
+        $this->getJson('/api/listings/count?zona=del-valle')->assertJsonPath('count', 1);
     }
 
     public function test_ficha_de_venta_y_de_preventa(): void

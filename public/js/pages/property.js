@@ -3,7 +3,7 @@
  * completo (tools/fichas/build-fichas.py o SSR); aquí solo se añade el comportamiento:
  * - Galería y visor (components/gallery.js).
  * - «Ver más» en la descripción (RF-44): se recorta solo si de verdad es larga.
- * - Compartir (Web Share API o copiar enlace, RF-50). «Guardar» (RF-32) lo maneja components/favorite.js.
+ * - Compartir (Web Share API o copiar enlace, RF-50).
  * - Agendar visita (venta) o Solicitar información (preventa) en un <dialog> (RF-48); el formulario lo valida
  *   y envía components/contact-form.js.
  * - Similares (RF-54): propiedades parecidas en venta u otras preventas, según `kind`.

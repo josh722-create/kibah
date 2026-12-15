@@ -227,3 +227,81 @@
   .search-form--catalog .search-form__field:is(:hover, [data-open])::before,
   .search-form__more:is(:hover, [aria-expanded="true"])::before { opacity: 0; }
 }
+
+/* ---------- Colonias: lista desplegable con varias opciones ----------
+   El botón ocupa la celda como el <select> de los demás campos; el panel se abre debajo con casillas. */
+.search-form__trigger {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: inherit;
+}
+.search-form__trigger > span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.search-form--catalog .search-form__field--multi[data-has-value] .search-form__select { color: var(--text-primary); font-weight: 450; }
+.search-form--catalog .search-form__field--multi[data-has-value] .search-form__icon { color: var(--accent); }
+
+.zone-picker {
+  position: absolute;
+  z-index: 30;
+  top: 100%;
+  left: -1px;
+  align-self: start;
+  width: max(100% + 2px, 20rem);
+  max-width: calc(100vw - 2 * var(--gutter, 1rem));
+  margin-top: 1px;
+  background: var(--surface-raised, #fff);
+  border: 1px solid var(--color-sand);
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.35);
+  color: var(--text-primary);
+}
+.search-form--catalog .search-form__field > .zone-picker { grid-area: auto; }
+.zone-picker[hidden] { display: none; }
+.zone-picker__search { padding: 0.75rem 1rem 0.25rem; }
+.zone-picker__search input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  background: var(--color-paper, #fff);
+  font: inherit;
+  font-size: 1rem;
+}
+.zone-picker__search input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -1px; }
+.zone-picker__list { max-height: min(18rem, 50vh); overflow-y: auto; margin: 0; padding: 0.375rem 0; list-style: none; overscroll-behavior: contain; }
+.zone-picker__list li[hidden] { display: none; }
+.zone-picker__option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.zone-picker__option:hover { background: var(--color-ivory); }
+.zone-picker__option input {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.zone-picker__option input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.zone-picker__name { flex: 1; min-width: 0; }
+.zone-picker__option:has(input:checked) .zone-picker__name { font-weight: 500; }
+.zone-picker__count { font-size: 0.75rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.zone-picker__empty { margin: 0; padding: 0.75rem 1rem; font-size: 0.875rem; color: var(--text-secondary); }
+.zone-picker__empty[hidden] { display: none; }
+.zone-picker__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--color-line);
+}
+.zone-picker__apply { min-height: 2.5rem; padding-inline: 1.25rem; font-size: 0.875rem; }

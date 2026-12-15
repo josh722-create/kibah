@@ -2,10 +2,10 @@
 
 @section('page', 'contact')
 @section('title', 'Contacto · KIBAH Inmobiliaria en Ciudad de México')
-@section('description', 'Escríbenos para comprar, vender o invertir en una preventa en Ciudad de México. Teléfono 55 2715 0540, WhatsApp y contacto@kibah.com.mx. Visitas con cita previa.')
+@section('description', 'Escríbenos para comprar, vender o invertir en una preventa en Ciudad de México. Teléfono 55 3483 6081, WhatsApp y contacto@kibah.com.mx. Visitas con cita previa.')
 
 @push('head')
-  <script type="application/ld+json">{"@@context": "https://schema.org", "@@type": "ContactPage", "name": "Contacto · KIBAH", "url": "https://kibah.com.mx/contacto/", "mainEntity": {"@@type": "RealEstateAgent", "name": "KIBAH", "legalName": "KIBAH Inmobiliaria Digital, S.A. de C.V.", "url": "https://kibah.com.mx/", "logo": "https://kibah.com.mx/assets/img/brand/icons/icon-512.png", "telephone": "+52 55 2715 0540", "email": "contacto@@kibah.com.mx", "areaServed": {"@@type": "City", "name": "Ciudad de México"}, "sameAs": ["https://www.instagram.com/kibah.inmo/", "https://mx.linkedin.com/company/kibah-inmobiliaria-digital", "https://www.facebook.com/p/Kibah-Inmobiliaria-100094405302218/"]}}</script>
+  <script type="application/ld+json">{"@@context": "https://schema.org", "@@type": "ContactPage", "name": "Contacto · KIBAH", "url": "https://kibah.com.mx/contacto/", "mainEntity": {"@@type": "RealEstateAgent", "name": "KIBAH", "legalName": "KIBAH Inmobiliaria Digital, S.A. de C.V.", "url": "https://kibah.com.mx/", "logo": "https://kibah.com.mx/assets/img/brand/icons/icon-512.png", "telephone": "+52 55 3483 6081", "email": "contacto@@kibah.com.mx", "areaServed": {"@@type": "City", "name": "Ciudad de México"}, "sameAs": ["https://www.instagram.com/kibah.inmo/", "https://mx.linkedin.com/company/kibah-inmobiliaria-digital", "https://www.facebook.com/p/Kibah-Inmobiliaria-100094405302218/"]}}</script>
 @endpush
 
 @section('content')

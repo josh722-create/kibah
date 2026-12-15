@@ -151,7 +151,6 @@
         <a class="button ficha-panel__cta" href="/contacto?motivo={{ $motivo }}" data-visit-open><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="14.5" rx="1"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>{{ $accion }}</a>
         <a class="button button--outline ficha-panel__cta" href="{{ $whatsappUrl }}" target="_blank" rel="noopener">@include('partials.icono-whatsapp')Escribir por WhatsApp</a>
         <div class="ficha-panel__tools">
-          <button class="ficha-tool" type="button" data-fav="{{ $p['id'] }}" data-fav-title="{{ $p['title'] }}" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-fav-label>Guardar</span><span class="visually-hidden"> en tus destacados</span></button>
           <button class="ficha-tool" type="button" data-share hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg><span>Compartir</span></button>
         </div>
         <p class="ficha-panel__note">{{ $preventa ? 'Atención en sala de ventas solo con cita previa.' : 'Visitas solo con cita previa.' }} Teléfono: <a href="tel:{{ config('kibah.telefono_href') }}">{{ config('kibah.telefono') }}</a></p>

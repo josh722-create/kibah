@@ -10,7 +10,8 @@
  * Datos: solo a través de js/services/catalog.js (D-03). Integración: el backend puede renderizar la primera
  * página en el HTML y este módulo seguirá funcionando igual (ver docs/seo-rendering.md).
  */
-import { searchListings, countListings, getZones, PRICE_RANGES, SORTS } from '../services/catalog.js';
+import { searchListings, countListings, PRICE_RANGES, SORTS } from '../services/catalog.js';
+import { getSavedFilters, findSavedFilter, saveFilter, removeSavedFilter } from '../services/saved-filters.js';
 import { renderPropertyCard } from './property-card.js';
 import { html } from '../utils/dom.js';
 
@@ -24,6 +25,7 @@ const TYPE_PLURAL = { casa: 'Casas', departamento: 'Departamentos', penthouse: '
 const SKELETON_COUNT = 6;
 
 const nf = new Intl.NumberFormat('es-MX');
+const listFormat = new Intl.ListFormat('es', { type: 'conjunction' });
 const countText = (n) => `${nf.format(n)} ${n === 1 ? 'propiedad' : 'propiedades'}`;
 
 export async function initCatalog(root) {
@@ -46,15 +48,35 @@ export async function initCatalog(root) {
   const basePath = new URL(form.action).pathname;
   const baseTitle = document.title.split(' · ').pop();
 
-  /* ---------- Zonas (para el selector y para validar ?zona=) ---------- */
-  const zones = await getZones().catch(() => []);
-  const zoneSelect = form.elements.zona;
-  if (zoneSelect) zoneSelect.insertAdjacentHTML('beforeend', zones.map((z) => html`<option value="${z.id}">${z.name}</option>`).join(''));
+  /* ---------- Colonias: casillas que pinta el servidor con las colonias de la base de datos ----------
+     Se pueden elegir varias; en la URL van separadas por coma (?zona=polanco,condesa). */
+  const zonePicker = root.querySelector('[data-zone-picker]');
+  const zoneToggle = root.querySelector('[data-zone-toggle]');
+  const zonePanel = root.querySelector('[data-zone-panel]');
+  const zoneSummary = root.querySelector('[data-zone-summary]');
+  const zoneSearch = root.querySelector('[data-zone-search]');
+  const zoneEmpty = root.querySelector('[data-zone-empty]');
+  const zoneApply = root.querySelector('[data-zone-apply]');
+  const zoneInputs = [...form.querySelectorAll('input[name="zona"]')];
+  const zones = zoneInputs.map((input) => ({
+    id: input.value,
+    name: input.closest('label').querySelector('.zone-picker__name').textContent.trim(),
+  }));
   const zoneName = (id) => zones.find((z) => z.id === id)?.name;
+  const zoneIds = (value) => String(value ?? '').split(',').map((id) => id.trim()).filter(Boolean);
+  /** Solo colonias que existen, sin repetir y en el orden de la lista (URL canónica). */
+  const normalizeZones = (value) => {
+    const wanted = new Set(zoneIds(value));
+    return zones.filter((z) => wanted.has(z.id)).map((z) => z.id).join(',');
+  };
+  /** "Polanco", "Polanco y Condesa", "Polanco, Condesa y San Ángel", "4 colonias". */
+  const zonesText = (value) => {
+    const names = zoneIds(value).map(zoneName).filter(Boolean);
+    return names.length > 3 ? `${names.length} colonias` : listFormat.format(names);
+  };
 
   /* ---------- Estado <-> URL ---------- */
   const allowed = (key, value) => {
-    if (key === 'zona') return Boolean(zoneName(value));
     if (key === 'precio') return value in PRICE_RANGES;
     if (key === 'orden') return SORTS.includes(value);
     if (key === 'pagina') return /^\d+$/.test(value);
@@ -65,12 +87,18 @@ export async function initCatalog(root) {
       : true;
   };
 
-  function readUrl() {
-    const params = new URLSearchParams(location.search);
+  function readUrl(search = location.search) {
+    const params = new URLSearchParams(search);
     const state = {};
     KEYS.forEach((key) => {
+      if (key in fixed) return;
+      if (key === 'zona') {
+        const value = normalizeZones(params.getAll('zona').join(','));
+        if (value) state.zona = value;
+        return;
+      }
       const value = params.get(key);
-      if (value && !(key in fixed) && allowed(key, value)) state[key] = value;
+      if (value && allowed(key, value)) state[key] = value;
     });
     return state;
   }
@@ -81,7 +109,7 @@ export async function initCatalog(root) {
       const value = state[key];
       if (value && value !== DEFAULTS[key] && !(key in fixed)) params.set(key, value);
     });
-    const qs = params.toString();
+    const qs = params.toString().replace(/%2C/gi, ',');   // ?zona=polanco,condesa legible
     return qs ? `?${qs}` : '';
   }
 
@@ -89,7 +117,9 @@ export async function initCatalog(root) {
     const data = new FormData(form);
     const state = {};
     KEYS.forEach((key) => {
-      const value = data.get(key) ?? (key === 'orden' ? sort?.value : null);
+      const value = key === 'zona'
+        ? normalizeZones(data.getAll('zona').join(','))
+        : data.get(key) ?? (key === 'orden' ? sort?.value : null);
       if (value) state[key] = String(value);
     });
     delete state.pagina;
@@ -98,6 +128,12 @@ export async function initCatalog(root) {
 
   /** Marca la opción con ese valor (RadioNodeList.value = '' no marca la opción vacía en todos los navegadores). */
   function setControl(key, value) {
+    if (key === 'zona') {
+      const ids = zoneIds(value);
+      zoneInputs.forEach((input) => { input.checked = ids.includes(input.value); });
+      updateZoneSummary();
+      return;
+    }
     const control = form.elements[key];
     if (!control) return;
     if (control instanceof RadioNodeList) {
@@ -124,7 +160,7 @@ export async function initCatalog(root) {
     let noun = TYPE_PLURAL[q.tipo] ?? 'Propiedades';
     if (q.estatus === 'preventa') noun = q.tipo ? `${noun} en preventa` : 'Preventas';
     if (q.estatus === 'venta') noun = `${noun} en venta`;
-    if (q.zona) return `${noun} en ${zoneName(q.zona) ?? ''}`;
+    if (q.zona) return `${noun} en ${zonesText(q.zona)}`;
     return noun === 'Propiedades' ? 'Todas las propiedades' : noun;
   }
 
@@ -142,11 +178,71 @@ export async function initCatalog(root) {
   function renderChips(state) {
     const keys = KEYS.filter((key) => state[key] && key !== 'orden' && key !== 'pagina');
     active.hidden = !keys.length;
-    activeList.innerHTML = keys.map((key) => {
-      const label = chipLabel(key, state[key]);
-      return html`<li><button class="active-filters__chip" type="button" data-remove="${key}" aria-label="Quitar filtro: ${label}">${label}<span aria-hidden="true">×</span></button></li>`;
-    }).join('');
+    // Una etiqueta por colonia, para poder quitar solo una
+    const chips = keys.flatMap((key) => (key === 'zona'
+      ? zoneIds(state.zona).map((id) => ({ key, value: id, label: zoneName(id) }))
+      : [{ key, value: '', label: chipLabel(key, state[key]) }]));
+    activeList.innerHTML = chips.map(({ key, value, label }) => html`<li><button class="active-filters__chip" type="button" data-remove="${key}" data-value="${value}" aria-label="Quitar filtro: ${label}">${label}<span aria-hidden="true">×</span></button></li>`).join('');
+    updateSaveButton();
   }
+
+  /* ---------- Filtros guardados ---------- */
+  const saveBtn = root.querySelector('[data-save-filter]');
+  const saveLabel = root.querySelector('[data-save-label]');
+  const savedBox = root.querySelector('[data-saved-filters]');
+  const savedList = root.querySelector('[data-saved-list]');
+  const savedStatus = root.querySelector('[data-saved-status]');
+
+  /** La búsqueda que se guarda: filtros sin página ni orden. */
+  const savedQuery = (state) => {
+    const { pagina, orden, ...filters } = state;
+    return toQueryString(filters);
+  };
+
+  function filterName(state) {
+    const parts = [headingFor(state)];
+    ['precio', 'superficie', 'recamaras', 'banos'].forEach((key) => {
+      if (state[key]) parts.push(chipLabel(key, state[key]));
+    });
+    return parts.join(' · ');
+  }
+
+  function updateSaveButton() {
+    if (!saveBtn) return;
+    const saved = Boolean(findSavedFilter(savedQuery(current)));
+    saveBtn.setAttribute('aria-pressed', String(saved));
+    saveLabel.textContent = saved ? 'Filtro guardado' : 'Guardar filtro';
+    savedList?.querySelectorAll('[data-saved-open]').forEach((link) => {
+      if (link.dataset.savedOpen === savedQuery(current)) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function renderSaved() {
+    if (!savedBox) return;
+    const list = getSavedFilters();
+    savedBox.hidden = !list.length;
+    savedList.innerHTML = list.map((f) => html`<li class="saved-filters__item">
+      <a class="saved-filters__link" href="${basePath}${f.query}" data-saved-open="${f.query}">${f.name}</a>
+      <button class="saved-filters__remove" type="button" data-saved-remove="${f.id}" aria-label="Borrar filtro guardado: ${f.name}"><span aria-hidden="true">×</span></button>
+    </li>`).join('');
+    updateSaveButton();
+  }
+
+  saveBtn?.addEventListener('click', () => {
+    const query = savedQuery(current);
+    if (!query) return;
+    const existing = findSavedFilter(query);
+    if (existing) {
+      removeSavedFilter(existing.id);
+      savedStatus.textContent = 'Se quitó el filtro guardado.';
+    } else {
+      savedStatus.textContent = saveFilter({ query, name: filterName(current) })
+        ? 'Filtro guardado. Lo encuentras en «Filtros guardados».'
+        : 'No se pudo guardar el filtro en este navegador.';
+    }
+    renderSaved();
+  });
 
   function renderSkeleton() {
     grid.setAttribute('aria-busy', 'true');
@@ -227,6 +323,7 @@ export async function initCatalog(root) {
      para que el campo muestre el indicador girado mientras la lista está abierta. */
   for (const field of root.querySelectorAll('[data-search-field]')) {
     const select = field.querySelector('select');
+    if (!select) continue;
     const setOpen = (on) => field.toggleAttribute('data-open', on);
     select.addEventListener('pointerdown', () => setOpen(!field.hasAttribute('data-open')));
     select.addEventListener('keydown', (event) => {
@@ -238,6 +335,70 @@ export async function initCatalog(root) {
     select.addEventListener('blur', () => setOpen(false));
   }
 
+  /* ---------- Lista desplegable de colonias (varias a la vez) ---------- */
+  function updateZoneSummary() {
+    if (!zoneSummary) return;
+    const ids = zoneInputs.filter((input) => input.checked).map((input) => input.value);
+    zoneSummary.textContent = ids.length === 0 ? 'Todas las zonas' : ids.length === 1 ? zoneName(ids[0]) : `${ids.length} colonias`;
+    zonePicker.toggleAttribute('data-has-value', ids.length > 0);
+  }
+
+  let zoneCountId = 0;
+  async function updateZoneApply() {
+    if (!zoneApply) return;
+    const id = ++zoneCountId;
+    const n = await countListings({ ...readForm(), ...fixed }).catch(() => null);
+    if (id !== zoneCountId || n === null) return;
+    zoneApply.textContent = n ? `Ver ${countText(n)}` : 'Sin resultados';
+  }
+
+  function openZones(open) {
+    if (!zonePanel || zonePanel.hidden === !open) return;
+    zonePanel.hidden = !open;
+    zoneToggle.setAttribute('aria-expanded', String(open));
+    zonePicker.toggleAttribute('data-open', open);
+    if (open) {
+      updateZoneApply();
+      (zoneSearch ?? zoneInputs[0])?.focus();
+    }
+  }
+
+  zoneToggle?.addEventListener('click', () => openZones(zonePanel.hidden));
+  document.addEventListener('click', (event) => {
+    if (zonePicker && !zonePicker.contains(event.target)) openZones(false);
+  });
+  zonePicker?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !zonePanel.hidden) {
+      event.preventDefault();
+      openZones(false);
+      zoneToggle.focus();
+    }
+  });
+  zonePicker?.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !zonePicker.contains(event.relatedTarget)) openZones(false);
+  });
+  zonePanel?.addEventListener('change', (event) => {
+    if (event.target.name !== 'zona') return;
+    updateZoneSummary();
+    updateZoneApply();
+  });
+  zoneSearch?.addEventListener('keydown', (event) => { if (event.key === 'Enter') event.preventDefault(); });
+  zoneSearch?.addEventListener('input', () => {
+    const term = zoneSearch.value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    let visible = 0;
+    zonePanel.querySelectorAll('[data-zone-option]').forEach((option) => {
+      const match = !term || option.dataset.search.includes(term);
+      option.hidden = !match;
+      if (match) visible += 1;
+    });
+    zoneEmpty.hidden = visible > 0;
+  });
+  root.querySelector('[data-zone-clear]')?.addEventListener('click', () => {
+    zoneInputs.forEach((input) => { input.checked = false; });
+    updateZoneSummary();
+    updateZoneApply();
+  });
+
   /* ---------- Panel de filtros (<dialog>) ---------- */
   const updateApplyCount = async () => {
     const n = await countListings({ ...readForm(), ...fixed });
@@ -245,6 +406,7 @@ export async function initCatalog(root) {
   };
 
   openBtn?.addEventListener('click', () => {
+    openZones(false);
     dialog.showModal();
     openBtn.setAttribute('aria-expanded', 'true');
     updateApplyCount();
@@ -265,6 +427,7 @@ export async function initCatalog(root) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const state = readForm();
+    openZones(false);
     if (dialog?.open) { current = state; dialog.close(); }
     navigate(state, { scroll: false });
   });
@@ -275,7 +438,12 @@ export async function initCatalog(root) {
     const remove = event.target.closest('[data-remove]');
     if (remove) {
       const next = { ...current };
-      delete next[remove.dataset.remove];
+      const key = remove.dataset.remove;
+      const rest = key === 'zona' && remove.dataset.value
+        ? zoneIds(next.zona).filter((id) => id !== remove.dataset.value).join(',')
+        : '';
+      if (rest) next.zona = rest;
+      else delete next[key];
       delete next.pagina;
       navigate(next);
       // El chip desaparece: el foco pasa al siguiente filtro activo o al título de resultados
@@ -284,6 +452,20 @@ export async function initCatalog(root) {
     }
     if (event.target.closest('[data-clear-all]')) {
       navigate(current.orden ? { orden: current.orden } : {});
+      return;
+    }
+    const savedLink = event.target.closest('[data-saved-open]');
+    if (savedLink && !event.metaKey && !event.ctrlKey) {
+      event.preventDefault();
+      navigate({ ...readUrl(savedLink.dataset.savedOpen), ...(current.orden ? { orden: current.orden } : {}) });
+      return;
+    }
+    const savedRemove = event.target.closest('[data-saved-remove]');
+    if (savedRemove) {
+      removeSavedFilter(savedRemove.dataset.savedRemove);
+      savedStatus.textContent = 'Se borró el filtro guardado.';
+      renderSaved();
+      (savedList.querySelector('a') ?? title).focus?.();
       return;
     }
     if (event.target.closest('[data-retry]')) {
@@ -306,4 +488,5 @@ export async function initCatalog(root) {
   const canonical = `${basePath}${toQueryString(initial)}`;
   if (canonical !== `${location.pathname}${location.search}`) history.replaceState(null, '', `${canonical}${location.hash}`);
   render(initial);
+  renderSaved();
 }
