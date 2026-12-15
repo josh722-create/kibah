@@ -36,6 +36,18 @@ return [
     ],
 
     /*
+    |--------------------------------------------------------------------------
+    | Supabase del CRM de KIBAH (repo crm-kibah)
+    |--------------------------------------------------------------------------
+    | Los prospectos de «Vender una propiedad» se crean en Captación
+    | (tabla kibah_crm_captaciones). La service role key solo vive en el servidor.
+    */
+    'supabase' => [
+        'url'         => env('SUPABASE_URL', env('NEXT_PUBLIC_SUPABASE_URL')),
+        'service_key' => env('SUPABASE_SERVICE_ROLE_KEY'),
+    ],
+
+    /*
     | Whaapy (CRM de WhatsApp). Los leads de los formularios de contacto se
     | crean como contactos, se asignan a un asesor y se le avisa por WhatsApp.
     */

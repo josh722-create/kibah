@@ -193,6 +193,67 @@ class SitioTest extends TestCase
         });
     }
 
+    public function test_vender_va_a_captacion_del_crm_y_no_a_whaapy(): void
+    {
+        config()->set('services.supabase', ['url' => 'https://crm.supabase.co', 'service_key' => 'srv_test']);
+        Http::fake([
+            'crm.supabase.co/rest/v1/kibah_crm_captaciones?*' => Http::response([], 200),
+            'crm.supabase.co/rest/v1/kibah_crm_captaciones' => Http::response(null, 201),
+            '*' => Http::response([], 500),
+        ]);
+
+        $this->postJson('/api/prospectos', [
+            'name' => 'Luis Pérez', 'phone' => '55 1234 5678', 'email' => 'luis@example.com',
+            'reason' => 'vender', 'message' => 'Depto en Narvarte', 'privacyAccepted' => true, 'source' => 'contacto',
+        ])->assertOk()->assertJson(['ok' => true]);
+
+        Http::assertSent(fn ($r) => $r->method() === 'POST'
+            && $r->url() === 'https://crm.supabase.co/rest/v1/kibah_crm_captaciones'
+            && $r->hasHeader('apikey', 'srv_test')
+            && $r['propietario'] === 'Luis Pérez'
+            && $r['telefono'] === '+525512345678'
+            && $r['origen'] === 'Página web'
+            && $r['etapa'] === 'prospecto'
+            && str_contains($r['notas'], 'Depto en Narvarte'));
+        Http::assertNotSent(fn ($r) => str_contains($r->url(), 'whaapy'));
+    }
+
+    public function test_vender_con_telefono_existente_agrega_nota_sin_duplicar(): void
+    {
+        config()->set('services.supabase', ['url' => 'https://crm.supabase.co', 'service_key' => 'srv_test']);
+        Http::fake([
+            'crm.supabase.co/rest/v1/kibah_crm_captaciones?select=*' => Http::response([['id' => 'c1', 'notas' => 'Nota vieja', 'email' => null]], 200),
+            'crm.supabase.co/rest/v1/kibah_crm_captaciones?id=eq.c1' => Http::response(null, 204),
+        ]);
+
+        $this->postJson('/api/prospectos', [
+            'name' => 'Luis Pérez', 'phone' => '5512345678', 'email' => 'luis@example.com',
+            'reason' => 'vender', 'privacyAccepted' => true,
+        ])->assertOk();
+
+        Http::assertSent(fn ($r) => $r->method() === 'PATCH'
+            && str_starts_with($r['notas'], "Nota vieja\n\n")
+            && $r['email'] === 'luis@example.com');
+        Http::assertNotSent(fn ($r) => $r->method() === 'POST');
+    }
+
+    public function test_vender_sin_crm_se_manda_a_whaapy_para_no_perderlo(): void
+    {
+        config()->set('services.supabase', ['url' => null, 'service_key' => null]);
+        config()->set('services.whaapy', [
+            'key' => 'wha_test', 'base_url' => 'https://api.whaapy.com', 'agent_id' => null, 'stage_id' => null,
+            'notify_phone' => null, 'notify_template' => null, 'notify_language' => 'es_MX', 'notify_params' => '',
+        ]);
+        Http::fake(['api.whaapy.com/*' => Http::response(['contact' => ['id' => 'nuevo']], 201)]);
+
+        $this->postJson('/api/prospectos', [
+            'name' => 'Luis Pérez', 'phone' => '5512345678', 'email' => 'luis@example.com',
+            'reason' => 'vender', 'privacyAccepted' => true,
+        ])->assertOk();
+
+        Http::assertSent(fn ($r) => str_contains($r->url(), '/contacts/v1'));
+    }
+
     public function test_prospecto_valida_datos_y_aviso_de_privacidad(): void
     {
         Http::fake();

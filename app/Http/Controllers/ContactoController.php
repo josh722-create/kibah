@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\CaptacionService;
 use App\Services\Catalogo;
 use App\Services\WhaapyService;
 use App\Support\Formato;
@@ -75,7 +76,7 @@ class ContactoController extends Controller
      * Formularios del diseño nuevo (inicio, contacto y fichas). Los envía public/js/services/leads.js en JSON.
      * Responde { ok, redirect } y el JS lleva al usuario a /contacto/gracias (evento Lead de Meta Pixel).
      */
-    public function prospecto(Request $request, Catalogo $catalogo)
+    public function prospecto(Request $request, Catalogo $catalogo, CaptacionService $captacion)
     {
         $data = $request->validate([
             'name'              => 'required|string|max:255',
@@ -108,6 +109,23 @@ class ContactoController extends Controller
             ! empty($data['marketingAccepted']) ? 'Acepta recibir novedades por correo.' : null,
             $data['message'] ?? null,
         ])->filter()->implode("\n");
+
+        // «Vender una propiedad» no es un lead de compra: va a Captación del CRM (Supabase), no a Whaapy.
+        // Si el CRM no responde, se manda a Whaapy para no perder al propietario.
+        if (($data['reason'] ?? null) === 'vender') {
+            $guardada = $captacion->registrar([
+                'nombre'   => trim($data['name']),
+                'telefono' => WhaapyService::normalizePhone($data['phone']),
+                'email'    => $data['email'],
+                'notas'    => collect([
+                    ! empty($data['marketingAccepted']) ? 'Acepta recibir novedades por correo.' : null,
+                    $data['message'] ?? null,
+                ])->filter()->implode("\n") ?: null,
+            ]);
+            if ($guardada) {
+                return response()->json(['ok' => true, 'redirect' => route('contacto.gracias')]);
+            }
+        }
 
         $this->whaapy->registrarLead([
             'origen'      => "Página web ({$origen})",
