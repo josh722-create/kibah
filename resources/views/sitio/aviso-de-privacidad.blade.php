@@ -23,7 +23,7 @@
   <ul>
     <li>Domicilio: Panamá 36, colonia Las Américas, C.P. 58270, Morelia, Michoacán, México.</li>
     <li>Correo para temas de privacidad: <a href="mailto:{{ config('kibah.correo') }}">{{ config('kibah.correo') }}</a>.</li>
-    <li>Teléfono: <a href="tel:{{ config('kibah.telefono_href') }}">{{ config('kibah.telefono') }}</a>.</li>
+    <li>Teléfono: <a href="tel:+525534836081">55 3483 6081</a>.</li>
   </ul>
 </section>
 

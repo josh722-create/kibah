@@ -22,8 +22,8 @@
     <nav class="error-page__links" aria-label="Accesos rápidos">
       <h2 class="t-sub">¿Te urge?</h2>
       <ul>
-        <li><a class="link-arrow" href="https://wa.me/{{ config('kibah.whatsapp') }}?text={{ rawurlencode('Hola, KIBAH. Acabo de enviar mis datos en la página web.') }}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li>
-        <li><a class="link-arrow" href="tel:{{ config('kibah.telefono_href') }}">Llamar al {{ config('kibah.telefono') }}</a></li>
+        <li><a class="link-arrow" href="https://wa.me/5215534836081?text={{ rawurlencode('Hola, KIBAH. Acabo de enviar mis datos en la página web.') }}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li>
+        <li><a class="link-arrow" href="tel:+525534836081">Llamar al 55 3483 6081</a></li>
       </ul>
     </nav>
   </div>

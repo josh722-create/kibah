@@ -190,7 +190,7 @@
       <div class="contact__intro">
         <h2 class="t-h2" id="contacto-title">Contacto</h2>
         <ul class="contact__channels">
-          <li><span class="meta">Teléfono</span><a href="tel:{{ config('kibah.telefono_href') }}">{{ config('kibah.telefono') }}</a></li>
+          <li><span class="meta">Teléfono</span><a href="tel:+525534836081">55 3483 6081</a></li>
           <li><span class="meta">Correo</span><a href="mailto:{{ config('kibah.correo') }}">{{ config('kibah.correo') }}</a></li>
           <li><span class="meta">Visitas</span>Solo con cita previa, en Ciudad de México</li>
         </ul>

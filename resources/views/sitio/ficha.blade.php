@@ -153,7 +153,7 @@
         <div class="ficha-panel__tools">
           <button class="ficha-tool" type="button" data-share hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg><span>Compartir</span></button>
         </div>
-        <p class="ficha-panel__note">{{ $preventa ? 'Atención en sala de ventas solo con cita previa.' : 'Visitas solo con cita previa.' }} Teléfono: <a href="tel:{{ config('kibah.telefono_href') }}">{{ config('kibah.telefono') }}</a></p>
+        <p class="ficha-panel__note">{{ $preventa ? 'Atención en sala de ventas solo con cita previa.' : 'Visitas solo con cita previa.' }} Teléfono: <a href="tel:+525534836081">55 3483 6081</a></p>
         <p class="ficha-panel__status" role="status" data-share-status></p>
       </div>
     </aside>

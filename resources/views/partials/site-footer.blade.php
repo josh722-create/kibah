@@ -3,7 +3,7 @@
     <div class="site-footer__main">
       <div class="site-footer__contact">
         <p class="site-footer__name">KIBAH</p>
-        <ul class="site-footer__info"><li>Ciudad de México</li><li><a href="tel:{{ config('kibah.telefono_href') }}">{{ config('kibah.telefono') }}</a></li><li><a href="mailto:{{ config('kibah.correo') }}">{{ config('kibah.correo') }}</a></li></ul>
+        <ul class="site-footer__info"><li>Ciudad de México</li><li><a href="tel:+525564217478">55 6421 7478</a></li><li><a href="mailto:{{ config('kibah.correo') }}">{{ config('kibah.correo') }}</a></li></ul>
         <div class="site-footer__actions">
           <a class="button button--light" href="/contacto">Contáctanos</a>
           <a class="button button--outline" href="/contacto?motivo=vender" data-contact-reason="vender">Vende tu propiedad</a>

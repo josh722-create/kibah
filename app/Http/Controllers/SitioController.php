@@ -123,7 +123,7 @@ class SitioController extends Controller
             ? "Me interesa {$p['title']}{$lugar} (clave {$p['id']}). ¿Me pueden enviar precios, planos y disponibilidad?"
             : "Me interesa {$p['title']}{$lugar} (clave {$p['id']}). ¿Podemos agendar una visita?";
 
-        $whatsappUrl = 'https://wa.me/'.config('kibah.whatsapp').'?text='.rawurlencode(
+        $whatsappUrl = 'https://wa.me/5215534836081?text='.rawurlencode(
             "Hola, me interesa {$p['title']}{$lugar} (clave {$p['id']}). {$canonical}"
         );
 

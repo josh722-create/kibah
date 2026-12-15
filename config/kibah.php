@@ -5,9 +5,7 @@
  */
 return [
 
-    'telefono' => '55 3483 6081',
-    'telefono_href' => '+525534836081',
-    'whatsapp' => '5215534836081',
+    // Los teléfonos y el WhatsApp están escritos directo en las vistas (pie: 55 6421 7478; resto: 55 3483 6081).
     'correo' => 'contacto@kibah.com.mx',
     'url_publica' => env('KIBAH_PUBLIC_URL', 'https://kibah.com.mx'),
 
