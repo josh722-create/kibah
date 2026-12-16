@@ -22,47 +22,7 @@
     <h1 class="catalog__title">Encuentra tu próxima <em>propiedad</em></h1>
 
     <form id="buscar" class="search-form search-form--catalog" action="/propiedades" method="get" role="search" aria-label="Buscar propiedades" data-catalog-form>
-      {{-- Colonias: lista desplegable con las colonias que hay en la base de datos; se pueden elegir varias --}}
-      <div class="search-form__field search-form__field--multi" data-zone-picker>
-        <svg class="search-form__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>
-        <span class="search-form__label" id="f-zona-label">Colonia o zona</span>
-        <button class="search-form__select search-form__trigger" type="button" id="f-zona" aria-labelledby="f-zona-label f-zona" aria-haspopup="true" aria-expanded="false" aria-controls="f-zona-panel" data-zone-toggle>
-          @php
-            $nombresElegidos = collect($zonas)->whereIn('id', $zonasElegidas)->pluck('name')->values();
-          @endphp
-          <span data-zone-summary>{{ match ($nombresElegidos->count()) { 0 => 'Todas las zonas', 1 => $nombresElegidos[0], 2 => $nombresElegidos[0].' y '.$nombresElegidos[1], default => $nombresElegidos[0].' y '.($nombresElegidos->count() - 1).' más' } }}</span>
-        </button>
-        <svg class="search-form__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
-
-        <div class="zone-picker" id="f-zona-panel" role="group" aria-labelledby="f-zona-label" hidden data-zone-panel>
-          <div class="zone-picker__head">
-            <p class="zone-picker__title">Elige una o varias colonias</p>
-            <p class="zone-picker__selected" aria-live="polite" data-zone-selected>{{ $nombresElegidos->isEmpty() ? '' : ($nombresElegidos->count() === 1 ? '1 elegida' : $nombresElegidos->count().' elegidas') }}</p>
-          </div>
-          @if (count($zonas) > 8)
-            <div class="zone-picker__search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-              <input type="search" placeholder="Buscar colonia" aria-label="Buscar colonia" autocomplete="off" data-zone-search>
-            </div>
-          @endif
-          <ul class="zone-picker__list">
-            @foreach ($zonas as $zona)
-              <li data-zone-option data-search="{{ \Illuminate\Support\Str::ascii(mb_strtolower($zona['name'])) }}">
-                <label class="zone-picker__option">
-                  <input type="checkbox" name="zona" value="{{ $zona['id'] }}" @checked(in_array($zona['id'], $zonasElegidas, true))>
-                  <span class="zone-picker__name">{{ $zona['name'] }}</span>
-                  <span class="zone-picker__count">{{ $zona['propertyCount'] + $zona['developmentCount'] }}</span>
-                </label>
-              </li>
-            @endforeach
-          </ul>
-          <p class="zone-picker__empty" hidden data-zone-empty>No hay colonias con ese nombre.</p>
-          <div class="zone-picker__foot">
-            <button class="filter-panel__clear" type="button" data-zone-clear>Quitar todas</button>
-            <button class="button zone-picker__apply" type="submit" data-zone-apply>Aplicar</button>
-          </div>
-        </div>
-      </div>
+      @include('partials.zone-picker', ['zonas' => $zonas, 'elegidas' => $zonasElegidas, 'id' => 'f-zona', 'iconos' => true])
       <div class="search-form__field" data-search-field>
         <svg class="search-form__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg>
         <label class="search-form__label" for="f-precio">Presupuesto</label>

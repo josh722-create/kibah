@@ -7,6 +7,8 @@
 
 @push('styles')
   <link rel="stylesheet" href="/css/pages/home-c.css">
+  {{-- Sin JS, la lista de colonias de la portada se muestra abierta dentro de la barra --}}
+  <noscript><style>.hero-b__search .zone-picker[hidden] { display: flex; position: static; width: auto; box-shadow: none; } .hero-b__search [data-zone-toggle], .hero-b__search [data-zone-search], .hero-b__search .zone-picker__foot { display: none; }</style></noscript>
 @endpush
 
 @section('content')
@@ -42,10 +44,7 @@
       <h1 class="t-display hero-b__title" id="hero-title">Te ayudamos a encontrar tu <em>nuevo depa</em> en Ciudad de México.</h1>
       <p class="hero-b__lead">Departamentos, casas y desarrollos desde $8&nbsp;millones.</p>
       <form id="buscar" class="search-form search-form--bar hero-b__search" action="/propiedades" method="get" role="search" aria-label="Buscar propiedades" data-search-form>
-          <div class="search-form__field">
-            <label class="search-form__label" for="b-zona">Colonia o zona</label>
-            <select class="search-form__select" id="b-zona" name="zona"><option value="">Todas</option></select>
-          </div>
+          @include('partials.zone-picker', ['zonas' => $zonas, 'elegidas' => [], 'id' => 'b-zona', 'arriba' => true, 'accion' => 'Ver propiedades'])
           <div class="search-form__field">
             <label class="search-form__label" for="b-precio">Presupuesto</label>
             <select class="search-form__select" id="b-precio" name="precio">

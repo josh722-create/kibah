@@ -1,3 +1,11 @@
+# JS y CSS sin versión en el nombre (módulos ES sin empaquetar): el navegador los revalida en cada visita
+# (304 si no cambiaron) para no mezclar archivos viejos y nuevos después de publicar.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|mjs|css)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes

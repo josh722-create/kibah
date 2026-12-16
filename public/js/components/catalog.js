@@ -14,6 +14,7 @@ import { searchListings, countListings, PRICE_RANGES, SORTS } from '../services/
 import { getSavedFilters, findSavedFilter, saveFilter, removeSavedFilter } from '../services/saved-filters.js';
 import { renderPropertyCard } from './property-card.js';
 import { html } from '../utils/dom.js';
+import { initZonePicker } from './zone-picker.js';
 
 /** Orden canónico de los parámetros en la URL (docs/seo-rendering.md: parámetros normalizados). */
 const KEYS = ['zona', 'precio', 'tipo', 'superficie', 'recamaras', 'banos', 'estatus', 'orden', 'pagina'];
@@ -50,18 +51,11 @@ export async function initCatalog(root) {
 
   /* ---------- Colonias: casillas que pinta el servidor con las colonias de la base de datos ----------
      Se pueden elegir varias; en la URL van separadas por coma (?zona=polanco,condesa). */
-  const zonePicker = root.querySelector('[data-zone-picker]');
-  const zoneToggle = root.querySelector('[data-zone-toggle]');
-  const zonePanel = root.querySelector('[data-zone-panel]');
-  const zoneSummary = root.querySelector('[data-zone-summary]');
-  const zoneSearch = root.querySelector('[data-zone-search]');
-  const zoneEmpty = root.querySelector('[data-zone-empty]');
-  const zoneApply = root.querySelector('[data-zone-apply]');
-  const zoneInputs = [...form.querySelectorAll('input[name="zona"]')];
-  const zones = zoneInputs.map((input) => ({
-    id: input.value,
-    name: input.closest('label').querySelector('.zone-picker__name').textContent.trim(),
-  }));
+  const zonePicker = initZonePicker(root.querySelector('[data-zone-picker]'), {
+    onOpen: () => updateZoneApply(),
+    onChange: () => updateZoneApply(),
+  });
+  const zones = zonePicker?.zones ?? [];
   const zoneName = (id) => zones.find((z) => z.id === id)?.name;
   const zoneIds = (value) => String(value ?? '').split(',').map((id) => id.trim()).filter(Boolean);
   /** Solo colonias que existen, sin repetir y en el orden de la lista (URL canónica). */
@@ -129,9 +123,7 @@ export async function initCatalog(root) {
   /** Marca la opción con ese valor (RadioNodeList.value = '' no marca la opción vacía en todos los navegadores). */
   function setControl(key, value) {
     if (key === 'zona') {
-      const ids = zoneIds(value);
-      zoneInputs.forEach((input) => { input.checked = ids.includes(input.value); });
-      updateZoneSummary();
+      zonePicker?.setValue(value);
       return;
     }
     const control = form.elements[key];
@@ -335,73 +327,14 @@ export async function initCatalog(root) {
     select.addEventListener('blur', () => setOpen(false));
   }
 
-  /* ---------- Lista desplegable de colonias (varias a la vez) ---------- */
-  function updateZoneSummary() {
-    if (!zoneSummary) return;
-    const names = zoneInputs.filter((input) => input.checked).map((input) => zoneName(input.value));
-    zoneSummary.textContent = names.length === 0 ? 'Todas las zonas'
-      : names.length <= 2 ? listFormat.format(names)
-      : `${names[0]} y ${names.length - 1} más`;
-    const selected = zonePanel?.querySelector('[data-zone-selected]');
-    if (selected) selected.textContent = names.length === 0 ? '' : names.length === 1 ? '1 elegida' : `${names.length} elegidas`;
-    zonePicker.toggleAttribute('data-has-value', names.length > 0);
-  }
-
+  /* ---------- Colonias: el botón del panel dice cuántos resultados habrá ---------- */
   let zoneCountId = 0;
   async function updateZoneApply() {
-    if (!zoneApply) return;
     const id = ++zoneCountId;
     const n = await countListings({ ...readForm(), ...fixed }).catch(() => null);
     if (id !== zoneCountId || n === null) return;
-    zoneApply.textContent = n ? `Ver ${countText(n)}` : 'Sin resultados';
+    zonePicker.setApplyText(n ? `Ver ${countText(n)}` : 'Sin resultados');
   }
-
-  function openZones(open) {
-    if (!zonePanel || zonePanel.hidden === !open) return;
-    zonePanel.hidden = !open;
-    zoneToggle.setAttribute('aria-expanded', String(open));
-    zonePicker.toggleAttribute('data-open', open);
-    if (open) {
-      updateZoneApply();
-      (zoneSearch ?? zoneInputs[0])?.focus();
-    }
-  }
-
-  zoneToggle?.addEventListener('click', () => openZones(zonePanel.hidden));
-  document.addEventListener('click', (event) => {
-    if (zonePicker && !zonePicker.contains(event.target)) openZones(false);
-  });
-  zonePicker?.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !zonePanel.hidden) {
-      event.preventDefault();
-      openZones(false);
-      zoneToggle.focus();
-    }
-  });
-  zonePicker?.addEventListener('focusout', (event) => {
-    if (event.relatedTarget && !zonePicker.contains(event.relatedTarget)) openZones(false);
-  });
-  zonePanel?.addEventListener('change', (event) => {
-    if (event.target.name !== 'zona') return;
-    updateZoneSummary();
-    updateZoneApply();
-  });
-  zoneSearch?.addEventListener('keydown', (event) => { if (event.key === 'Enter') event.preventDefault(); });
-  zoneSearch?.addEventListener('input', () => {
-    const term = zoneSearch.value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-    let visible = 0;
-    zonePanel.querySelectorAll('[data-zone-option]').forEach((option) => {
-      const match = !term || option.dataset.search.includes(term);
-      option.hidden = !match;
-      if (match) visible += 1;
-    });
-    zoneEmpty.hidden = visible > 0;
-  });
-  root.querySelector('[data-zone-clear]')?.addEventListener('click', () => {
-    zoneInputs.forEach((input) => { input.checked = false; });
-    updateZoneSummary();
-    updateZoneApply();
-  });
 
   /* ---------- Panel de filtros (<dialog>) ---------- */
   const updateApplyCount = async () => {
@@ -410,7 +343,7 @@ export async function initCatalog(root) {
   };
 
   openBtn?.addEventListener('click', () => {
-    openZones(false);
+    zonePicker?.open(false);
     dialog.showModal();
     openBtn.setAttribute('aria-expanded', 'true');
     updateApplyCount();
@@ -431,7 +364,7 @@ export async function initCatalog(root) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const state = readForm();
-    openZones(false);
+    zonePicker?.open(false);
     if (dialog?.open) { current = state; dialog.close(); }
     navigate(state, { scroll: false });
   });

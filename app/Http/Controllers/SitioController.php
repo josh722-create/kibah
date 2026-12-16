@@ -23,7 +23,15 @@ class SitioController extends Controller
 
     public function inicio()
     {
-        return view('sitio.inicio');
+        // Colonias del buscador de la portada; si la base no responde, la portada carga igual sin la lista
+        try {
+            $zonas = $this->catalogo->zones();
+        } catch (\Throwable $e) {
+            report($e);
+            $zonas = [];
+        }
+
+        return view('sitio.inicio', compact('zonas'));
     }
 
     /** Catálogo: la primera página se pinta en el servidor (SEO y sin JS); después filtra catalog.js. */

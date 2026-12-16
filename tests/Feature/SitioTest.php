@@ -71,6 +71,8 @@ class SitioTest extends TestCase
     public function test_paginas_principales_responden(): void
     {
         $this->get('/')->assertOk()->assertSee('nuevo depa', false)->assertSee('/propiedades?zona=polanco', false);
+        // La portada lista las colonias de la base de datos para elegir varias
+        $this->get('/')->assertOk()->assertSee('name="zona" value="polanco"', false)->assertSee('name="zona" value="del-valle"', false);
         $this->get('/contacto')->assertOk()->assertSee('data-contact-form', false);
         $this->get('/destacados')->assertRedirect('/propiedades');
         $this->get('/legal/aviso-de-privacidad')->assertOk();
