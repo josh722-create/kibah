@@ -248,60 +248,136 @@
   top: 100%;
   left: -1px;
   align-self: start;
-  width: max(100% + 2px, 20rem);
-  max-width: calc(100vw - 2 * var(--gutter, 1rem));
+  display: flex;
+  flex-direction: column;
+  width: calc(100% + 2px);
   margin-top: 1px;
-  background: var(--surface-raised, #fff);
+  background: var(--surface-raised);
   border: 1px solid var(--color-sand);
-  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.35);
+  box-shadow: 0 24px 48px -28px rgb(31 28 24 / 0.45);
   color: var(--text-primary);
+  text-align: left;
+  cursor: default;
 }
 .search-form--catalog .search-form__field > .zone-picker { grid-area: auto; }
 .zone-picker[hidden] { display: none; }
-.zone-picker__search { padding: 0.75rem 1rem 0.25rem; }
-.zone-picker__search input {
-  width: 100%;
-  min-height: 2.5rem;
-  padding: 0 0.75rem;
-  border: 1px solid var(--color-line);
-  border-radius: 0;
-  background: var(--color-paper, #fff);
-  font: inherit;
-  font-size: 1rem;
+
+/* Encabezado: instrucción y conteo de elegidas */
+.zone-picker__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem 0.25rem;
 }
-.zone-picker__search input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -1px; }
-.zone-picker__list { max-height: min(18rem, 50vh); overflow-y: auto; margin: 0; padding: 0.375rem 0; list-style: none; overscroll-behavior: contain; }
+.zone-picker__title { margin: 0; font-size: 0.75rem; letter-spacing: 0.01em; color: var(--text-secondary); }
+.zone-picker__selected { margin: 0; font-size: 0.75rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* Buscador: solo línea inferior, como los campos del sitio */
+.zone-picker__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0.25rem 1.25rem 0;
+  border-bottom: 1px solid var(--color-sand);
+  transition: border-color var(--duration-s) ease;
+}
+.zone-picker__search:focus-within { border-bottom-color: var(--color-ink); }
+.zone-picker__search svg { flex: none; width: 1rem; height: 1rem; color: var(--text-secondary); }
+.zone-picker__search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0 0 0.625rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;                 /* 16 px: sin zoom en iOS */
+  color: var(--text-primary);
+}
+.zone-picker__search input::placeholder { color: var(--text-secondary); opacity: 1; }
+.zone-picker__search input:focus { outline: none; }
+.zone-picker__search input::-webkit-search-cancel-button { cursor: pointer; }
+
+/* Lista: una columna en móvil, dos en escritorio */
+.zone-picker__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  max-height: min(19rem, 52vh);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.75rem;
+  list-style: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sand) transparent;
+}
 .zone-picker__list li[hidden] { display: none; }
+@media (min-width: 48em) {
+  .zone-picker { width: max(calc(100% + 2px), 30rem); }
+  .zone-picker__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0.25rem; }
+}
+
 .zone-picker__option {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  font-size: 0.9375rem;
+  min-height: 2.75rem;             /* 44 px: área táctil */
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: var(--text-secondary);
   cursor: pointer;
+  transition: background-color var(--duration-s) ease, color var(--duration-s) ease;
 }
-.zone-picker__option:hover { background: var(--color-ivory); }
+.zone-picker__option:hover { background: var(--color-ivory); color: var(--text-primary); }
+
+/* Casilla propia: cuadro de filete fino; elegida, relleno tinta con palomita marfil */
 .zone-picker__option input {
+  appearance: none;
   flex: none;
-  width: 1.05rem;
-  height: 1.05rem;
+  display: grid;
+  place-content: center;
+  width: 1rem;
+  height: 1rem;
   margin: 0;
-  accent-color: var(--accent);
+  border: 1px solid var(--color-stone);
+  border-radius: 0;
+  background: var(--color-paper);
   cursor: pointer;
+  transition: background-color var(--duration-s) ease, border-color var(--duration-s) ease;
 }
+.zone-picker__option input::before {
+  content: "";
+  width: 0.5625rem;
+  height: 0.3125rem;
+  margin-top: -0.125rem;
+  border-left: 1.5px solid var(--color-paper);
+  border-bottom: 1.5px solid var(--color-paper);
+  transform: rotate(-45deg) scale(0);
+  transition: transform var(--duration-s) ease;
+}
+.zone-picker__option:hover input { border-color: var(--color-ink); }
+.zone-picker__option input:checked { background: var(--color-ink); border-color: var(--color-ink); }
+.zone-picker__option input:checked::before { transform: rotate(-45deg) scale(1); }
 .zone-picker__option input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.zone-picker__name { flex: 1; min-width: 0; }
+.zone-picker__option:has(input:checked) { color: var(--text-primary); }
+
+.zone-picker__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .zone-picker__option:has(input:checked) .zone-picker__name { font-weight: 500; }
-.zone-picker__count { font-size: 0.75rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-.zone-picker__empty { margin: 0; padding: 0.75rem 1rem; font-size: 0.875rem; color: var(--text-secondary); }
+.zone-picker__count { flex: none; font-size: 0.75rem; color: var(--color-stone); font-variant-numeric: tabular-nums; }
+.zone-picker__empty { margin: 0; padding: 0.5rem 1.25rem 1rem; font-size: 0.875rem; color: var(--text-secondary); }
 .zone-picker__empty[hidden] { display: none; }
+
 .zone-picker__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.5rem 1rem;
+  padding: 0.625rem 0.625rem 0.625rem 1.25rem;
   border-top: 1px solid var(--color-line);
 }
+.zone-picker__foot .filter-panel__clear { min-height: 2.5rem; }
 .zone-picker__apply { min-height: 2.5rem; padding-inline: 1.25rem; font-size: 0.875rem; }

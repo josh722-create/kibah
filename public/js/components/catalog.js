@@ -338,9 +338,13 @@ export async function initCatalog(root) {
   /* ---------- Lista desplegable de colonias (varias a la vez) ---------- */
   function updateZoneSummary() {
     if (!zoneSummary) return;
-    const ids = zoneInputs.filter((input) => input.checked).map((input) => input.value);
-    zoneSummary.textContent = ids.length === 0 ? 'Todas las zonas' : ids.length === 1 ? zoneName(ids[0]) : `${ids.length} colonias`;
-    zonePicker.toggleAttribute('data-has-value', ids.length > 0);
+    const names = zoneInputs.filter((input) => input.checked).map((input) => zoneName(input.value));
+    zoneSummary.textContent = names.length === 0 ? 'Todas las zonas'
+      : names.length <= 2 ? listFormat.format(names)
+      : `${names[0]} y ${names.length - 1} más`;
+    const selected = zonePanel?.querySelector('[data-zone-selected]');
+    if (selected) selected.textContent = names.length === 0 ? '' : names.length === 1 ? '1 elegida' : `${names.length} elegidas`;
+    zonePicker.toggleAttribute('data-has-value', names.length > 0);
   }
 
   let zoneCountId = 0;

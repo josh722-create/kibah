@@ -27,13 +27,21 @@
         <svg class="search-form__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>
         <span class="search-form__label" id="f-zona-label">Colonia o zona</span>
         <button class="search-form__select search-form__trigger" type="button" id="f-zona" aria-labelledby="f-zona-label f-zona" aria-haspopup="true" aria-expanded="false" aria-controls="f-zona-panel" data-zone-toggle>
-          <span data-zone-summary>{{ match (count($zonasElegidas)) { 0 => 'Todas las zonas', 1 => collect($zonas)->firstWhere('id', $zonasElegidas[0])['name'], default => count($zonasElegidas).' colonias' } }}</span>
+          @php
+            $nombresElegidos = collect($zonas)->whereIn('id', $zonasElegidas)->pluck('name')->values();
+          @endphp
+          <span data-zone-summary>{{ match ($nombresElegidos->count()) { 0 => 'Todas las zonas', 1 => $nombresElegidos[0], 2 => $nombresElegidos[0].' y '.$nombresElegidos[1], default => $nombresElegidos[0].' y '.($nombresElegidos->count() - 1).' más' } }}</span>
         </button>
         <svg class="search-form__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
 
         <div class="zone-picker" id="f-zona-panel" role="group" aria-labelledby="f-zona-label" hidden data-zone-panel>
+          <div class="zone-picker__head">
+            <p class="zone-picker__title">Elige una o varias colonias</p>
+            <p class="zone-picker__selected" aria-live="polite" data-zone-selected>{{ $nombresElegidos->isEmpty() ? '' : ($nombresElegidos->count() === 1 ? '1 elegida' : $nombresElegidos->count().' elegidas') }}</p>
+          </div>
           @if (count($zonas) > 8)
             <div class="zone-picker__search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
               <input type="search" placeholder="Buscar colonia" aria-label="Buscar colonia" autocomplete="off" data-zone-search>
             </div>
           @endif

@@ -107,7 +107,7 @@ class SitioTest extends TestCase
         $this->get('/propiedades?zona=polanco,del-valle')->assertOk()
             ->assertSee('Propiedades en Polanco y Del Valle')
             ->assertSee('3 propiedades')
-            ->assertSee('2 colonias');
+            ->assertSee('2 elegidas');
 
         // Sin JavaScript el formulario manda la zona repetida
         $this->get('/propiedades?zona=polanco&zona=del-valle')->assertOk()->assertSee('3 propiedades');
