@@ -31,9 +31,13 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#1d2833">
-  <link rel="stylesheet" href="/css/main.css">
+  {{-- CSS y JS con la huella de su contenido en la URL (App\Support\Assets): Cloudflare no puede servir versiones viejas --}}
+  @foreach (\App\Support\Assets::stylesheets('css/main.css') as $hoja)
+  <link rel="stylesheet" href="{{ $hoja }}">
+  @endforeach
   @stack('styles')
-  <script type="module" src="/js/main.js"></script>
+  <script type="importmap">{!! \App\Support\Assets::importMap() !!}</script>
+  <script type="module" src="{{ \App\Support\Assets::url('js/main.js') }}"></script>
   @stack('head')
   @include('partials.meta-pixel')
 </head>

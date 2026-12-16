@@ -6,7 +6,7 @@
 @section('description', 'Departamentos, casas y desarrollos en Ciudad de México desde $8 millones. Compra, venta y preventas con KIBAH.')
 
 @push('styles')
-  <link rel="stylesheet" href="/css/pages/home-c.css">
+  <link rel="stylesheet" href="{{ \App\Support\Assets::url('css/pages/home-c.css') }}">
   {{-- Sin JS, la lista de colonias de la portada se muestra abierta dentro de la barra --}}
   <noscript><style>.hero-b__search .zone-picker[hidden] { display: flex; position: static; width: auto; box-shadow: none; } .hero-b__search [data-zone-toggle], .hero-b__search [data-zone-search], .hero-b__search .zone-picker__foot { display: none; }</style></noscript>
 @endpush

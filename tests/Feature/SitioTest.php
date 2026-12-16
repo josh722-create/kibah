@@ -71,6 +71,11 @@ class SitioTest extends TestCase
     public function test_paginas_principales_responden(): void
     {
         $this->get('/')->assertOk()->assertSee('nuevo depa', false)->assertSee('/propiedades?zona=polanco', false);
+        // CSS y JS con versión en la URL: Cloudflare no puede servir archivos viejos después de publicar
+        $this->get('/propiedades')->assertOk()
+            ->assertSee('<script type="importmap">', false)
+            ->assertSee('"/js/components/zone-picker.js": "/js/components/zone-picker.js?v=', false)
+            ->assertSee('href="/css/components/search-form.css?v=', false);
         // La portada lista las colonias de la base de datos para elegir varias
         $this->get('/')->assertOk()->assertSee('name="zona" value="polanco"', false)->assertSee('name="zona" value="del-valle"', false);
         $this->get('/contacto')->assertOk()->assertSee('data-contact-form', false);
