@@ -49,6 +49,7 @@ class SitioTest extends TestCase
                 'Precio Min' => '9.8', 'Precio Max' => '16.4',
                 'Recámaras Min' => '2', 'Recámaras Max' => '3', 'M2 Totales Min' => '120', 'M2 Totales Max' => '205',
                 'Fecha de Construcción/Entrega' => 'Diciembre 2027',
+                'Link Maps' => 'https://www.google.com/maps/d/u/0/edit?mid=1mL83q1NiKDzlGqtq2f3PHT90Wrhj8jc&usp=sharing',
             ]),
             $this->fila(2002, [
                 'Nombre Kibah' => 'Casa en Polanco',
@@ -135,7 +136,8 @@ class SitioTest extends TestCase
         $this->get('/preventas/torre-alcanfor-2001')->assertOk()
             ->assertSee('Desde $9,800,000 MXN')
             ->assertSee('Entrega Diciembre 2027')
-            ->assertSee('120 a 205 m²');
+            ->assertSee('120 a 205 m²')
+            ->assertSee('https://www.google.com/maps/d/embed?mid=1mL83q1NiKDzlGqtq2f3PHT90Wrhj8jc', false);
     }
 
     public function test_redirecciones_de_urls(): void

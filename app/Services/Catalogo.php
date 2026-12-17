@@ -416,15 +416,30 @@ class Catalogo
         };
     }
 
-    /** URL de Google Maps a partir del <iframe> guardado en "Link Maps" (o de una URL directa). */
+    /**
+     * URL de Google Maps para el <iframe>, a partir de lo guardado en "Link Maps": el <iframe> de
+     * "Insertar un mapa", su URL directa, o un link de Google My Maps (/maps/d/edit|viewer?mid=...),
+     * que se convierte a /maps/d/embed?mid=...
+     */
     private static function mapUrl(?string $value): ?string
     {
-        if (! $value) {
+        $value = trim((string) $value);
+        if ($value === '') {
             return null;
         }
         $url = preg_match('/src=["\']([^"\']+)["\']/i', $value, $m) ? html_entity_decode($m[1]) : $value;
         $host = parse_url($url, PHP_URL_HOST) ?: '';
+        if (! preg_match('/(^|\.)google\.[a-z.]+$/i', $host)) {
+            return null;
+        }
 
-        return preg_match('/(^|\.)google\.[a-z.]+$/i', $host) && str_contains($url, '/maps/embed') ? $url : null;
+        if (str_contains($url, '/maps/d/')) {
+            parse_str((string) parse_url($url, PHP_URL_QUERY), $q);
+            $mid = is_string($q['mid'] ?? null) ? $q['mid'] : '';
+
+            return preg_match('/^[\w-]+$/', $mid) ? "https://www.google.com/maps/d/embed?mid={$mid}" : null;
+        }
+
+        return str_contains($url, '/maps/embed') ? $url : null;
     }
 }
