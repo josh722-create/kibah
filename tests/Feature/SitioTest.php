@@ -202,6 +202,45 @@ class SitioTest extends TestCase
         });
     }
 
+    /** El aviso al asesor con el template completo: propiedad, motivo, rango y mensaje (o "No dice …"). */
+    public function test_aviso_al_asesor_trae_propiedad_motivo_rango_y_mensaje(): void
+    {
+        config()->set('services.whaapy', [
+            'key' => 'wha_test', 'base_url' => 'https://api.whaapy.com', 'agents' => 'agente-1:5511112222',
+            'stage_id' => null, 'notify_template' => 'aviso_completo', 'notify_language' => 'es_MX',
+            'notify_params' => 'nombre,telefono,email,propiedad,motivo,rango,comentario',
+        ]);
+        Http::fake(['api.whaapy.com/*' => Http::response(['contact' => ['id' => 'nuevo']], 201)]);
+
+        $params = function (): array {
+            $sent = collect(Http::recorded())->map(fn ($pair) => $pair[0])
+                ->filter(fn ($r) => str_contains($r->url(), '/messages/v1'))->last();
+
+            return array_column($sent['template']['components'][0]['parameters'], 'text');
+        };
+
+        $this->postJson('/api/prospectos', [
+            'name' => 'Ana López', 'phone' => '55 1234 5678', 'email' => 'ana@example.com',
+            'reason' => 'preventa', 'message' => "Me interesa\nel de 3 recámaras", 'privacyAccepted' => true,
+            'source' => 'ficha', 'propertyId' => 'PV-2001',
+        ])->assertOk();
+
+        $this->assertSame([
+            'Ana López', '+525512345678', 'ana@example.com', 'Torre Alcanfor (PV-2001)',
+            'Información de una preventa', 'Desde $9,800,000 MXN', 'Me interesa el de 3 recámaras',
+        ], $params());
+
+        $this->postJson('/api/prospectos', [
+            'name' => 'Beto Ruiz', 'phone' => '55 9999 8888', 'email' => 'beto@example.com',
+            'reason' => 'comprar', 'privacyAccepted' => true, 'source' => 'contacto',
+        ])->assertOk();
+
+        $this->assertSame([
+            'Beto Ruiz', '+525599998888', 'beto@example.com', 'No dice propiedad',
+            'Comprar una propiedad', 'No dice rango', 'Sin mensaje',
+        ], $params());
+    }
+
     public function test_vender_va_a_captacion_del_crm_y_no_a_whaapy(): void
     {
         config()->set('services.supabase', ['url' => 'https://crm.supabase.co', 'service_key' => 'srv_test']);

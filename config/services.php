@@ -61,7 +61,7 @@ return [
         'agents'          => env('WHAAPY_AGENTS', implode(',', [
             'bd1d717d-19ad-4b96-acf4-a0c5b4f26462:+525550305525', // Jair
             '68a73640-d92b-4500-a5a6-28e054524908:+525534836081', // Julio Roldán
-            'ba4fee35-c694-442f-bebd-b1e268f41e48:',              // Jessica Badillo (falta WhatsApp)
+            'ba4fee35-c694-442f-bebd-b1e268f41e48:+525527329246', // Jessica Badillo
             '9cfb8ddc-ea00-466e-a007-d348cd01f41a:+525564217478', // Iñaki
         ])),
         // Asesor único (y su WhatsApp, abajo). Solo se usa si WHAAPY_AGENTS está vacío.

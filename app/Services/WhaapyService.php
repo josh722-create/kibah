@@ -7,6 +7,7 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 /**
  * Integración con la API de Whaapy para los leads de los formularios web.
@@ -24,6 +25,9 @@ class WhaapyService
 
     /** Clave de caché con la posición del siguiente asesor en la rotación. */
     public const TURNO_KEY = 'whaapy:turno_asesor';
+
+    /** Largo máximo de cada parámetro del template de aviso. */
+    public const PARAM_MAX = 300;
 
     private array $config;
 
@@ -348,7 +352,8 @@ class WhaapyService
 
         return array_values(array_map(function ($key) use ($values) {
             $text = trim(preg_replace('/\s+/', ' ', (string) ($values[$key] ?? '')));
-            return $text !== '' ? $text : '-';
+            // Meta limita el largo del cuerpo del template; el mensaje del cliente puede ser largo.
+            return $text !== '' ? Str::limit($text, self::PARAM_MAX, '…') : '-';
         }, $keys));
     }
 
@@ -381,6 +386,11 @@ class WhaapyService
             'origen'      => $origen,
             'interes'     => $interes,
             'registrado'  => $registrado,
+            // Para el template completo: siempre dicen algo legible aunque falte el dato.
+            'propiedad'   => ($lead['propiedad'] ?? null) ?: 'No dice propiedad',
+            'motivo'      => ($lead['motivo'] ?? null) ?: 'No dice motivo',
+            'rango'       => $presupuesto !== '' ? $presupuesto : 'No dice rango',
+            'comentario'  => ($lead['comentario'] ?? null) ?: 'Sin mensaje',
         ];
     }
 

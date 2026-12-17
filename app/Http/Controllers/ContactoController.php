@@ -137,6 +137,10 @@ class ContactoController extends Controller
             'fecha'       => $data['date'] ?? null,
             'hora'        => ['manana' => 'Mañana (9 a 13 h)', 'tarde' => 'Tarde (13 a 18 h)'][$data['time'] ?? ''] ?? null,
             'mensaje'     => $mensaje ?: null,
+            // Datos sueltos para el aviso al asesor (template de WhatsApp).
+            'propiedad'   => $propiedad ? "{$propiedad['title']} ({$propiedad['id']})" : null,
+            'motivo'      => $motivo,
+            'comentario'  => $data['message'] ?? null,
         ]);
 
         return response()->json(['ok' => true, 'redirect' => route('contacto.gracias')]);
